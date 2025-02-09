@@ -10,10 +10,14 @@ class ListCategories extends ListRecords
 {
     protected static string $resource = CategoryResource::class;
 
+    // Cette méthode ajoute un bouton "Créer" dans l'en-tête de la page
     protected function getHeaderActions(): array
     {
         return [
-            Actions\CreateAction::make(),
+            Actions\CreateAction::make(),  // Permet de créer une nouvelle catégorie
         ];
     }
+
+    // Si vous souhaitez personnaliser le titre, vous pouvez le faire sans redéfinir getTitle()
+    // Filament gère par défaut le titre en fonction de la ressource.
 }

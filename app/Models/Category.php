@@ -4,25 +4,22 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Category extends Model
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory;
 
-    protected $table = 'categories'; // Nom de la table
+    protected $fillable = ['name', 'description', 'image', 'parent_id'];
 
-    protected $fillable = ['name','description','image']; // Champs remplissables
-
-    protected $dates = ['deleted_at']; // Gestion des suppressions douces
-
-    /**
-     * Get all of the products for the Status
-     *
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany
-     */
-    public function products()
+    // Relation avec la catégorie parente
+    public function parent()
     {
-        return $this->hasMany(Product::class, 'category_id', 'id');
+        return $this->belongsTo(Category::class, 'parent_id');
+    }
+
+    // Relation avec les sous-catégories (enfants)
+    public function children()
+    {
+        return $this->hasMany(Category::class, 'parent_id');
     }
 }
