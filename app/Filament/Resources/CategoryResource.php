@@ -50,21 +50,8 @@ class CategoryResource extends Resource
                     ->maxSize(2048) // Limite de taille de l'image à 2 Mo (2048 Ko)
                     ->required(),
 
-                // Champ Select pour la catégorie parente
-                Select::make('parent_id')
-                    ->label(__('Catégorie Parente'))
-                    ->options(function () {
-                        return Category::all()->pluck('name', 'id')->toArray();
-                    })
-                    ->nullable() // Permet de ne pas avoir de catégorie parente
-                    ->searchable() // Permet de rechercher une catégorie parente
-                    ->placeholder(__('Choisir une catégorie parente')),
-
-                // Champ pour saisir manuellement une catégorie parente
-                TextInput::make('new_category_name')
-                    ->label(__('Nouvelle Sous-Catégorie'))
-                    ->nullable()
-                    ->helperText(__('Laissez vide si vous ne voulez pas créer une nouvelle sous-catégorie.')),
+               
+                
             ]);
     }
 
@@ -85,10 +72,7 @@ class CategoryResource extends Resource
                     ->disk('public')
                     ->square(), // Affiche l'image en forme carrée
 
-                // Afficher le nom de la catégorie parente si elle existe
-                TextColumn::make('parent.name')
-                    ->label(__('Catégorie Parente'))
-                    ->sortable(),
+        
             ])
             ->filters([])
             ->actions([
@@ -113,27 +97,5 @@ class CategoryResource extends Resource
             'edit' => Pages\EditCategory::route('/{record}/edit'),
         ];
     }
-
-    // Méthode pour gérer l'enregistrement de la sous-catégorie
-    public static function afterSave(Form $form, $record)
-    {
-        // Récupérer les informations du formulaire
-        $newCategoryName = $form->getState()['new_category_name']; // Nom de la nouvelle sous-catégorie
-        $parentCategoryId = $form->getState()['parent_id']; // ID de la catégorie parente sélectionnée
-
-        // Vérifier si une nouvelle sous-catégorie est définie
-        if ($newCategoryName) {
-            // Si une sous-catégorie doit être créée
-            $newSubCategory = Category::create([
-                'name' => $newCategoryName,
-                'parent_id' => $parentCategoryId, // Associer cette sous-catégorie à la catégorie parente
-            ]);
-        }
-
-        // S'il y a une catégorie parente sélectionnée, l'associer à la catégorie actuelle
-        if ($parentCategoryId) {
-            $record->parent_id = $parentCategoryId;
-            $record->save();
-        }
-    }
+ 
 }
