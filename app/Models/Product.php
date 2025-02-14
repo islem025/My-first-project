@@ -3,18 +3,29 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
+use Illuminate\Support\Facades\DB;
 
 class Product extends Model
 {
     protected $fillable = [
+        'id',
         'name',
         'description',
         'price',
-        'promotion',
+        'discount',
+        'stock',
+        'sku',
         'brand_id',
         'category_id',
         'status_id',
-        'main_image',
+        'image',
+        'image',
+        'image',
+        'image',
+ 
+
+
     ];
 
     /**
@@ -86,9 +97,10 @@ class Product extends Model
         parent::boot();
 
         static::creating(function ($product) {
-            if (!$product->main_image) {
-                $product->main_image = 'default_image.jpg'; // Image par défaut
+            if (!$product->image) {
+                $product->image = 'default_image.jpg'; // Image par défaut
             }
+        
         });
     }
 
@@ -102,4 +114,6 @@ class Product extends Model
     {
         return $query->where('promotion', '>', 0);
     }
+
+ 
 }
