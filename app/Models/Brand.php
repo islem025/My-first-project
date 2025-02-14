@@ -10,7 +10,7 @@ class Brand extends Model
 {
     use HasFactory, SoftDeletes;
 
-    protected $table = 'categories'; // Nom de la table
+    protected $table = 'brands'; // Nom de la table
 
     protected $fillable = ['name','description','image']; // Champs remplissables
 
