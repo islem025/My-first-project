@@ -20,9 +20,7 @@ class Product extends Model
         'category_id',
         'status_id',
         'image',
-        'image',
-        'image',
-        'image',
+        
  
 
 
