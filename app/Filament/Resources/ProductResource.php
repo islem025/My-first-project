@@ -10,6 +10,7 @@ use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\Section;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Repeater;
+use Filament\Forms\Components\Select;
 use Filament\Resources\Resource;
 use Filament\Tables\Table;
 use Filament\Tables\Columns\TextColumn;
@@ -40,9 +41,9 @@ class ProductResource extends Resource
                                 TextInput::make('name')->label('Nom du produit')->required(),
                                 TextInput::make('sku')->label('Sku du produit')->required(),
                                 Textarea::make('description')->label('Description')->required(),
-                                TextInput::make('status_id')->label('ID du statut')->numeric()->required(),
-                                TextInput::make('category_id')->label('ID de la catégorie')->numeric()->required(),
-                                TextInput::make('brand_id')->label('ID de la marque')->numeric()->required(),
+                                Select::make('status_id')->label('Etat')->relationship('status','name'),
+                                Select::make('category_id')->label('Catégorie')->relationship('category','name'),
+                                Select::make('brand_id')->label('Marque')->relationship('Brand','name'),
                             ])
                             ->columns(1)
                             ->columnSpan(1),
