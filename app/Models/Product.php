@@ -66,16 +66,6 @@ class Product extends Model
         return $this->hasMany(Media::class);
     }
 
-    /**
-     * Format the price with currency symbol.
-     *
-     * @param $value
-     * @return string
-     */
-    public function getPriceAttribute($value)
-    {
-        return number_format($value, 2) . ' €';
-    }
 
     /**
      * Check if the product is on sale.
@@ -84,7 +74,7 @@ class Product extends Model
      */
     public function isOnSale()
     {
-        return $this->promotion > 0;
+        return $this->discount > 0;
     }
 
     /**
@@ -102,16 +92,6 @@ class Product extends Model
         });
     }
 
-    /**
-     * Scope to filter products on sale.
-     *
-     * @param $query
-     * @return \Illuminate\Database\Eloquent\Builder
-     */
-    public function scopeOnSale($query)
-    {
-        return $query->where('promotion', '>', 0);
-    }
-
+   
  
 }

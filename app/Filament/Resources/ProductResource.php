@@ -41,9 +41,9 @@ class ProductResource extends Resource
                                 TextInput::make('name')->label('Nom du produit')->required(),
                                 TextInput::make('sku')->label('Sku du produit')->required(),
                                 Textarea::make('description')->label('Description')->required(),
-                                Select::make('status_id')->label('Etat')->relationship('status','name'),
-                                Select::make('category_id')->label('Catégorie')->relationship('category','name'),
-                                Select::make('brand_id')->label('Marque')->relationship('Brand','name'),
+                                Select::make('status_id')->label('Etat')->relationship('status','name')->searchable()->preload(),
+                                Select::make('category_id')->label('Catégorie')->relationship('category','name')->searchable()->preload(),
+                                Select::make('brand_id')->label('Marque')->relationship('Brand','name')->searchable()->preload(),
                             ])
                             ->columns(1)
                             ->columnSpan(1),
@@ -51,7 +51,7 @@ class ProductResource extends Resource
                         // Tarification
                         Section::make('Tarification')
                             ->schema([
-                                TextInput::make('price')->label('Prix')->numeric()->required(),
+                                TextInput::make('price')->label('Prix')->required(),
                                 TextInput::make('discount')->label('Réduction')->numeric()->nullable(),
                             ])
                             ->columns(1)
@@ -63,6 +63,12 @@ class ProductResource extends Resource
                 // Galerie d’images (droite)
                 Section::make('Galerie d’images')
                     ->schema([
+                        FileUpload::make('image')
+                        ->label('Image Principale')
+                        ->image()
+                        ->disk('public')
+                        ->directory('products/images'),
+
                         Repeater::make('medias')
                             ->schema([
                                 FileUpload::make('image')
