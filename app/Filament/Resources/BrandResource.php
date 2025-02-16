@@ -17,6 +17,11 @@ class BrandResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
+
+    protected static ?string $navigationLabel = 'Marques';
+    protected static ?int $navigationSort = 2;
+    protected static ?string $navigationGroup = 'Gestion des Produits';
+
     public static function form(Form $form): Form
     {
         return $form
