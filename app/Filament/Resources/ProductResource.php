@@ -1,0 +1,138 @@
+<?php
+
+namespace App\Filament\Resources;
+
+use App\Filament\Resources\ProductResource\Pages;
+use App\Models\Product;
+use Filament\Forms\Form;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\Section;
+use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\Repeater;
+use Filament\Resources\Resource;
+use Filament\Tables\Table;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\ImageColumn;
+use Filament\Tables\Actions\EditAction;
+use Filament\Tables\Actions\DeleteBulkAction;
+use Filament\Tables\Actions\BulkActionGroup;
+
+class ProductResource extends Resource
+{
+    protected static ?string $model = Product::class;
+
+    protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
+    protected static ?int $navigationSort = 1;
+    protected static ?string $navigationLabel = 'Produits';
+
+    protected static ?string $navigationGroup = 'Gestion des Produits';
+    public static function form(Form $form): Form
+    {
+        return $form
+            ->schema([
+
+                // Section gauche
+                Section::make('')
+                    ->schema([
+
+
+                        // Section Tarification
+                        Section::make('Informations générales')
+                            ->schema([
+                                TextInput::make('name')
+                                    ->label('Nom du produit')
+                                    ->required(),
+                                    TextInput::make('sku')
+                                    ->label('Sku du produit')
+                                    ->required(),
+                                Textarea::make('description')
+                                    ->label('Description')
+                                    ->required(),
+                            ])
+                            ->columns(1)
+                            ->columnSpan(1),
+
+                        // Section Tarification
+                        Section::make('Tarification')
+                            ->schema([
+                                TextInput::make('price')
+                                    ->label('Prix')
+                                    ->numeric()
+                                    ->required(),
+                                TextInput::make('discount')  // Remplacer promotion par discount
+                                    ->label('Réduction')
+                                    ->numeric()
+                                    ->nullable(),
+                            ])
+                            ->columns(1)
+                            ->columnSpan(1),
+                    ])
+                    ->columns(1)
+                    ->columnSpan(2),
+
+
+
+
+                // Section Images avec Repeater
+                Section::make('Galerie d’images')
+                    ->schema([
+                        Repeater::make('medias')
+                            ->schema([
+                                FileUpload::make('image')
+                                    ->label('')
+                                    ->image()
+                                    ->disk('public')
+                                    ->directory('products/images'),
+                                    //->acceptedFileTypes(['image/jpeg', 'image/png', 'image/gif']),
+                            ])
+                            ->itemLabel('Image')
+                            ->columns(1)
+                            ->columnSpan(1)->createItemButtonLabel('Ajouter une image'),
+                    ])
+                    
+
+
+                    ->columns(1)
+                    ->columnSpan(1),
+
+
+
+
+            ])
+            ->columns(3);
+    }
+
+    public static function table(Table $table): Table
+    {
+        return $table
+            ->columns([
+                TextColumn::make('name')->label('Nom'),
+                TextColumn::make('price')->label('Prix')->sortable(),
+                ImageColumn::make('image')->label('Image principale'),
+            ])
+            ->filters([])
+            ->actions([
+                EditAction::make(),
+            ])
+            ->bulkActions([
+                BulkActionGroup::make([
+                    DeleteBulkAction::make(),
+                ]),
+            ]);
+    }
+
+    public static function getRelations(): array
+    {
+        return [];
+    }
+
+    public static function getPages(): array
+    {
+        return [
+            'index' => Pages\ListProducts::route('/'),
+            'create' => Pages\CreateProduct::route('/create'),
+            'edit' => Pages\EditProduct::route('/{record}/edit'),
+        ];
+    }
+}
