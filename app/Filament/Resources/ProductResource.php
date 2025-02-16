@@ -27,54 +27,39 @@ class ProductResource extends Resource
     protected static ?string $navigationLabel = 'Produits';
 
     protected static ?string $navigationGroup = 'Gestion des Produits';
+    
     public static function form(Form $form): Form
     {
         return $form
             ->schema([
-
-                // Section gauche
-                Section::make('')
+                Section::make('') // Section principale (gauche)
                     ->schema([
-
-
-                        // Section Tarification
+                        // Informations générales
                         Section::make('Informations générales')
                             ->schema([
-                                TextInput::make('name')
-                                    ->label('Nom du produit')
-                                    ->required(),
-                                    TextInput::make('sku')
-                                    ->label('Sku du produit')
-                                    ->required(),
-                                Textarea::make('description')
-                                    ->label('Description')
-                                    ->required(),
+                                TextInput::make('name')->label('Nom du produit')->required(),
+                                TextInput::make('sku')->label('Sku du produit')->required(),
+                                Textarea::make('description')->label('Description')->required(),
+                                TextInput::make('status_id')->label('ID du statut')->numeric()->required(),
+                                TextInput::make('category_id')->label('ID de la catégorie')->numeric()->required(),
+                                TextInput::make('brand_id')->label('ID de la marque')->numeric()->required(),
                             ])
                             ->columns(1)
                             ->columnSpan(1),
-
-                        // Section Tarification
+                        
+                        // Tarification
                         Section::make('Tarification')
                             ->schema([
-                                TextInput::make('price')
-                                    ->label('Prix')
-                                    ->numeric()
-                                    ->required(),
-                                TextInput::make('discount')  // Remplacer promotion par discount
-                                    ->label('Réduction')
-                                    ->numeric()
-                                    ->nullable(),
+                                TextInput::make('price')->label('Prix')->numeric()->required(),
+                                TextInput::make('discount')->label('Réduction')->numeric()->nullable(),
                             ])
                             ->columns(1)
                             ->columnSpan(1),
                     ])
                     ->columns(1)
                     ->columnSpan(2),
-
-
-
-
-                // Section Images avec Repeater
+                
+                // Galerie d’images (droite)
                 Section::make('Galerie d’images')
                     ->schema([
                         Repeater::make('medias')
@@ -84,21 +69,14 @@ class ProductResource extends Resource
                                     ->image()
                                     ->disk('public')
                                     ->directory('products/images'),
-                                    //->acceptedFileTypes(['image/jpeg', 'image/png', 'image/gif']),
                             ])
                             ->itemLabel('Image')
                             ->columns(1)
-                            ->columnSpan(1)->createItemButtonLabel('Ajouter une image'),
+                            ->columnSpan(1)
+                            ->createItemButton('Ajouter une image'), // Updated to use createItemButton
                     ])
-                    
-
-
                     ->columns(1)
                     ->columnSpan(1),
-
-
-
-
             ])
             ->columns(3);
     }
@@ -108,6 +86,9 @@ class ProductResource extends Resource
         return $table
             ->columns([
                 TextColumn::make('name')->label('Nom'),
+                TextColumn::make('category_id')->label('ID Catégorie'),
+                TextColumn::make('brand_id')->label('ID Marque'),
+                TextColumn::make('status_id')->label('ID Statut'),
                 TextColumn::make('price')->label('Prix')->sortable(),
                 ImageColumn::make('image')->label('Image principale'),
             ])
