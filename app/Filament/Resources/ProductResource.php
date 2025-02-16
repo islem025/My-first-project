@@ -73,7 +73,7 @@ class ProductResource extends Resource
                             ->itemLabel('Image')
                             ->columns(1)
                             ->columnSpan(1)
-                            ->createItemButton('Ajouter une image'), // Updated to use createItemButton
+                            ->createItemButtonLabel('Ajouter une image'), // Updated to use createItemButton
                     ])
                     ->columns(1)
                     ->columnSpan(1),
