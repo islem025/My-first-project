@@ -1,0 +1,9 @@
+(self.webpackChunk_N_E=self.webpackChunk_N_E||[]).push([[5001],{483:function(e,t,r){Promise.resolve().then(r.bind(r,4206))},4206:function(e,t,r){"use strict";r.r(t),r.d(t,{default:function(){return InputQuantityCom}});var n=r(7437),s=r(2265);function InputQuantityCom(){let[e,t]=(0,s.useState)(1);return(0,n.jsx)("div",{className:"w-[120px] h-[40px] px-[26px] flex items-center border border-qgray-border",children:(0,n.jsxs)("div",{className:"flex justify-between items-center w-full",children:[(0,n.jsx)("button",{onClick:()=>{e>1&&t(e=>e-1)},type:"button",className:"text-base text-qgray",children:"-"}),(0,n.jsx)("span",{className:"text-qblack",children:e}),(0,n.jsx)("button",{onClick:()=>{t(e=>e+1)},type:"button",className:"text-base text-qgray",children:"+"})]})})}},622:function(e,t,r){"use strict";/**
+ * @license React
+ * react-jsx-runtime.production.min.js
+ *
+ * Copyright (c) Meta Platforms, Inc. and affiliates.
+ *
+ * This source code is licensed under the MIT license found in the
+ * LICENSE file in the root directory of this source tree.
+ */var n=r(2265),s=Symbol.for("react.element"),o=Symbol.for("react.fragment"),u=Object.prototype.hasOwnProperty,a=n.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED.ReactCurrentOwner,c={key:!0,ref:!0,__self:!0,__source:!0};function q(e,t,r){var n,o={},i=null,l=null;for(n in void 0!==r&&(i=""+r),void 0!==t.key&&(i=""+t.key),void 0!==t.ref&&(l=t.ref),t)u.call(t,n)&&!c.hasOwnProperty(n)&&(o[n]=t[n]);if(e&&e.defaultProps)for(n in t=e.defaultProps)void 0===o[n]&&(o[n]=t[n]);return{$$typeof:s,type:e,key:i,ref:l,props:o,_owner:a.current}}t.Fragment=o,t.jsx=q,t.jsxs=q},7437:function(e,t,r){"use strict";e.exports=r(622)}},function(e){e.O(0,[2971,2472,1744],function(){return e(e.s=483)}),_N_E=e.O()}]);
