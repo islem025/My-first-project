@@ -5,5 +5,6 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProductController;
  
 Route::get('/',[HomeController::class, 'welcome'])->name('welcome');
+Route::get('/search',[ProductController::class, 'search'])->name('searchProduct');
 // Routes pour le CRUD des produits
 Route::resource('products', ProductController::class);
