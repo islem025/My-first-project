@@ -9,8 +9,17 @@ class HomeController extends Controller
 {
     public function welcome(){
 
-        $NewArrivals=Product::all();
+        //$NewArrivals=Product::all();//Personaliser la data
+        $NewArrivals = Product::where('status_id','=',1)
+        ->orderBy('id','DESC')
+        ->limit(8)
+        ->get();
+        
+        $TopSellingProducts = Product::where('status_id','=',1)
+        ->limit(4)
+        ->get();
+
  
-        return view('welcome', compact('NewArrivals'));
+        return view('welcome', compact('NewArrivals','TopSellingProducts'));
     }
 }

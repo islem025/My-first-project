@@ -21,8 +21,8 @@
     <script src="{{asset('_next')}}/static/chunks/8030-3afe9c5a0b6bbf6a.js" async=""></script>
     <script src="{{asset('_next')}}/static/chunks/app/home-three/page-2017543cd7768b47.js" async=""></script>
     
-    <title>Shopo</title>
-    <meta name="description" content="ShopO | Multivendor E-commerce" />
+    <title>{{$pageTitle}} - TechXplore</title>
+    <meta name="description" content="{{$pageTitle}} | Multivendor E-commerce" />
     <meta name="next-size-adjust" />
   
     <script src="{{asset('_next')}}/static/chunks/polyfills-c67a75d1b6f99dc8.js" crossorigin="" noModule=""></script>
@@ -1435,6 +1435,8 @@
         </header>
     
      @yield('content')
+
+
         <footer class="footer-section-wrapper bg-white print:hidden">
             <div class="container-x block mx-auto pt-[56px]">
                 <div class="w-full flex flex-col items-center mb-[50px]">

@@ -20,11 +20,36 @@ class Product extends Model
         'category_id',
         'status_id',
         'image',
-        
- 
+
+
 
 
     ];
+
+    public function getImageUrlAttribute()
+    {
+        return asset('storage') . '/' . $this->image;
+    }
+
+    public function getFinalPriceHtmlAttribute()
+    {
+
+        if (empty($this->discount)) {
+            $html = <<<HTML
+                <span class="main-price font-600 text-[18px]">$this->price DT</span>
+            HTML;
+        } else {
+            $html = <<<HTML
+                <span class="main-price text-qgray line-through font-600 text-[18px]">$this->price DT</span>
+                <span class="offer-price text-qred font-600 text-[18px] ml-2">$this->discount DT</span>
+            HTML;
+        }
+
+
+        return $html;
+    }
+
+
 
     /**
      * Get the brand that owns the Product
@@ -88,10 +113,6 @@ class Product extends Model
             if (!$product->image) {
                 $product->image = 'default_image.jpg'; // Image par défaut
             }
-        
         });
     }
-
-   
- 
 }
