@@ -1471,6 +1471,7 @@
                                                                 fill="#C4C4C4"></rect>
                                                         </svg></span></div>
                                             </li>
+
                                             <li class="item flex justify-between items-center mb-5">
                                                 <div class="flex space-x-[14px] items-center">
                                                     <div>
@@ -1488,42 +1489,51 @@
                                                                 fill="#C4C4C4"></rect>
                                                         </svg></span></div>
                                             </li>
-                                            <li class="item flex justify-between items-center mb-5">
-                                                <div class="flex space-x-[14px] items-center">
-                                                    <div>
-                                                        <div><input id="imageVideo" type="checkbox" name="imageVideo" />
+                                            <ul>
+                                                <!-- Élément fixe "Image & Video" en dehors de la boucle -->
+                                                <li class="item flex justify-between items-center mb-5">
+                                                    <div class="flex space-x-[14px] items-center">
+                                                        <div>
+                                                            <div><input id="imageVideo" type="checkbox" name="imageVideo" /></div>
+                                                        </div>
+                                                        <div>
+                                                            <label for="imageVideo" class="text-xs font-black font-400 capitalize">Image &amp; Video</label>
                                                         </div>
                                                     </div>
-                                                    <div><label for="imageVideo"
-                                                            class="text-xs font-black font-400 capitalize">Image &amp;
-                                                            Video</label></div>
-                                                </div>
-                                                <div><span class="cursor-pointer"><svg width="10" height="10"
-                                                            viewBox="0 0 10 10" fill="none"
-                                                            xmlns="http://www.w3.org/2000/svg">
+                                                    <div><span class="cursor-pointer">
+                                                        <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                             <rect y="4" width="10" height="2" fill="#C4C4C4"></rect>
-                                                            <rect x="6" width="10" height="2" transform="rotate(90 6 0)"
-                                                                fill="#C4C4C4"></rect>
-                                                        </svg></span></div>
-                                            </li>
-                                            <li class="item flex justify-between items-center mb-5">
-                                                <div class="flex space-x-[14px] items-center">
-                                                    <div>
-                                                        <div><input id="vehicles" type="checkbox" name="vehicles" />
+                                                            <rect x="6" width="10" height="2" transform="rotate(90 6 0)" fill="#C4C4C4"></rect>
+                                                        </svg>
+                                                    </span></div>
+                                                </li>
+                                            
+                                                <!-- Liste dynamique des catégories -->
+                                                @foreach ($categories as $category)
+                                                    <li class="item flex justify-between items-center mb-5">
+                                                        <div class="flex space-x-[14px] items-center">
+                                                            <div>
+                                                                <div><input id="category-{{ $category->id }}" type="checkbox" name="categories[]" value="{{ $category->id }}" /></div>
+                                                            </div>
+                                                            <div>
+                                                                <label for="category-{{ $category->id }}" class="text-xs font-black font-400 capitalize">
+                                                                    {{ $category->name }}
+                                                                </label>
+                                                            </div>
                                                         </div>
-                                                    </div>
-                                                    <div><label for="vehicles"
-                                                            class="text-xs font-black font-400 capitalize">Vehicles</label>
-                                                    </div>
-                                                </div>
-                                                <div><span class="cursor-pointer"><svg width="10" height="10"
-                                                            viewBox="0 0 10 10" fill="none"
-                                                            xmlns="http://www.w3.org/2000/svg">
-                                                            <rect y="4" width="10" height="2" fill="#C4C4C4"></rect>
-                                                            <rect x="6" width="10" height="2" transform="rotate(90 6 0)"
-                                                                fill="#C4C4C4"></rect>
-                                                        </svg></span></div>
-                                            </li>
+                                                        <div>
+                                                            <span class="cursor-pointer">
+                                                                <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                                    <rect y="4" width="10" height="2" fill="#C4C4C4"></rect>
+                                                                    <rect x="6" width="10" height="2" transform="rotate(90 6 0)" fill="#C4C4C4"></rect>
+                                                                </svg>
+                                                            </span>
+                                                        </div>
+                                                    </li>
+                                                @endforeach
+                                            </ul>
+                                            
+                                            
                                             <li class="item flex justify-between items-center mb-5">
                                                 <div class="flex space-x-[14px] items-center">
                                                     <div>

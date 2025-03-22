@@ -6,16 +6,17 @@
                                         <h1 class="text-black text-base font-500">Product categories</h1>
                                     </div>
                                     <div class="filter-items">
+                                    
                                         <ul>
+                                        @foreach ($categories as $category)
                                             <li class="item flex justify-between items-center mb-5">
                                                 <div class="flex space-x-[14px] items-center">
                                                     <div>
-                                                        <div><input id="mobileLaptop" type="checkbox"
-                                                                name="mobileLaptop" /></div>
+                                                    <input id="category-{{ $category->id }}" type="checkbox" name="category[]" value="{{ $category->id }}" />
                                                     </div>
-                                                    <div><label for="mobileLaptop"
-                                                            class="text-xs font-black font-400 capitalize">Mobile &amp;
-                                                            Laptops</label></div>
+                                                    <div><label for="category-{{ $category->id }}" class="text-xs font-black font-400 capitalize">
+                                                    {{ $category->name }} <!-- Affiche le nom de la catégorie -->
+                                                    </label></div>
                                                 </div>
                                                 <div><span class="cursor-pointer"><svg width="10" height="10"
                                                             viewBox="0 0 10 10" fill="none"
@@ -25,6 +26,8 @@
                                                                 fill="#C4C4C4"></rect>
                                                         </svg></span></div>
                                             </li>
+                                            @endforeach
+                                            </ul>
                                             <li class="item flex justify-between items-center mb-5">
                                                 <div class="flex space-x-[14px] items-center">
                                                     <div>

@@ -33,8 +33,8 @@
                                 <div data-aos="fade-up" class="item">
                                     <div class="product-card-one w-full h-full bg-white relative group overflow-hidden"
                                         style="box-shadow:0px 15px 64px 0px rgba(0, 0, 0, 0.05)">
-                                        <div class="product-card-img w-full h-[300px]"
-                                            style="background:url({{$product->image_url}}) no-repeat center">
+                                        <div class="product-card-img w-[400px] h-[300px]"
+                                            style="background:url({{$product->image_url}}) no-repeat center / contain">
                                         </div>
                                         <div class="product-card-details px-[30px] pb-[30px] relative">
                                             <div
@@ -123,6 +123,7 @@
                 </div>
             </div>
         </div>
+        
         <div class="w-full products-ads-section mb-[60px]">
             <div class="container-x mx-auto">
                 <div class="undefined  items-center w-full  overflow-hidden">
