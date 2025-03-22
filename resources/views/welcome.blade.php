@@ -30,6 +30,7 @@
                         <div class="products-section w-full">
                             <div class="grid xl:grid-cols-4 lg:grid-cols-3 sm:grid-cols-2 grid-cols-1 xl:gap-[30px] gap-5">
                                 @foreach($NewArrivals as $product)
+                                
                                 <div data-aos="fade-up" class="item">
                                     <div class="product-card-one w-full h-full bg-white relative group overflow-hidden"
                                         style="box-shadow:0px 15px 64px 0px rgba(0, 0, 0, 0.05)">

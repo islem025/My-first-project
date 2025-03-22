@@ -6,17 +6,17 @@
                                         <h1 class="text-black text-base font-500">Product categories</h1>
                                     </div>
                                     <div class="filter-items">
-                                    
                                         <ul>
-                                        @foreach ($categories as $category)
+                                            @foreach ($categories as $category)
                                             <li class="item flex justify-between items-center mb-5">
                                                 <div class="flex space-x-[14px] items-center">
                                                     <div>
-                                                    <input id="category-{{ $category->id }}" type="checkbox" name="category[]" value="{{ $category->id }}" />
+                                                        <div>
+                                                            <input id="category_{{ $category->id }}" type="checkbox" name="categories[]" value="{{ $category->id }}" />
+                                                        </div>
                                                     </div>
-                                                    <div><label for="category-{{ $category->id }}" class="text-xs font-black font-400 capitalize">
-                                                    {{ $category->name }} <!-- Affiche le nom de la catégorie -->
-                                                    </label></div>
+                                                    <div><label for="category_{{ $category->id }}" class="text-xs font-black font-400 capitalize">
+                                                    {{ $category->name }} <!-- Affichage du nom de la catégorie --></label></div>
                                                 </div>
                                                 <div><span class="cursor-pointer"><svg width="10" height="10"
                                                             viewBox="0 0 10 10" fill="none"
@@ -26,8 +26,7 @@
                                                                 fill="#C4C4C4"></rect>
                                                         </svg></span></div>
                                             </li>
-                                            @endforeach
-                                            </ul>
+                                            @endforeach($categories as $category)
                                             <li class="item flex justify-between items-center mb-5">
                                                 <div class="flex space-x-[14px] items-center">
                                                     <div>
@@ -45,6 +44,7 @@
                                                                 fill="#C4C4C4"></rect>
                                                         </svg></span></div>
                                             </li>
+                                            
                                             <li class="item flex justify-between items-center mb-5">
                                                 <div class="flex space-x-[14px] items-center">
                                                     <div>
