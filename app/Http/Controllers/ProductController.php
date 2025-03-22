@@ -21,6 +21,7 @@ class ProductController extends Controller
 
     $categories = Category::all(); // Récupérer toutes les catégories
     
+    
 
     return view('products.search', compact('products', 'categories'));
 }
