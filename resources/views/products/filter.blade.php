@@ -56,7 +56,7 @@
                 </div>
             </div>
 
-            <!-- Statuses -->
+      {{--       <!-- Statuses -->
             <div class="filter-subject-item pb-10 border-b border-qgray-border mt-10">
                 <div class="subject-title mb-[30px]">
                     <h1 class="text-black text-base font-500">Status</h1>
@@ -75,10 +75,10 @@
                         @endforeach
                     </ul>
                 </div>
-            </div>
+            </div> --}}
 
             <!-- Bouton de recherche -->
-            <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded w-full mt-5">Search</button>
+            <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded w-full mt-5" style="background-color:blue; ">Search</button>
 
         </form>
         <!-- Fin du formulaire -->
