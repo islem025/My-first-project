@@ -17,9 +17,29 @@ class ProductController extends Controller
      */
     public function search()
 {
-    $products = Product::where('status_id', 1)
+    $products = Product::query();
+
+    // Filter by categories
+    if (request()->has('categories')) {
+        $products->whereIn('category_id', request('categories'));
+    }
+
+    // Filter by brands
+    if (request()->has('marques')) {
+        $products->whereIn('brand_id', request('marques'));
+    }
+
+    // Filter by price range
+    if (request()->has('min_price')) {
+        $products->where('price', '>=', request('min_price'));
+    }
+    if (request()->has('max_price')) {
+        $products->where('price', '<=', request('max_price'));
+    }
+ 
+    $products = $products->where('status_id', 1)
         ->orderBy('id', 'DESC')
-        ->paginate(12);
+        ->paginate(5);
 
     $categories = Category::all(); // Récupérer toutes les catégories
     $marques = Brand::all(); 

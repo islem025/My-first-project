@@ -14,7 +14,8 @@
                         @foreach ($categories as $category)
                         <li class="item flex justify-between items-center mb-5">
                             <div class="flex space-x-[14px] items-center">
-                                <input id="category_{{ $category->id }}" type="checkbox" name="categories[]" value="{{ $category->id }}">
+                                <input id="category_{{ $category->id }}" type="checkbox" name="categories[]" value="{{ $category->id }}"
+                                    {{ in_array($category->id, request('categories', [])) ? 'checked' : '' }}>
                                 <label for="category_{{ $category->id }}" class="text-xs font-black font-400 capitalize">
                                     {{ $category->name }}
                                 </label>
@@ -31,11 +32,26 @@
                     <h1 class="text-black text-base font-500">Price Range</h1>
                 </div>
                 <div class="price-range mb-5">
-                    <input type="range" name="min_price" min="10" max="1000" step="1" value="200">
-                    <input type="range" name="max_price" min="10" max="1000" step="1" value="500">
-                    <p class="text-xs text-qblack font-400">Price: $<span id="price-min">200</span> - $<span id="price-max">500</span></p>
-                </div>
+                    <div class="flex gap-4 items-center">
+                        <div class="flex flex-col">
+                            <label for="min_price" class="text-sm mb-1">Min</label>
+                            <input type="number" id="min_price" name="min_price" min="10" max="1000" 
+                                value="{{ request('min_price', 200) }}" 
+                                class="w-24 p-2 border rounded" 
+                                placeholder="Min">
+                        </div>
+                     
+                        <div class="flex flex-col">
+                            <label for="max_price" class="text-sm mb-1">Max</label>
+                            <input type="number" id="max_price" name="max_price" min="10" max="1000" 
+                                value="{{ request('max_price', 500) }}" 
+                                class="w-24 p-2 border rounded" 
+                                placeholder="Max">
+                        </div>
+                    </div>
+                 </div>
             </div>
+           
 
             <!-- Marques -->
             <div class="filter-subject-item pb-10 border-b border-qgray-border mt-10">
@@ -47,7 +63,8 @@
                         @foreach ($marques as $marque)
                         <li class="item flex justify-between items-center mb-5">
                             <div class="flex space-x-[14px] items-center">
-                                <input type="checkbox" id="marque_{{ $marque->id }}" name="marques[]" value="{{ $marque->id }}">
+                                <input type="checkbox" id="marque_{{ $marque->id }}" name="marques[]" value="{{ $marque->id }}"
+                                    {{ in_array($marque->id, request('marques', [])) ? 'checked' : '' }}>
                                 <label for="marque_{{ $marque->id }}">{{ $marque->name }}</label>
                             </div>
                         </li>

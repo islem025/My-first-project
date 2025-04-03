@@ -27,7 +27,37 @@
     <title>{{ $pageTitle }} - TechXplore</title>
     <meta name="description" content="{{ $pageTitle }} | Multivendor E-commerce" />
     <meta name="next-size-adjust" />
-
+    <style>
+        .pagination {
+            display: flex;
+            padding-left: 0;
+            list-style: none;
+        }
+        .page-link {
+            position: relative;
+            display: block;
+            color: #0d6efd;
+            text-decoration: none;
+            background-color: #fff;
+            border: 1px solid #dee2e6;
+            padding: .375rem .75rem;
+        }
+        .page-item:not(:first-child) .page-link {
+            margin-left: -1px;
+        }
+        .page-item.active .page-link {
+            z-index: 3;
+            color: #fff;
+            background-color: #0d6efd;
+            border-color: #0d6efd;
+        }
+        .page-item.disabled .page-link {
+            color: #6c757d;
+            pointer-events: none;
+            background-color: #fff;
+            border-color: #dee2e6;
+        }
+    </style>
     <script src="{{ asset('_next') }}/static/chunks/polyfills-c67a75d1b6f99dc8.js" crossorigin="" noModule=""></script>
 </head>
 
