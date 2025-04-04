@@ -7,6 +7,9 @@ use App\Http\Controllers\CategoryController;
  
 Route::get('/',[HomeController::class, 'welcome'])->name('welcome');
 Route::get('/search',[ProductController::class, 'search'])->name('searchProduct');
+Route::get('/login',[HomeController::class, 'login'])->name('login');
+Route::get('/inscription',[HomeController::class, 'inscription'])->name('inscription');
+Route::get('/profile',[HomeController::class, 'profile'])->name('profile');
 
 
 

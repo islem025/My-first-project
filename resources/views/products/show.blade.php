@@ -1,4 +1,4 @@
-@extends('layout', ['pageTitle' => 'Catalogue'])
+@extends('layout', ['pageTitle' => 'Fiche Produit'])
 @section('content')
     <div class="w-full  pt-0 pb-0">
         <div class="single-product-wrapper w-full ">

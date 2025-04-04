@@ -884,7 +884,15 @@
                                 </div>
 
                                 <div>
-                                    <a href="profile.html"><span><svg width="21" height="20"
+                                    <a href="<?php
+                                        if(isset($_SESSION['user_connect'])){
+                                            echo route('profile');
+
+                                        }else{
+                                            echo route('login');
+                                        }
+                                    
+                                    ?>"><span><svg width="21" height="20"
                                                 viewBox="0 0 21 20" fill="none"
                                                 xmlns="http://www.w3.org/2000/svg">
                                                 <path
