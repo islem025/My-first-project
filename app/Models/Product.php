@@ -30,7 +30,15 @@ class Product extends Model
     {
         return asset('storage') . '/' . $this->image;
     }
-
+    
+    public function getPercentAttribute()
+    {
+        if (empty($this->discount)) {
+            return round(($this->discount/$this->price)*100); 
+        } else {
+           return false;
+        }
+    }
     public function getFinalPriceHtmlAttribute()
     {
 

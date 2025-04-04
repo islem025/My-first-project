@@ -33,6 +33,7 @@
             padding-left: 0;
             list-style: none;
         }
+
         .page-link {
             position: relative;
             display: block;
@@ -42,15 +43,18 @@
             border: 1px solid #dee2e6;
             padding: .375rem .75rem;
         }
+
         .page-item:not(:first-child) .page-link {
             margin-left: -1px;
         }
+
         .page-item.active .page-link {
             z-index: 3;
             color: #fff;
             background-color: #0d6efd;
             border-color: #0d6efd;
         }
+
         .page-item.disabled .page-link {
             color: #6c757d;
             pointer-events: none;
@@ -599,7 +603,7 @@
                         <div class="flex justify-between items-center h-full">
                             <div>
                                 <a href="index.html"><img width="152" height="36"
-                                        src="assets/images/logo-3.svg" alt="logo" /></a>
+                                        src="{{asset('assets')}}/images/logo-3.svg" alt="logo" /></a>
                             </div>
 
                             <div class="w-[517px] h-[44px]">
@@ -909,7 +913,7 @@
                     </div>
 
                     <div>
-                        <a href="index.html"><img width="152" height="36" src="assets/images/logo-3.svg"
+                        <a href="index.html"><img width="152" height="36" src="{{asset('assets')}}/images/logo-3.svg"
                                 alt="logo" /></a>
                     </div>
 
@@ -933,7 +937,7 @@
                     <div class="w-full h-full relative">
                         <div class="w-full h-full flex justify-between items-center">
                             <div class="category-and-nav flex xl:space-x-7 space-x-3 items-center">
-                              
+
 
                                 <div class="nav">
                                     <ul class="nav-wrapper flex xl:space-x-10 space-x-5">
@@ -960,22 +964,32 @@
 
                             </div>
 
-                            <div class="become-seller-btn"><a href="become-saller.html">
-                                    <div
-                                        class="black-btn w-[161px] h-[40px] flex justify-center items-center cursor-pointer">
-                                        <div class="flex space-x-2 items-center"><span class="text-sm font-600">Become
-                                                a Seller</span><span><svg class="fill-current" width="6"
-                                                    height="10" viewBox="0 0 6 10" fill="none"
-                                                    xmlns="http://www.w3.org/2000/svg">
-                                                    <rect x="1.08984" width="6.94106" height="1.54246"
-                                                        transform="rotate(45 1.08984 0)" fill="white"></rect>
-                                                    <rect x="6" y="4.9082" width="6.94106" height="1.54246"
-                                                        transform="rotate(135 6 4.9082)" fill="white"></rect>
-                                                </svg></span></div>
+                            @if (Auth::user() && Auth::user()->role != 0)
+                                <div class="become-seller-btn"><a href="become-saller.html">
+                                        <div
+                                            class="black-btn w-[161px] h-[40px] flex justify-center items-center cursor-pointer">
+                                            <a href="{{ route('filament.admin.resources.products.create') }}"><div class="flex space-x-2 items-center">
+                                                
+                                                    <span class="text-sm font-600">Ajouter Produit</span><span><svg
+                                                            class="fill-current" width="6" height="10"
+                                                            viewBox="0 0 6 10" fill="none"
+                                                            xmlns="http://www.w3.org/2000/svg">
+                                                            <rect x="1.08984" width="6.94106" height="1.54246"
+                                                                transform="rotate(45 1.08984 0)" fill="white">
+                                                            </rect>
+                                                            <rect x="6" y="4.9082" width="6.94106" height="1.54246"
+                                                                transform="rotate(135 6 4.9082)" fill="white">
+                                                            </rect>
+                                                        </svg>
+                                                    </span>
+                                                
+                                            </div></a>
 
-                                    </div>
+                                        </div>
 
-                                </a></div>
+                                    </a>
+                                </div>
+                            @endif
 
                         </div>
 
@@ -994,7 +1008,7 @@
             <div class="container-x block mx-auto pt-[56px]">
                 <div class="w-full flex flex-col items-center mb-[50px]">
                     <div class="mb-[40px]"><a href="index.html"><img width="152" height="36"
-                                src="assets/images/logo-3.svg" alt="logo" /></a></div>
+                                src="{{asset('assets')}}/images/logo-3.svg" alt="logo" /></a></div>
 
                     <div class="w-full h-[1px] bg-[#E9E9E9]"></div>
 
@@ -1101,16 +1115,14 @@
                                     <path
                                         d="M12 16H4C1.9 16 0 14.1 0 12V4C0 1.9 1.9 0 4 0H12C14.1 0 16 1.9 16 4V12C16 14.1 14.1 16 12 16ZM4 2C3.1 2 2 3.1 2 4V12C2 13 3 14 4 14H12C12.9 14 14 12.9 14 12V4C14 3.1 12.9 2 12 2H4Z">
                                     </path>
-                                </svg></a><a href="#"><svg width="10" height="16"
-                                    viewBox="0 0 10 16" fill="none"
-                                    class="fill-current text-qgray hover:text-qblack"
+                                </svg></a><a href="#"><svg width="10" height="16" viewBox="0 0 10 16"
+                                    fill="none" class="fill-current text-qgray hover:text-qblack"
                                     xmlns="http://www.w3.org/2000/svg">
                                     <path
                                         d="M3 16V9H0V6H3V4C3 1.3 4.7 0 7.1 0C8.3 0 9.2 0.1 9.5 0.1V2.9H7.8C6.5 2.9 6.2 3.5 6.2 4.4V6H10L9 9H6.3V16H3Z">
                                     </path>
-                                </svg></a><a href="#"><svg width="16" height="12"
-                                    viewBox="0 0 16 12" fill="none"
-                                    class="fill-current text-qgray hover:text-qblack"
+                                </svg></a><a href="#"><svg width="16" height="12" viewBox="0 0 16 12"
+                                    fill="none" class="fill-current text-qgray hover:text-qblack"
                                     xmlns="http://www.w3.org/2000/svg">
                                     <path
                                         d="M15.8 2.8C15.6 1.5 15 0.6 13.6 0.4C11.4 8.9407e-08 8 0 8 0C8 0 4.6 8.9407e-08 2.4 0.4C1 0.6 0.3 1.5 0.2 2.8C0 4.1 0 6 0 6C0 6 0 7.9 0.2 9.2C0.4 10.5 1 11.4 2.4 11.6C4.6 12 8 12 8 12C8 12 11.4 12 13.6 11.6C15 11.3 15.6 10.5 15.8 9.2C16 7.9 16 6 16 6C16 6 16 4.1 15.8 2.8ZM6 9V3L11 6L6 9Z">

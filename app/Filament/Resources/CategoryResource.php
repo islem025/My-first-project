@@ -136,4 +136,48 @@ class CategoryResource extends Resource
             $record->save();
         }
     }
+
+    
+     /**
+     * Empêche les utilisateurs non-admins d'accéder à la liste des villes.
+     */
+    public static function canViewAny(): bool
+    {
+        return auth()->check() && auth()->user()->role==2;
+    }
+    /**
+     * Empêche les utilisateurs non admins de voir une ville spécifique.
+     */
+    public static function canView($record): bool
+    {
+        return auth()->check() && auth()->user()->role==2;
+    }
+
+    /**
+     * Empêche les utilisateurs non admins de créer de nouvelles villes.
+     */
+    public static function canCreate(): bool
+    {
+        return auth()->check() && auth()->user()->role==2;
+    }
+
+    /**
+     * Empêche les utilisateurs non admins de modifier une ville existante.
+     */
+    public static function canEdit($record): bool
+    {
+        return auth()->check() && auth()->user()->role==2;
+    }
+
+    /**
+     * Empêche les utilisateurs non admins de supprimer une ville.
+     */
+    public static function canDelete($record): bool
+    {
+        return auth()->check() && auth()->user()->role==2;
+    }
+    public static function canDeleteAny(): bool
+    {
+        return auth()->check() && auth()->user()->role == 2;
+    }
 }
