@@ -19,7 +19,7 @@
                                 <div class="w-full">
                                     <div
                                         class="w-full h-[600px] border border-qgray-border flex justify-center items-center overflow-hidden relative mb-3">
-                                        <img src="{{ asset('storage/app/products/' . $product->image) }}" class="object-contain" />
+                                        <img src="{{ asset('storage/' . $product->image) }}" class="object-contain" />
 
 
                                         <div
@@ -114,13 +114,15 @@
                                                 Cart</button></div>
                                     </div>
                                     <div data-aos="fade-up" class="mb-[20px]">
-                                        <p class="text-[13px] text-qgray leading-7"><span class="text-qblack">Brand
-                                                :</span> {{ $product->brand->name }}
-                                                </p>
-                                        <p class="text-[13px] text-qgray leading-7"><span class="text-qblack">Tags
-                                                :</span> Beer, Foamer</p>
-                                        <p class="text-[13px] text-qgray leading-7"><span class="text-qblack">SKU:</span>
-                                        {{ $product->sku }}</p>
+                                    <p class="text-[13px] text-qgray leading-7">
+                                      <span class="text-qblack">Category :</span> {{ $product->category->name }}
+                                   </p>
+                                        
+                                   <p class="text-[13px] text-qgray leading-7"><span class="text-qblack">SKU:</span> {{ $product->sku }}</p>
+                                   <p class="text-[13px] text-qgray leading-7">
+                                 <span class="text-qblack">Etat:</span> {{ $product->status->name }}
+                                  </p>
+
                                     </div>
                                   
                                 </div>

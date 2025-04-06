@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\DB;
 
+
 class Product extends Model
 {
     protected $fillable = [
@@ -98,6 +99,8 @@ class Product extends Model
     {
         return $this->hasMany(Media::class);
     }
+    
+
 
 
     /**

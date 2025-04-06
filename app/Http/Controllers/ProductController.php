@@ -40,6 +40,8 @@ class ProductController extends Controller
     $products = $products->where('status_id', 1)
         ->orderBy('id', 'DESC')
         ->paginate(5);
+    
+
 
     $categories = Category::all(); // Récupérer toutes les catégories
     $marques = Brand::all(); 
