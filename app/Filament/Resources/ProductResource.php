@@ -97,7 +97,7 @@ class ProductResource extends Resource
                 TextColumn::make('brand_id')->label('ID Marque'),
                 TextColumn::make('status_id')->label('ID Statut'),
                 TextColumn::make('price')->label('Prix')->sortable(),
-                ImageColumn::make('image')->label('Image principale'),
+                ImageColumn::make('image')->label('Image principale')->getStateUsing(fn ($record) => asset('storage/' . $record->image)),
             ])
             ->filters([])
             ->actions([

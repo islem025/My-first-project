@@ -49,7 +49,8 @@ class BrandResource extends Resource
             ->columns([
                 Tables\Columns\TextColumn::make('name')->label('Nom')->sortable()->searchable(),
                 Tables\Columns\TextColumn::make('description')->label('Description')->limit(50),
-                Tables\Columns\ImageColumn::make('image')->label('Image'),
+                Tables\Columns\ImageColumn::make('image')->label('Image')
+                ->getStateUsing(fn ($record) => asset('storage/' . $record->image)),
             ])
             ->filters([])
             ->actions([

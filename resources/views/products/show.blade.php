@@ -19,11 +19,26 @@
                                 <div class="w-full">
                                     <div
                                         class="w-full h-[600px] border border-qgray-border flex justify-center items-center overflow-hidden relative mb-3">
-                                        <img src="assets/images/product-details-1.png" alt=""
-                                            class="object-contain" />
+                                        <img src="{{ asset('storage/app/products/' . $product->image) }}" class="object-contain" />
+
+
                                         <div
                                             class="w-[80px] h-[80px] rounded-full bg-qyellow text-qblack flex justify-center items-center text-xl font-medium absolute left-[30px] top-[30px]">
-                                            <span>-50%</span>
+                                            <span>@php
+    $price = $product->price;
+    $discount = $product->discount;
+@endphp
+
+@if($discount && $price > 0)
+    @php
+        $percentage = round((($price - $discount) / $price) * 100);
+    @endphp
+    <p class="text-sm text-red-600 font-semibold">-{{ $percentage }}%</p>
+@else
+    <p class="text-sm text-gray-500">0%</p>
+@endif
+
+</span>
                                         </div>
                                     </div>
                                
@@ -31,10 +46,11 @@
                             </div>
                             <div class="flex-1">
                                 <div class="product-details w-full mt-10 lg:mt-0"><span data-aos="fade-up"
-                                        class="text-qgray text-xs font-normal uppercase tracking-wider mb-2 inline-block">Mobile
-                                        Phones</span>
+                                        class="text-qgray text-xs font-normal uppercase tracking-wider mb-2 inline-block">{{ $product->category->name }}
+                                        </span>
                                     <p data-aos="fade-up" class="text-xl font-medium text-qblack mb-4">{{ $product->name }}
                                     </p>
+                                    
                                     <div data-aos="fade-up" class="flex space-x-[10px] items-center mb-6">
                                         <div class="flex"><svg width="18" height="17" viewBox="0 0 18 17"
                                                 fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -68,11 +84,10 @@
                                        {!!$product->final_price_html!!}
                                         
                                         </div>
-                                    <p data-aos="fade-up" class="text-qgray text-sm text-normal mb-[30px] leading-7">It is a
-                                        long
-                                        established fact that a reader will be distracted by the readable there
-                                        content of a page when looking at its layout.</p>
-                                   
+                                    <p data-aos="fade-up" class="text-xl font-medium text-qblack mb-4">
+    {{ $product->description }}
+</p>
+
                                 
                                     <div data-aos="fade-up"
                                         class="quantity-card-wrapper w-full flex items-center h-[50px] space-x-[10px] mb-[30px]">
@@ -99,12 +114,13 @@
                                                 Cart</button></div>
                                     </div>
                                     <div data-aos="fade-up" class="mb-[20px]">
-                                        <p class="text-[13px] text-qgray leading-7"><span class="text-qblack">Category
-                                                :</span> Kitchen</p>
+                                        <p class="text-[13px] text-qgray leading-7"><span class="text-qblack">Brand
+                                                :</span> {{ $product->brand->name }}
+                                                </p>
                                         <p class="text-[13px] text-qgray leading-7"><span class="text-qblack">Tags
                                                 :</span> Beer, Foamer</p>
                                         <p class="text-[13px] text-qgray leading-7"><span class="text-qblack">SKU:</span>
-                                            KE-91039</p>
+                                        {{ $product->sku }}</p>
                                     </div>
                                   
                                 </div>

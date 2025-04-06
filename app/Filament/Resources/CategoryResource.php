@@ -83,7 +83,8 @@ class CategoryResource extends Resource
                 ImageColumn::make('image')
                     ->label(__('Image'))
                     ->disk('public')
-                    ->square(), // Affiche l'image en forme carrée
+                    ->square()
+                    ->getStateUsing(fn ($record) => asset('storage/' . $record->image)), // Affiche l'image en forme carrée
 
                 // Afficher le nom de la catégorie parente si elle existe
                 TextColumn::make('parent.name')
