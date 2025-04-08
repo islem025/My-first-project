@@ -12,8 +12,9 @@ Route::get('/search', [ProductController::class, 'search'])->name('searchProduct
 Route::get('/login', [HomeController::class, 'login'])->name('login');
 Route::get('/inscription', [HomeController::class, 'inscription'])->name('inscription');
 Route::get('/profile', [HomeController::class, 'profile'])->name('profile');
-Route::get('/register', [ClientController::class, 'form_register']);
-Route::post('/register/traitement', [ClientController::class, 'traitement_register']);
+Route::get('/register', [HomeController::class, 'inscription'])->name('register.form');
+Route::post('/register/traitement', [HomeController::class, 'traitement_register'])->name('register.process');
+
 
 
 // Routes pour le CRUD des produits
