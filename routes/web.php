@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CartController;
 use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProductController;
@@ -25,6 +26,10 @@ Route::get('/modifierProfile', [AuthController::class, 'profileEdit'])->name('pr
 Route::get('/profileUpdate', [AuthController::class, 'profileUpdate'])->name('profile.update');
 Route::get('/orders', [HomeController::class, 'orders'])->name('orders.index');
 
+
+Route::post('/cart/add', [CartController::class, 'add'])->name('cart.add');
+Route::get('/cart/items', [CartController::class, 'items'])->name('cart.items');
+Route::post('/cart/remove', [CartController::class, 'remove'])->name('cart.remove');
 
 // Routes pour le CRUD des produits
 Route::resource('products', ProductController::class);

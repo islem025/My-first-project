@@ -25,32 +25,32 @@
                                         <div
                                             class="w-[80px] h-[80px] rounded-full bg-qyellow text-qblack flex justify-center items-center text-xl font-medium absolute left-[30px] top-[30px]">
                                             <span>@php
-    $price = $product->price;
-    $discount = $product->discount;
-@endphp
+                                                $price = $product->price;
+                                                $discount = $product->discount;
+                                            @endphp
 
-@if($discount && $price > 0)
-    @php
-        $percentage = round((($price - $discount) / $price) * 100);
-    @endphp
-    <p class="text-sm text-red-600 font-semibold">-{{ $percentage }}%</p>
-@else
-    <p class="text-sm text-gray-500">0%</p>
-@endif
+                                                @if ($discount && $price > 0)
+                                                    @php
+                                                        $percentage = round((($price - $discount) / $price) * 100);
+                                                    @endphp
+                                                    <p class="text-sm text-red-600 font-semibold">-{{ $percentage }}%</p>
+                                                @else
+                                                    <p class="text-sm text-gray-500">0%</p>
+                                                @endif
 
-</span>
+                                            </span>
                                         </div>
                                     </div>
-                               
+
                                 </div>
                             </div>
                             <div class="flex-1">
                                 <div class="product-details w-full mt-10 lg:mt-0"><span data-aos="fade-up"
                                         class="text-qgray text-xs font-normal uppercase tracking-wider mb-2 inline-block">{{ $product->category->name }}
-                                        </span>
+                                    </span>
                                     <p data-aos="fade-up" class="text-xl font-medium text-qblack mb-4">{{ $product->name }}
                                     </p>
-                                    
+
                                     <div data-aos="fade-up" class="flex space-x-[10px] items-center mb-6">
                                         <div class="flex"><svg width="18" height="17" viewBox="0 0 18 17"
                                                 fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -81,59 +81,70 @@
                                             Reviews</span>
                                     </div>
                                     <div data-aos="fade-up" class="flex space-x-2 items-center mb-7">
-                                       {!!$product->final_price_html!!}
-                                        
-                                        </div>
+                                        {!! $product->final_price_html !!}
+
+                                    </div>
                                     <p data-aos="fade-up" class="text-xl font-medium text-qblack mb-4">
-    {{ $product->description }}
-</p>
+                                        {{ $product->description }}
+                                    </p>
+
+
+                                    <div data-aos="fade-up" class="quantity-card-wrapper w-full flex items-center h-[50px] space-x-[10px] mb-[30px]">
+                                        <div class="w-[120px] h-full px-[26px] flex items-center border border-qgray-border">
+                                            <div class="flex justify-between items-center w-full">
+                                                <button type="button" class="text-base text-qgray" onclick="updateQuantity(-1)">-</button>
+                                                <span class="text-qblack" id="quantity">1</span>
+                                                <button type="button" class="text-base text-qgray" onclick="updateQuantity(1)">+</button>
+                                            </div>
+                                        </div>
+                                        <div class="w-[60px] h-full flex justify-center items-center border border-qgray-border">
+                                            <button type="button" id="wishlistBtn">
+                                                <span>
+                                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                        <path d="M17 1C14.9 1 13.1 2.1 12 3.7C10.9 2.1 9.1 1 7 1C3.7 1 1 3.7 1 7C1 13 12 22 12 22C12 22 23 13 23 7C23 3.7 20.3 1 17 1Z" 
+                                                            stroke="#D5D5D5" stroke-width="2" stroke-miterlimit="10" stroke-linecap="square"></path>
+                                                    </svg>
+                                                </span>
+                                            </button>
+                                        </div>
+                                        <div class="flex-1 h-full">
+                                            <button type="button" onclick="addToCart('{{ $product->id }}')" class="black-btn text-sm font-semibold w-full h-full">
+                                                Add To Cart
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <script>
+                                 
+
+                                    function updateQuantity(val) {
+                                        quantity = Math.max(1, quantity + val);
+                                        document.getElementById('quantity').textContent = quantity;
+                                    }
 
                                 
-                                    <div data-aos="fade-up"
-                                        class="quantity-card-wrapper w-full flex items-center h-[50px] space-x-[10px] mb-[30px]">
-                                        <div
-                                            class="w-[120px] h-full px-[26px] flex items-center border border-qgray-border">
-                                            <div class="flex justify-between items-center w-full"><button type="button"
-                                                    class="text-base text-qgray">-</button><span
-                                                    class="text-qblack">1</span><button type="button"
-                                                    class="text-base text-qgray">+</button></div>
-                                        </div>
-                                        <div
-                                            class="w-[60px] h-full flex justify-center items-center border border-qgray-border">
-                                            <button type="button"><span><svg width="24" height="24"
-                                                        viewBox="0 0 24 24" fill="none"
-                                                        xmlns="http://www.w3.org/2000/svg">
-                                                        <path
-                                                            d="M17 1C14.9 1 13.1 2.1 12 3.7C10.9 2.1 9.1 1 7 1C3.7 1 1 3.7 1 7C1 13 12 22 12 22C12 22 23 13 23 7C23 3.7 20.3 1 17 1Z"
-                                                            stroke="#D5D5D5" stroke-width="2" stroke-miterlimit="10"
-                                                            stroke-linecap="square"></path>
-                                                    </svg></span></button>
-                                        </div>
-                                        <div class="flex-1 h-full"><button type="button"
-                                                class="black-btn text-sm font-semibold w-full h-full">Add To
-                                                Cart</button></div>
-                                    </div>
+                                    </script>
                                     <div data-aos="fade-up" class="mb-[20px]">
-                                    <p class="text-[13px] text-qgray leading-7">
-                                      <span class="text-qblack">Category :</span> {{ $product->category->name }}
-                                   </p>
-                                        
-                                   <p class="text-[13px] text-qgray leading-7"><span class="text-qblack">SKU:</span> {{ $product->sku }}</p>
-                                   <p class="text-[13px] text-qgray leading-7">
-                                 <span class="text-qblack">Etat:</span> {{ $product->status->name }}
-                                  </p>
+                                        <p class="text-[13px] text-qgray leading-7">
+                                            <span class="text-qblack">Category :</span> {{ $product->category->name }}
+                                        </p>
+
+                                        <p class="text-[13px] text-qgray leading-7"><span class="text-qblack">SKU:</span>
+                                            {{ $product->sku }}</p>
+                                        <p class="text-[13px] text-qgray leading-7">
+                                            <span class="text-qblack">Etat:</span> {{ $product->status->name }}
+                                        </p>
 
                                     </div>
-                                  
+
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-       
-             
+
+
         </div>
     </div>
- 
 @endsection

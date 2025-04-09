@@ -57,7 +57,13 @@ class Product extends Model
 
         return $html;
     }
-
+    public function getFinalPriceAttribute()
+    {
+        if ($this->discount) {
+            return $this->discount;
+        }
+        return $this->price;
+    }
 
 
     /**
