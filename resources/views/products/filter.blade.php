@@ -3,7 +3,19 @@
 
         <!-- Début du formulaire -->
         <form method="GET" action="{{ route('searchProduct') }}">
-
+            <!-- Mots clés -->
+            <div class="filter-subject-item pb-10 border-b border-qgray-border">
+                <div class="subject-title mb-[30px]">
+                    <h1 class="text-black text-base font-500">Keywords</h1>
+                </div>
+                <div class="filter-items">
+                    <input type="text" 
+                           name="keywords" 
+                           value="{{ request('keywords') }}"
+                           class="w-full p-2 border rounded" 
+                           placeholder="Search by keywords">
+                </div>
+            </div>
             <!-- Catégories -->
             <div class="filter-subject-item pb-10 border-b border-qgray-border">
                 <div class="subject-title mb-[30px]">

@@ -19,6 +19,12 @@ class ProductController extends Controller
 {
     $products = Product::query();
 
+    // Filter by keywords
+    if (request()->has('keywords') && request('keywords') !== '') {
+        $keywords = request('keywords');
+        $products->where('name', 'LIKE', "%{$keywords}%")
+                ->orWhere('description', 'LIKE', "%{$keywords}%");
+    }
     // Filter by categories
     if (request()->has('categories')) {
         $products->whereIn('category_id', request('categories'));

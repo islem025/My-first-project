@@ -72,9 +72,6 @@
 
             <div class="w-full mt-5 px-5">
                 <div class="search-bar w-full h-[34px]  flex ">
-                    <div class="flex-1 bg-white h-full border border-r-0 border-[#E9E9E9]"><input type="text"
-                            class="w-full text-xs h-full focus:outline-none foucus:ring-0 placeholder:text-qgraytwo pl-2.5 "
-                            placeholder="Search Product..." /></div>
 
                     <div class="w-[40px] h-full bg-qh3-blue flex justify-center items-center"><span><svg width="23"
                                 height="23" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -501,30 +498,31 @@
 
     <div class="w-full overflow-x-hidden">
         <header class="  header-section-wrapper relative mb-4">
-        
+
 
             <div class="w-full h-[86px] bg-white quomodo-shop-middle-bar lg:block hidden">
                 <div class="container-x mx-auto h-full">
                     <div class="relative h-full">
                         <div class="flex justify-between items-center h-full">
                             <div>
-                                <a href="index.html"><img width="152" height="36"
-                                        src="{{asset('assets')}}/logo.jpg" alt="logo" /></a>
+                                <a href="{{route('welcome')}}"><img width="152" height="36"
+                                        src="{{ asset('assets') }}/logo.jpg" alt="logo" /></a>
                             </div>
 
                             <div class="w-[517px] h-[44px]">
                                 <div
                                     class="w-full h-full flex items-center  border border-qgray-border bg-white search-com">
                                     <div class="flex-1 bg-red-500 h-full w-full">
-                                        <form class="h-full" action="#"><input type="text"
-                                                class="search-input" placeholder="Search Product..." /></form>
+                                        <form id="formsearch" class="h-full flex" action="{{ route('searchProduct') }}" method="GET">
+                                            <input type="text" class="search-input flex-1" name="keywords" placeholder="Search Product..." />
+                                            <button class="w-[93px] h-full text-sm font-600 bg-qh3-blue text-white" type="submit">Search</button>
+                                        </form>
                                     </div>
 
                                     <div class="w-[1px] h-[22px] bg-qgray-border"></div>
 
 
-                                    <button class=" w-[93px] h-full text-sm font-600  bg-qh3-blue text-white"
-                                        type="button">Search</button>
+                                  
                                 </div>
 
                             </div>
@@ -791,12 +789,11 @@
 
                                 <div>
                                     <a href="<?php
-                                        if(Auth()->check()){
-                                            echo route('profile');
-
-                                        }else{
-                                            echo route('login');
-                                        }
+                                    if (Auth()->check()) {
+                                        echo route('profile');
+                                    } else {
+                                        echo route('login');
+                                    }
                                     
                                     ?>"><span><svg width="21" height="20"
                                                 viewBox="0 0 21 20" fill="none"
@@ -827,7 +824,7 @@
                     </div>
 
                     <div>
-                        <a href="index.html">TechXplore</a>
+                        <a href="{{route('welcome')}}">TechXplore</a>
                     </div>
 
                     <div class="cart relative cursor-pointer"><a href="cart.html"><span><svg width="18"
@@ -881,8 +878,9 @@
                                 <div class="become-seller-btn"><a href="become-saller.html">
                                         <div
                                             class="black-btn w-[161px] h-[40px] flex justify-center items-center cursor-pointer">
-                                            <a href="{{ route('filament.admin.resources.products.create') }}"><div class="flex space-x-2 items-center">
-                                                
+                                            <a href="{{ route('filament.admin.resources.products.create') }}">
+                                                <div class="flex space-x-2 items-center">
+
                                                     <span class="text-sm font-600">Ajouter Produit</span><span><svg
                                                             class="fill-current" width="6" height="10"
                                                             viewBox="0 0 6 10" fill="none"
@@ -895,8 +893,9 @@
                                                             </rect>
                                                         </svg>
                                                     </span>
-                                                
-                                            </div></a>
+
+                                                </div>
+                                            </a>
 
                                         </div>
 
@@ -920,100 +919,16 @@
         <footer class="footer-section-wrapper bg-white print:hidden">
             <div class="container-x block mx-auto pt-[56px]">
                 <div class="w-full flex flex-col items-center mb-[50px]">
-                    <div class="mb-[40px]"><a href="index.html"><img width="152" height="36"
-                                src="{{asset('assets')}}/logo.jpg" alt="logo" /></a></div>
+                    <div class="mb-[40px]"><a href="{{route('welcome')}}"><img width="152" height="36"
+                                src="{{ asset('assets') }}/logo.jpg" alt="logo" /></a></div>
 
                     <div class="w-full h-[1px] bg-[#E9E9E9]"></div>
 
                 </div>
 
-                <div class="lg:flex justify-between mb-[50px]">
-                    <div class="lg:w-[424px]  ml-0 w-full mb-10 lg:mb-0">
-                        <h1 class="text-[18] font-500 text-[#2F2F2F] mb-5">About Us</h1>
-                        <p class="text-[#9A9A9A] text-[15px] w-[247px] leading-[28px]">We know there are a lot of
-                            threa developers our but we pride into a firm in the industry.</p>
-                    </div>
 
-                    <div class="flex-1 lg:flex">
-                        <div class="lg:w-1/3 w-full mb-10 lg:mb-0">
-                            <div class="mb-5">
-                                <h6 class="text-[18] font-500 text-[#2F2F2F]">Feature</h6>
-                            </div>
 
-                            <div>
-
-                                <ul class="flex flex-col space-y-4 ">
-                                    <li><a href="about.html"><span
-                                                class="text-[#9A9A9A] text-[15px] hover:text-qblack border-b border-transparent hover:border-qblack cursor-pointer capitalize">About
-                                                Us</span></a></li>
-                                    <li><a href="terms-condition.html"><span
-                                                class="text-[#9A9A9A] text-[15px] hover:text-qblack border-b border-transparent hover:border-qblack cursor-pointer capitalize">Terms
-                                                Condition</span></a></li>
-                                    <li><a href="all-products.html"><span
-                                                class="text-[#9A9A9A] text-[15px] hover:text-qblack border-b border-transparent hover:border-qblack cursor-pointer capitalize">Best
-                                                Products</span></a></li>
-                                </ul>
-                            </div>
-
-                        </div>
-
-                        <div class="lg:w-1/3 lg:flex lg:flex-col items-center w-full mb-10 lg:mb-0 ">
-                            <div>
-
-                                <div class="mb-5">
-                                    <h6 class="text-[18] font-500 text-[#2F2F2F]">General Links</h6>
-                                </div>
-
-                                <div>
-
-                                    <ul class="flex flex-col space-y-4 ">
-                                        <li><a href="blogs.html"><span
-                                                    class="text-[#9A9A9A] text-[15px] hover:text-qblack border-b border-transparent hover:border-qblack cursor-pointer capitalize">Blog</span></a>
-                                        </li>
-                                        <li><a href="tracking-order.html"><span
-                                                    class="text-[#9A9A9A] text-[15px] hover:text-qblack border-b border-transparent hover:border-qblack cursor-pointer capitalize">Tracking
-                                                    Order</span></a></li>
-                                        <li><a href="become-saller.html"><span
-                                                    class="text-[#9A9A9A] text-[15px] hover:text-qblack border-b border-transparent hover:border-qblack cursor-pointer capitalize">Become
-                                                    Seller</span></a></li>
-                                    </ul>
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                        <div class="lg:w-1/3 lg:flex lg:flex-col items-center w-full mb-10 lg:mb-0">
-                            <div>
-
-                                <div class="mb-5">
-                                    <h6 class="text-[18] font-500 text-[#2F2F2F]">Helpful</h6>
-                                </div>
-
-                                <div>
-
-                                    <ul class="flex flex-col space-y-4 ">
-                                        <li><a href="flash-sale.html"><span
-                                                    class="text-[#9A9A9A] text-[15px] hover:text-qblack border-b border-transparent hover:border-qblack cursor-pointer capitalize">Flash
-                                                    Sale</span></a></li>
-                                        <li><a href="faq.html"><span
-                                                    class="text-[#9A9A9A] text-[15px] hover:text-qblack border-b border-transparent hover:border-qblack cursor-pointer capitalize">FAQ</span></a>
-                                        </li>
-                                        <li><a href="about.html"><span
-                                                    class="text-[#9A9A9A] text-[15px] hover:text-qblack border-b border-transparent hover:border-qblack cursor-pointer capitalize">Support</span></a>
-                                        </li>
-                                    </ul>
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <div class="bottom-bar border-t border-qgray-border lg:h-[82px] lg:flex justify-between items-center">
+                <div class="bottom-bar  lg:h-[82px] lg:flex justify-between items-center">
                     <div class="flex lg:space-x-5 justify-between items-center mb-3">
                         <div class="flex space-x-5 items-center"><a href="#"><svg width="16"
                                     height="16" viewBox="0 0 16 16" fill="none"
@@ -1042,8 +957,8 @@
                                     </path>
                                 </svg></a></div>
                         <span class="sm:text-base text-[10px] text-qgray font-300">©2022<a
-                                href="https://quomodosoft.com/" target="_blank" rel="noreferrer"
-                                class="font-500 text-qblack mx-1">Quomodosoft</a>All rights reserved</span>
+                                href="" target="_blank" rel="noreferrer"
+                                class="font-500 text-qblack mx-1">TechXplore</a>All rights reserved</span>
                     </div>
 
                     <div class=""><a href="#"><img width="318" height="28"

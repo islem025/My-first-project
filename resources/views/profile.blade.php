@@ -32,7 +32,7 @@
     <div class="flex">
         <!-- Sidebar -->
         <div class="w-64 h-screen bg-gray-800 fixed">
-            <h3 class="text-white text-center py-4 text-xl">Menu</h3>
+            <a href="{{route('welcome')}}"><h3 class="text-white text-center py-4 text-xl"><img src="{{asset('assets/logo.JPG')}}"></h3></a>
             <nav class="mt-4">
                 <a href="#dashboard" class="block px-6 py-3 text-white hover:bg-gray-700 transition-colors">
                     <i class="fas fa-home mr-2"></i> Dashboard
@@ -56,6 +56,30 @@
             <div id="dashboard" class="block">
                 <h2 class="text-2xl font-bold mb-6">Dashboard</h2>
                 <!-- Dashboard content -->
+                <div class="bg-white shadow-md rounded-lg p-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-4">
+                            <div>
+                                <label class="text-gray-600 font-medium">Nom</label>
+                                <p class="text-gray-800">{{ Auth::user()->name }}</p>
+                            </div>
+                            <div>
+                                <label class="text-gray-600 font-medium">Email</label>
+                                <p class="text-gray-800">{{ Auth::user()->email }}</p>
+                            </div>
+
+                            <div>
+                                <label class="text-gray-600 font-medium">Genre</label>
+                                <p class="text-gray-800">{{ Auth::user()->sexe }}</p>
+                            </div>
+                            <div>
+                                <label class="text-gray-600 font-medium">Date d'inscription</label>
+                                <p class="text-gray-800">{{ Auth::user()->created_at->format('d/m/Y') }}</p>
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
             </div>
             
             <div id="orders" class="hidden">
