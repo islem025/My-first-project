@@ -35,7 +35,7 @@
                                 <div class="product-card-details px-[30px] pb-[30px] relative">
                                     <div
                                         class="absolute w-full h-10 px-[30px] left-0 top-40 group-hover:top-[85px] transition-all duration-300 ease-in-out">
-                                        <button type="button" class="blue-btn">
+                                        <button type="button" class="blue-btn" >
                                             <div class="flex items-center space-x-3"><span><svg width="14"
                                                         height="16" viewBox="0 0 14 16" fill="none"
                                                         xmlns="http://www.w3.org/2000/svg" class="fill-current">
