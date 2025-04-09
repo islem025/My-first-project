@@ -10,16 +10,23 @@ use Illuminate\Support\Facades\Validator;
 
 class AuthController extends Controller
 {
+
+    // Afficher le formulaire d'inscription
+    public function profile()
+    {
+        return view('profile');  // Vérifie que la vue 'profile' existe
+    }
+
     // Afficher le formulaire d'inscription
     public function showRegistrationForm()
     {
-        return view('auth.register');  // Vérifie que la vue 'register' existe
+        return view('inscription');  // Vérifie que la vue 'register' existe
     }
 
     // Afficher le formulaire de connexion
     public function showLoginForm()
     {
-        return view('auth.login');  // Vérifie que la vue 'login' existe
+        return view('login');  // Vérifie que la vue 'login' existe
     }
 
     // Gérer l'inscription

@@ -501,101 +501,7 @@
 
     <div class="w-full overflow-x-hidden">
         <header class="  header-section-wrapper relative mb-4">
-            <div class="w-full bg-white h-10 border-b border-qgray-border quomodo-shop-top-bar">
-                <div class="container-x mx-auto h-full">
-                    <div class="flex justify-between items-center h-full">
-                        <div class="topbar-nav">
-                            <ul class="flex space-x-6">
-                                <li><a href="index.html"><span
-                                            class="text-xs leading-6 text-qblack font-500">Account</span></a></li>
-                                <li><a href="tracking-order.html"><span
-                                            class="text-xs leading-6 text-qblack font-500">Track Order</span></a></li>
-                                <li><a href="faq.html"><span
-                                            class="text-xs leading-6 text-qblack font-500">Support</span></a></li>
-                            </ul>
-                        </div>
-
-                        <div class="topbar-dropdowns sm:block hidden">
-                            <div class="flex space-x-6">
-                                <div class="country-select flex space-x-1 items-center">
-                                    <div>
-                                        <img src="assets/images/country-logo-16x16.png" width="16" height="16"
-                                            alt="country logo" class="overflow-hidden rounded-full" />
-                                    </div>
-
-                                    <div class="my-select-box w-fit"><button type="button"
-                                            class="my-select-box-btn "><span>United State</span></button>
-                                        <div class="my-select-box-section ">
-                                            <ul class="list">
-                                                <li class="selected">United State</li>
-                                                <li class="">Bangladesh</li>
-                                                <li class="">India</li>
-                                            </ul>
-                                        </div>
-
-                                    </div>
-
-                                    <div>
-                                        <svg width="10" height="5" viewBox="0 0 10 5" fill="none"
-                                            class="fill-current qblack" xmlns="http://www.w3.org/2000/svg">
-                                            <rect x="9.18359" y="0.90918" width="5.78538" height="1.28564"
-                                                transform="rotate(135 9.18359 0.90918)"></rect>
-                                            <rect x="5.08984" y="5" width="5.78538" height="1.28564"
-                                                transform="rotate(-135 5.08984 5)"></rect>
-                                        </svg>
-                                    </div>
-
-                                </div>
-
-                                <div class="currency-select flex space-x-1 items-center">
-                                    <div class="my-select-box w-fit"><button type="button"
-                                            class="my-select-box-btn "><span>USD</span></button>
-                                        <div class="my-select-box-section ">
-                                            <ul class="list">
-                                                <li class="selected">USD</li>
-                                                <li class="">BDT</li>
-                                            </ul>
-                                        </div>
-
-                                    </div>
-                                    <svg width="10" height="5" viewBox="0 0 10 5" fill="none"
-                                        class="fill-current qblack" xmlns="http://www.w3.org/2000/svg">
-                                        <rect x="9.18359" y="0.90918" width="5.78538" height="1.28564"
-                                            transform="rotate(135 9.18359 0.90918)"></rect>
-                                        <rect x="5.08984" y="5" width="5.78538" height="1.28564"
-                                            transform="rotate(-135 5.08984 5)"></rect>
-                                    </svg>
-                                </div>
-
-                                <div class="language-select flex space-x-1 items-center">
-                                    <div class="my-select-box w-fit"><button type="button"
-                                            class="my-select-box-btn "><span>Bangla</span></button>
-                                        <div class="my-select-box-section ">
-                                            <ul class="list">
-                                                <li class="selected">Bangla</li>
-                                                <li class="">english</li>
-                                            </ul>
-                                        </div>
-
-                                    </div>
-                                    <svg width="10" height="5" viewBox="0 0 10 5" fill="none"
-                                        class="fill-current qblack" xmlns="http://www.w3.org/2000/svg">
-                                        <rect x="9.18359" y="0.90918" width="5.78538" height="1.28564"
-                                            transform="rotate(135 9.18359 0.90918)"></rect>
-                                        <rect x="5.08984" y="5" width="5.78538" height="1.28564"
-                                            transform="rotate(-135 5.08984 5)"></rect>
-                                    </svg>
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
+        
 
             <div class="w-full h-[86px] bg-white quomodo-shop-middle-bar lg:block hidden">
                 <div class="container-x mx-auto h-full">
@@ -603,7 +509,7 @@
                         <div class="flex justify-between items-center h-full">
                             <div>
                                 <a href="index.html"><img width="152" height="36"
-                                        src="{{asset('assets')}}/images/logo-3.svg" alt="logo" /></a>
+                                        src="{{asset('assets')}}/logo.jpg" alt="logo" /></a>
                             </div>
 
                             <div class="w-[517px] h-[44px]">
@@ -885,7 +791,7 @@
 
                                 <div>
                                     <a href="<?php
-                                        if(isset($_SESSION['user_connect'])){
+                                        if(Auth()->check()){
                                             echo route('profile');
 
                                         }else{
@@ -921,8 +827,7 @@
                     </div>
 
                     <div>
-                        <a href="index.html"><img width="152" height="36" src="{{asset('assets')}}/images/logo-3.svg"
-                                alt="logo" /></a>
+                        <a href="index.html">TechXplore</a>
                     </div>
 
                     <div class="cart relative cursor-pointer"><a href="cart.html"><span><svg width="18"
@@ -1016,7 +921,7 @@
             <div class="container-x block mx-auto pt-[56px]">
                 <div class="w-full flex flex-col items-center mb-[50px]">
                     <div class="mb-[40px]"><a href="index.html"><img width="152" height="36"
-                                src="{{asset('assets')}}/images/logo-3.svg" alt="logo" /></a></div>
+                                src="{{asset('assets')}}/logo.jpg" alt="logo" /></a></div>
 
                     <div class="w-full h-[1px] bg-[#E9E9E9]"></div>
 
