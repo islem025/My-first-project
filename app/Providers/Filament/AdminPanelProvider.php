@@ -27,9 +27,17 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
-            ->colors([
-                'primary' => Color::Amber,
+            ->brandName('TechXplore') // Le nom du titre
+            // Enlève cette ligne si tu ne veux pas afficher le logo
+            // ->brandLogo(asset('images/techxplore-logo.svg')) // Logo dans public/images/
+            ->favicon(asset('images/favicon.ico')) // Favicon dans public/images/
+            ->colors([ // Couleurs du panneau
+                'primary' => Color::Blue, // Couleur principale bleu
+                'success' => Color::Blue, // Success en bleu aussi
+                'danger' => Color::Blue, // Danger en bleu
+                'gray' => Color::Blue, // Gris en bleu aussi
             ])
+            ->darkMode(true) // Mode sombre activé (optionnel)
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\\Filament\\Pages')
             ->pages([
@@ -38,8 +46,6 @@ class AdminPanelProvider extends PanelProvider
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\\Filament\\Widgets')
             ->widgets([
                 Widgets\AccountWidget::class,
-               // Widgets\FilamentInfoWidget::class,
-               //Ici on va ajouter les stats
             ])
             ->middleware([
                 EncryptCookies::class,

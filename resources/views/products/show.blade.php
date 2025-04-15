@@ -132,7 +132,8 @@
                                         <p class="text-[13px] text-qgray leading-7"><span class="text-qblack">SKU:</span>
                                             {{ $product->sku }}</p>
                                         <p class="text-[13px] text-qgray leading-7">
-                                            <span class="text-qblack">Etat:</span> {{ $product->status->name }}
+                                        <span class="text-qblack">Etat:</span> {{ $product->active ? 'Actif' : 'Désactivé' }}
+
                                         </p>
 
                                     </div>
