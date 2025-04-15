@@ -35,13 +35,30 @@ class ProductResource extends Resource
             ->schema([
                 Section::make('') // Section principale (gauche)
                     ->schema([
+
+                        
                         // Informations générales
                         Section::make('Informations générales')
                             ->schema([
                                 TextInput::make('name')->label('Nom du produit')->required(),
                                 TextInput::make('sku')->label('Sku du produit')->required(),
                                 Textarea::make('description')->label('Description')->required(),
-                                Select::make('status_id')->label('Etat')->relationship('status','name')->searchable()->preload(),
+                                Section::make('Informations générales')
+    ->schema([
+        TextInput::make('name')->label('Nom du produit')->required(),
+        TextInput::make('sku')->label('Sku du produit')->required(),
+        Textarea::make('description')->label('Description')->required(),
+        Select::make('active')->label('Etat')->options([
+            true => 'Actif',
+            false => 'Désactivé',
+        ]),
+        
+        Select::make('category_id')->label('Catégorie')->relationship('category','name')->searchable()->preload(),
+        Select::make('brand_id')->label('Marque')->relationship('Brand','name')->searchable()->preload(),
+    ])
+    ->columns(1)
+    ->columnSpan(1),
+
                                 Select::make('category_id')->label('Catégorie')->relationship('category','name')->searchable()->preload(),
                                 Select::make('brand_id')->label('Marque')->relationship('Brand','name')->searchable()->preload(),
                             ])
@@ -95,7 +112,10 @@ class ProductResource extends Resource
                 TextColumn::make('name')->label('Nom'),
                 TextColumn::make('category_id')->label('ID Catégorie'),
                 TextColumn::make('brand_id')->label('ID Marque'),
-                TextColumn::make('status_id')->label('ID Statut'),
+                TextColumn::make('active')
+                ->label('Statut')
+                ->formatStateUsing(fn ($state) => $state ? 'Actif' : 'Désactivé'),
+            
                 TextColumn::make('price')->label('Prix')->sortable(),
                 ImageColumn::make('image')->label('Image principale')->getStateUsing(fn ($record) => asset('storage/' . $record->image)),
             ])
