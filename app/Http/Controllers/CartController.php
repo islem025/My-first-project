@@ -100,4 +100,40 @@ class CartController extends Controller
 
         return view('cart.show', compact('items', 'total'));
     }
+    public function update(Request $request)
+    {
+        // Récupérer le panier à partir de la session
+        $cart = session()->get('cart', []);
+        // Vérifier si l'article existe dans le panier
+        $product_id = $request->product_id;
+        $quantity = $request->quantity;
+    
+        if (isset($cart[$product_id])) {
+            // Mettre à jour la quantité de l'article
+            $cart[$product_id]['quantity'] = $quantity;
+            session()->put('cart', $cart);
+    
+            // Calculer le total du panier après la mise à jour
+            $total = 0;
+            foreach ($cart as $product_id => $item) {
+                $total += $item['quantity'] * Product::find($product_id)->final_price;
+            }
+    
+            // Calculer le montant de la ligne spécifique pour l'item mis à jour
+            $line_total = $cart[$product_id]['quantity'] * Product::find($product_id)->final_price;
+    
+            // Renvoyer la réponse JSON avec un message de succès, le nouveau total, et le montant de la ligne
+            return response()->json([
+                'success' => true,
+                'message' => 'Quantité mise à jour avec succès.',
+                'total' => $total . ' DT',
+                'line_total' => sprintf('%.3f', $line_total) . ' DT'
+            ]);
+        }
+    
+        // Si l'article n'est pas trouvé, renvoyer une réponse d'échec
+        return response()->json(['success' => false, 'message' => 'Produit non trouvé.']);
+    }
+    
+    
 }

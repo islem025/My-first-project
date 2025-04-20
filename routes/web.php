@@ -31,7 +31,7 @@ Route::get('/orders', [HomeController::class, 'orders'])->name('orders.index');
 Route::post('/cart/add', [CartController::class, 'add'])->name('cart.add');
 Route::get('/cart/items', [CartController::class, 'items'])->name('cart.items');
 Route::post('/cart/remove', [CartController::class, 'remove'])->name('cart.remove');
-
+Route::post('/cart/update', [CartController::class, 'update'])->name('cart.update');
 Route::get('/cart/show', [CartController::class, 'show'])->name('cart.show');
 Route::get('/checkout/items', [CheckoutController::class, 'show'])->name('checkout.show');
 

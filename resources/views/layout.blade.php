@@ -928,6 +928,7 @@
             });
         }
     </script>
+        @yield('js')
 
    
 </body>
