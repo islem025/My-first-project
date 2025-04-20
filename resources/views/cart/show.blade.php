@@ -98,7 +98,7 @@
                         <div class="sm:w-[370px] w-full border border-[#EDEDED] px-[30px] py-[26px]">
                             <div class="sub-total mb-6">
                                 <div class=" flex justify-between mb-6">
-                                    <p class="text-[15px] font-medium text-qblack">Subtotal</p>
+                                    <p class="text-[15px] font-medium text-qblack">Total</p>
                                     <p class="text-[15px] font-medium text-qred" id="cart-total">
                                         {{ sprintf('%.3f', $total) }} DT</p>
                                 </div>
@@ -107,7 +107,7 @@
 
                             <a href="{{ route('checkout.show') }}">
                                 <div class="w-full h-[50px] black-btn flex justify-center items-center"><span
-                                        class="text-sm font-semibold">Proceed to Checkout</span></div>
+                                        class="text-sm font-semibold">Passer la commande</span></div>
                             </a>
                         </div>
                     </div>
