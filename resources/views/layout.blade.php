@@ -870,7 +870,7 @@
                                                 ${item.product.name}
                                             </p>
                                             <p class="price">
-                                                <span class="offer-price text-qred font-600 text-[15px] ml-2">${item.product.price}</span>
+                                                <span class="offer-price text-qred font-600 text-[15px] ml-2">${item.product.final_price}DT</span>
                                             </p>
                                         </div>
                                     </div>

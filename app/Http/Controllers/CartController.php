@@ -39,7 +39,7 @@ class CartController extends Controller
         // Get product details for each cart item
         foreach($cart as $product_id => $item) {
             $product = Product::find($product_id);
-           
+           $product->final_price=$product->final_price;
             if($product) {
                 $product->image = $product->image_url;
                 $cartItems[] = [
