@@ -597,17 +597,15 @@
                                                 <div
                                                     class="total-equation flex justify-between items-center mb-[28px]">
                                                     <span class="text-[15px] font-500 text-qblack">Subtotal</span><span
-                                                        class="text-[15px] font-500 text-qred ">$365</span>
+                                                        class="text-[15px] font-500 text-qred "></span>
                                                 </div>
 
-                                                <div class="product-action-btn"><a href="#">
-                                                        <div class="gray-btn w-full h-[50px] mb-[10px] "><span>View
-                                                                Cart</span></div>
+                                                <div class="product-action-btn"><a href="{{route('cart.show')}}">
+                                                        <div class="gray-btn w-full h-[50px] mb-[10px] "><span>Afficher le panier</span></div>
 
-                                                    </a><a href="#">
+                                                    </a><a href="{{route('checkout.show')}}">
                                                         <div class="w-full h-[50px]">
-                                                            <div class="blue-btn"><span class="text-sm">Checkout
-                                                                    Now</span></div>
+                                                            <div class="blue-btn"><span class="text-sm">Commander</span></div>
 
                                                         </div>
 
@@ -814,7 +812,7 @@
 
     <script src="_next/static/chunks/webpack-f9fd05fafbc301c4.js" crossorigin="" async=""></script>
     <script>
-        function addToCart(product_id, quantity = 1) {
+        function addToCart(product_id, quantityToAdd = 1) {
             fetch('{{ route('cart.add') }}', {
                     method: 'POST',
                     headers: {
@@ -823,7 +821,7 @@
                     },
                     body: JSON.stringify({
                         product_id: product_id,
-                        quantity: quantity
+                        quantity: quantityToAdd
                     })
                 })
                 .then(response => response.json())
@@ -870,15 +868,17 @@
                                                 ${item.product.name}
                                             </p>
                                             <p class="price">
-                                                <span class="offer-price text-qred font-600 text-[15px] ml-2">${item.product.price}</span>
+                                                <span class="offer-price text-qred font-600 text-[15px] ml-2">${item.product.final_price}DT</span>
                                             </p>
                                         </div>
                                     </div>
-                                    <span class="mt-[20px] mr-[15px] inline-flex cursor-pointer" onclick="removeFromCart(${item.id})">
+                                     <a href="javascript:removeFromCart(${item.id})" class="">
+                                    <span class="mt-[20px] mr-[15px] inline-flex cursor-pointer"  >
                                         <svg width="8" height="8" viewBox="0 0 8 8" fill="none" class="inline fill-current text-[#AAAAAA] hover:text-qred">
                                             <path d="M7.76 0.24C7.44 -0.08 6.96 -0.08 6.64 0.24L4 2.88L1.36 0.24C1.04 -0.08 0.56 -0.08 0.24 0.24C-0.08 0.56 -0.08 1.04 0.24 1.36L2.88 4L0.24 6.64C-0.08 6.96 -0.08 7.44 0.24 7.76C0.56 8.08 1.04 8.08 1.36 7.76L4 5.12L6.64 7.76C6.96 8.08 7.44 8.08 7.76 7.76C8.08 7.44 8.08 6.96 7.76 6.64L5.12 4L7.76 1.36C8.08 1.04 8.08 0.56 7.76 0.24Z"/>
                                         </svg>
                                     </span>
+                                    </a>
                                 </li>
                             `;
                         });
@@ -928,6 +928,7 @@
             });
         }
     </script>
+        @yield('js')
 
    
 </body>

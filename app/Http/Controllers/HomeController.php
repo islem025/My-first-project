@@ -14,12 +14,12 @@ class HomeController extends Controller
     
     public function welcome()
     {
-        $NewArrivals = Product::where('active', '=', 1)
+        $NewArrivals = Product::where('active', '=', true)
     ->orderBy('id', 'DESC')
     ->limit(8)
     ->get();
 
-$TopSellingProducts = Product::where('active', '=', 1)
+$TopSellingProducts = Product::where('active', '=', true)
     ->limit(4)
     ->get();
 
