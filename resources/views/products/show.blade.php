@@ -116,7 +116,7 @@
                                             </button>
                                         </div>
                                         <div class="flex-1 h-full">
-                                            <button type="button" onclick="addToCart('{{ $product->id }}')"
+                                            <button type="button" onclick="addToCart('{{ $product->id }}', quantity)"
                                                 class="black-btn text-sm font-semibold w-full h-full">
                                                 Add To Cart
                                             </button>

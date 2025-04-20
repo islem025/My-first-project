@@ -55,7 +55,7 @@ class CartController extends Controller
         return response()->json([
             'items' => $cartItems,
             'count' => $count,
-            'total' => number_format($total, 2)
+            'total' => $total.' DT'
         ]);
     }
     

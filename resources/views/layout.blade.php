@@ -597,7 +597,7 @@
                                                 <div
                                                     class="total-equation flex justify-between items-center mb-[28px]">
                                                     <span class="text-[15px] font-500 text-qblack">Subtotal</span><span
-                                                        class="text-[15px] font-500 text-qred ">$365</span>
+                                                        class="text-[15px] font-500 text-qred "></span>
                                                 </div>
 
                                                 <div class="product-action-btn"><a href="#">
