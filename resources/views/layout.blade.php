@@ -600,14 +600,12 @@
                                                         class="text-[15px] font-500 text-qred "></span>
                                                 </div>
 
-                                                <div class="product-action-btn"><a href="#">
-                                                        <div class="gray-btn w-full h-[50px] mb-[10px] "><span>View
-                                                                Cart</span></div>
+                                                <div class="product-action-btn"><a href="{{route('cart.show')}}">
+                                                        <div class="gray-btn w-full h-[50px] mb-[10px] "><span>Afficher le panier</span></div>
 
-                                                    </a><a href="#">
+                                                    </a><a href="{{route('checkout.show')}}">
                                                         <div class="w-full h-[50px]">
-                                                            <div class="blue-btn"><span class="text-sm">Checkout
-                                                                    Now</span></div>
+                                                            <div class="blue-btn"><span class="text-sm">Commander</span></div>
 
                                                         </div>
 
