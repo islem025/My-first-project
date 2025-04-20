@@ -814,7 +814,7 @@
 
     <script src="_next/static/chunks/webpack-f9fd05fafbc301c4.js" crossorigin="" async=""></script>
     <script>
-        function addToCart(product_id, quantity = 1) {
+        function addToCart(product_id, quantityToAdd = 1) {
             fetch('{{ route('cart.add') }}', {
                     method: 'POST',
                     headers: {
@@ -823,7 +823,7 @@
                     },
                     body: JSON.stringify({
                         product_id: product_id,
-                        quantity: quantity
+                        quantity: quantityToAdd
                     })
                 })
                 .then(response => response.json())
