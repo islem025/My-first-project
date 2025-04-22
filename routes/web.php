@@ -38,3 +38,23 @@ Route::get('/checkout/items', [CheckoutController::class, 'show'])->name('checko
 
 // Routes pour le CRUD des produits
 Route::resource('products', ProductController::class);
+
+
+// Afficher le panier
+Route::get('/checkout', [CheckoutController::class, 'showCart'])->name('cart.show');
+
+// Ajouter au panier
+Route::post('/cart/add', [CheckoutController::class, 'addToCart'])->name('cart.add');
+
+// Vider le panier
+Route::post('/cart/clear', [CheckoutController::class, 'clearCart'])->name('cart.clear');
+
+// Finaliser le paiement
+Route::post('/checkout/complete', [CheckoutController::class, 'complete'])->name('checkout.complete');
+
+// Page de confirmation après paiement (simple exemple)
+Route::get('/order-confirmation', function () {
+    return view('checkout.confirmation');
+})->name('order.confirmation');
+
+
