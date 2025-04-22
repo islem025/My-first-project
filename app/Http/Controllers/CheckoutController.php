@@ -6,63 +6,43 @@ use Illuminate\Http\Request;
 
 class CheckoutController extends Controller
 {
-    // Afficher la page du panier
-    public function showCart()
+    // Afficher la page de paiement avec formulaire de carte de crédit
+    public function showCardPaymentForm()
     {
         $cart = session()->get('cart', []);
         $total = 0;
 
+        // Calcul du total du panier
         foreach ($cart as $item) {
-            $total += $item['price'] * $item['quantity'];
+            if (isset($item['price']) && isset($item['quantity'])) {
+                $total += $item['price'] * $item['quantity'];
+            }
         }
-
         return view('cart.credit-card', compact('cart', 'total'));
     }
 
-    // Ajouter un article au panier
-    public function addToCart(Request $request)
+    // Méthode show() pour rediriger vers showCardPaymentForm
+    public function show()
     {
-        $productId = $request->input('product_id');
-        $quantity = $request->input('quantity', 1);
-
-        $cart = session()->get('cart', []);
-
-        if (isset($cart[$productId])) {
-            $cart[$productId]['quantity'] += $quantity;
-        } else {
-            $cart[$productId] = [
-                'quantity' => $quantity,
-                'name' => $request->input('product_name'),
-                'price' => $request->input('product_price'),
-            ];
-        }
-
-        session()->put('cart', $cart);
-
-        return redirect()->back()->with('success', 'Produit ajouté au panier');
-    }
-
-    // Vider le panier
-    public function clearCart()
-    {
-        session()->forget('cart');
-        return redirect()->route('cart.show')->with('success', 'Panier vidé');
+        return $this->showCardPaymentForm();
     }
 
     // Compléter le paiement
     public function complete(Request $request)
     {
+        // Validation des informations de carte de crédit
         $validated = $request->validate([
             'card_number' => 'required|digits:16',
-            'card_expiry' => 'required',
+            'card_expiry' => 'required|date_format:m/y',
             'card_cvc' => 'required|digits:3',
             'card_name' => 'required|string|max:255',
         ]);
 
-        // Ici tu pourrais appeler un service de paiement type Stripe...
-
+        // Simulation de paiement, par exemple via Stripe ou PayPal
+        // Après paiement, vider le panier
         session()->forget('cart');
 
+        // Rediriger vers la confirmation de commande après un paiement réussi
         return redirect()->route('order.confirmation')->with('success', 'Paiement réussi et panier vidé.');
     }
 }

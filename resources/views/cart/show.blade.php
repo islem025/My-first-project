@@ -187,10 +187,11 @@
                                     </div>
                                     <div class="w-full h-[1px] bg-[#EDEDED]"></div>
                                 </div>
-                                <a href="{{ route('checkout.show') }}">
-                              <div class="w-full h-[50px] bg-qyellow text-qblack font-bold flex justify-center items-center rounded hover:bg-yellow-400 transition text-lg shadow-md">
-                               Passer la commande
-                               </div>
+                                <a href="{{ route('checkout') }}">
+  <div class="w-full h-[50px] bg-qyellow text-qblack font-bold flex justify-center items-center rounded hover:bg-yellow-400 transition text-lg shadow-md">
+    Passer la commande
+  </div>
+</a>
                                 </a>
                                 <div class="text-xs text-gray-500 mt-2 text-center">
                                     Livraison et retours gratuits. Paiement sécurisé.
@@ -243,6 +244,17 @@ $(document).ready(function() {
             input.val(current - 1).trigger('change');
         }
     });
+    $(document).ready(function() {
+    // Ton ancien code...
+
+    // Quand on choisit un mode de paiement
+    $("input[name='payment']").on('change', function() {
+        if ($('#credit-card').is(':checked')) {
+            window.location.href = '{{ route('checkout') }}'; // redirection directe vers checkout
+        }
+    });
+});
+
 
     // Mise à jour quantité AJAX
     $(document).on('change', '.quantity-update', function() {
