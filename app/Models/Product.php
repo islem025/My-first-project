@@ -19,8 +19,8 @@ class Product extends Model
         'sku',
         'brand_id',
         'category_id',
-        'status_id',
         'image',
+        'active',
 
 
 

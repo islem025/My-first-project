@@ -15,7 +15,8 @@ class ProductController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function search()
+   // Dans votre contrôleur
+public function search()
 {
     $products = Product::query();
 
@@ -42,20 +43,18 @@ class ProductController extends Controller
     if (request()->has('max_price')) {
         $products->where('price', '<=', request('max_price'));
     }
- 
-    $products = $products->where('status_id', 1)
+
+    // Filter by status (actif)
+    $products = $products->where('active', true)
         ->orderBy('id', 'DESC')
         ->paginate(5);
-    
-
 
     $categories = Category::all(); // Récupérer toutes les catégories
-    $marques = Brand::all(); 
-    $statuses = Status::all();
-    
-    
-    return view('products.search', compact('products', 'categories', 'marques','statuses'));
+    $marques = Brand::all();
+
+    return view('products.search', compact('products', 'categories', 'marques'));
 }
+
 
 
     /**

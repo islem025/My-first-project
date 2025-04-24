@@ -28,26 +28,33 @@ class ProductResource extends Resource
     protected static ?string $navigationLabel = 'Produits';
 
     protected static ?string $navigationGroup = 'Gestion des Produits';
-    
+
     public static function form(Form $form): Form
     {
         return $form
             ->schema([
                 Section::make('') // Section principale (gauche)
                     ->schema([
+
+
                         // Informations générales
                         Section::make('Informations générales')
                             ->schema([
                                 TextInput::make('name')->label('Nom du produit')->required(),
                                 TextInput::make('sku')->label('Sku du produit')->required(),
                                 Textarea::make('description')->label('Description')->required(),
-                                Select::make('status_id')->label('Etat')->relationship('status','name')->searchable()->preload(),
-                                Select::make('category_id')->label('Catégorie')->relationship('category','name')->searchable()->preload(),
-                                Select::make('brand_id')->label('Marque')->relationship('Brand','name')->searchable()->preload(),
+
+                                Select::make('active')->label('Etat')->options([
+                                    true => 'Actif',
+                                    false => 'Désactivé',
+                                ]),
+
+                                Select::make('category_id')->label('Catégorie')->relationship('category', 'name')->searchable()->preload(),
+                                Select::make('brand_id')->label('Marque')->relationship('Brand', 'name')->searchable()->preload(),
                             ])
                             ->columns(1)
                             ->columnSpan(1),
-                        
+
                         // Tarification
                         Section::make('Tarification')
                             ->schema([
@@ -59,15 +66,15 @@ class ProductResource extends Resource
                     ])
                     ->columns(1)
                     ->columnSpan(2),
-                
+
                 // Galerie d’images (droite)
                 Section::make('Galerie d’images')
                     ->schema([
                         FileUpload::make('image')
-                        ->label('Image Principale')
-                        ->image()
-                        ->disk('public')
-                        ->directory('products/images'),
+                            ->label('Image Principale')
+                            ->image()
+                            ->disk('public')
+                            ->directory('products/images'),
 
                         Repeater::make('medias')
                             ->schema([
@@ -95,9 +102,12 @@ class ProductResource extends Resource
                 TextColumn::make('name')->label('Nom'),
                 TextColumn::make('category_id')->label('ID Catégorie'),
                 TextColumn::make('brand_id')->label('ID Marque'),
-                TextColumn::make('status_id')->label('ID Statut'),
+                TextColumn::make('active')
+                    ->label('Statut')
+                    ->formatStateUsing(fn($state) => $state ? 'Actif' : 'Désactivé'),
+
                 TextColumn::make('price')->label('Prix')->sortable(),
-                ImageColumn::make('image')->label('Image principale')->getStateUsing(fn ($record) => asset('storage/' . $record->image)),
+                ImageColumn::make('image')->label('Image principale')->getStateUsing(fn($record) => asset('storage/' . $record->image)),
             ])
             ->filters([])
             ->actions([
@@ -124,20 +134,20 @@ class ProductResource extends Resource
         ];
     }
 
-    
-     /**
+
+    /**
      * Empêche les utilisateurs non-admins d'accéder à la liste des villes.
      */
     public static function canViewAny(): bool
     {
-        return auth()->check() && (auth()->user()->role==1 || auth()->user()->role==2);
+        return auth()->check() && (auth()->user()->role == 1 || auth()->user()->role == 2);
     }
     /**
      * Empêche les utilisateurs non admins de voir une ville spécifique.
      */
     public static function canView($record): bool
     {
-        return auth()->check() && (auth()->user()->role==1 || auth()->user()->role==2);
+        return auth()->check() && (auth()->user()->role == 1 || auth()->user()->role == 2);
     }
 
     /**
@@ -145,7 +155,7 @@ class ProductResource extends Resource
      */
     public static function canCreate(): bool
     {
-        return auth()->check() && (auth()->user()->role==1 || auth()->user()->role==2);
+        return auth()->check() && (auth()->user()->role == 1 || auth()->user()->role == 2);
     }
 
     /**
@@ -153,7 +163,7 @@ class ProductResource extends Resource
      */
     public static function canEdit($record): bool
     {
-        return auth()->check() && auth()->user()->role==2;
+        return auth()->check() && auth()->user()->role == 2;
     }
 
     /**
@@ -161,7 +171,7 @@ class ProductResource extends Resource
      */
     public static function canDelete($record): bool
     {
-        return auth()->check() && auth()->user()->role==2;
+        return auth()->check() && auth()->user()->role == 2;
     }
     public static function canDeleteAny(): bool
     {

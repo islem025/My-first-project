@@ -9,13 +9,21 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-    public function up(): void
+    public function up()
     {
+<<<<<<< HEAD
         Schema::table('users', function (Blueprint $table) {
             if (!Schema::hasColumn('users', 'role')) {
                 $table->integer('role')->default(0);
             }
         });
+=======
+        if (!Schema::hasColumn('users', 'role')) {
+            Schema::table('users', function (Blueprint $table) {
+                $table->integer('role')->default(0);
+            });
+        }
+>>>>>>> 62ee64e7cc72707499b974bf8c0d06e54fc5f136
     }
 
     /**

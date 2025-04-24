@@ -89,40 +89,47 @@
                                     </p>
 
 
-                                    <div data-aos="fade-up" class="quantity-card-wrapper w-full flex items-center h-[50px] space-x-[10px] mb-[30px]">
-                                        <div class="w-[120px] h-full px-[26px] flex items-center border border-qgray-border">
+                                    <div data-aos="fade-up"
+                                        class="quantity-card-wrapper w-full flex items-center h-[50px] space-x-[10px] mb-[30px]">
+                                        <div
+                                            class="w-[120px] h-full px-[26px] flex items-center border border-qgray-border">
                                             <div class="flex justify-between items-center w-full">
-                                                <button type="button" class="text-base text-qgray" onclick="updateQuantity(-1)">-</button>
+                                                <button type="button" class="text-base text-qgray"
+                                                    onclick="updateQuantity(-1)">-</button>
                                                 <span class="text-qblack" id="quantity">1</span>
-                                                <button type="button" class="text-base text-qgray" onclick="updateQuantity(1)">+</button>
+                                                <button type="button" class="text-base text-qgray"
+                                                    onclick="updateQuantity(1)">+</button>
                                             </div>
                                         </div>
-                                        <div class="w-[60px] h-full flex justify-center items-center border border-qgray-border">
+                                        <div
+                                            class="w-[60px] h-full flex justify-center items-center border border-qgray-border">
                                             <button type="button" id="wishlistBtn">
                                                 <span>
-                                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                        <path d="M17 1C14.9 1 13.1 2.1 12 3.7C10.9 2.1 9.1 1 7 1C3.7 1 1 3.7 1 7C1 13 12 22 12 22C12 22 23 13 23 7C23 3.7 20.3 1 17 1Z" 
-                                                            stroke="#D5D5D5" stroke-width="2" stroke-miterlimit="10" stroke-linecap="square"></path>
+                                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                                        xmlns="http://www.w3.org/2000/svg">
+                                                        <path
+                                                            d="M17 1C14.9 1 13.1 2.1 12 3.7C10.9 2.1 9.1 1 7 1C3.7 1 1 3.7 1 7C1 13 12 22 12 22C12 22 23 13 23 7C23 3.7 20.3 1 17 1Z"
+                                                            stroke="#D5D5D5" stroke-width="2" stroke-miterlimit="10"
+                                                            stroke-linecap="square"></path>
                                                     </svg>
                                                 </span>
                                             </button>
                                         </div>
                                         <div class="flex-1 h-full">
-                                            <button type="button" onclick="addToCart('{{ $product->id }}')" class="black-btn text-sm font-semibold w-full h-full">
+                                            <button type="button" onclick="addToCart('{{ $product->id }}', quantity)"
+                                                class="black-btn text-sm font-semibold w-full h-full">
                                                 Add To Cart
                                             </button>
                                         </div>
                                     </div>
 
                                     <script>
-                                 
+                                        let quantity = 1;
 
-                                    function updateQuantity(val) {
-                                        quantity = Math.max(1, quantity + val);
-                                        document.getElementById('quantity').textContent = quantity;
-                                    }
-
-                                
+                                        function updateQuantity(val) {
+                                            quantity = Math.max(1, quantity + val);
+                                            document.getElementById('quantity').textContent = quantity;
+                                        }
                                     </script>
                                     <div data-aos="fade-up" class="mb-[20px]">
                                         <p class="text-[13px] text-qgray leading-7">
@@ -132,7 +139,9 @@
                                         <p class="text-[13px] text-qgray leading-7"><span class="text-qblack">SKU:</span>
                                             {{ $product->sku }}</p>
                                         <p class="text-[13px] text-qgray leading-7">
-                                            <span class="text-qblack">Etat:</span> {{ $product->status->name }}
+                                            <span class="text-qblack">Etat:</span>
+                                            {{ $product->active ? 'Actif' : 'Désactivé' }}
+
                                         </p>
 
                                     </div>
