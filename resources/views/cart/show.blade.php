@@ -28,113 +28,42 @@
         <div class="w-full mt-[23px]">
             <div class="container-x mx-auto">
                 <div class="flex flex-col lg:flex-row gap-8">
-                    <!-- Colonne gauche - Informations de livraison -->
-                    <div class="lg:w-1/2 w-full">
-                        <div class="bg-white border border-[#EDEDED] rounded-lg p-6 shadow-sm">
-                            <h2 class="text-xl font-semibold mb-4 text-qblack">Informations de livraison</h2>
-                            
-                            <div class="mb-6">
-                                <h3 class="text-lg font-medium mb-3">Adresse de livraison</h3>
-                                <div class="space-y-4">
-                                    <div>
-                                        <label class="block text-sm font-medium text-gray-700 mb-1">Nom complet</label>
-                                        <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded focus:ring-qyellow focus:border-qyellow">
-                                    </div>
-                                    <div>
-                                        <label class="block text-sm font-medium text-gray-700 mb-1">Adresse</label>
-                                        <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded focus:ring-qyellow focus:border-qyellow">
-                                    </div>
-                                    <div class="grid grid-cols-2 gap-4">
-                                        <div>
-                                            <label class="block text-sm font-medium text-gray-700 mb-1">Ville</label>
-                                            <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded focus:ring-qyellow focus:border-qyellow">
-                                        </div>
-                                        <div>
-                                            <label class="block text-sm font-medium text-gray-700 mb-1">Code postal</label>
-                                            <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded focus:ring-qyellow focus:border-qyellow">
-                                        </div>
-                                    </div>
-                                    <div>
-                                        <label class="block text-sm font-medium text-gray-700 mb-1">Téléphone</label>
-                                        <input type="tel" class="w-full px-4 py-2 border border-gray-300 rounded focus:ring-qyellow focus:border-qyellow">
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <div class="mb-6">
-                                <h3 class="text-lg font-medium mb-3">Méthode de livraison</h3>
-                                <div class="space-y-3">
-                                    <div class="flex items-center">
-                                        <input type="radio" id="standard" name="delivery" class="h-4 w-4 text-qyellow focus:ring-qyellow">
-                                        <label for="standard" class="ml-2 block text-sm text-gray-700">Livraison standard (3-5 jours) - 7.000 DT</label>
-                                    </div>
-                                    <div class="flex items-center">
-                                        <input type="radio" id="express" name="delivery" class="h-4 w-4 text-qyellow focus:ring-qyellow">
-                                        <label for="express" class="ml-2 block text-sm text-gray-700">Livraison express (24h) - 12.000 DT</label>
-                                    </div>
-                                    <div class="flex items-center">
-                                        <input type="radio" id="pickup" name="delivery" class="h-4 w-4 text-qyellow focus:ring-qyellow">
-                                        <label for="pickup" class="ml-2 block text-sm text-gray-700">Retrait en magasin - Gratuit</label>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <div class="mb-6">
-                                <h3 class="text-lg font-medium mb-3">Méthode de paiement</h3>
-                                <div class="space-y-3">
-                                    <div class="flex items-center">
-                                        <input type="radio" id="credit-card" name="payment" class="h-4 w-4 text-qyellow focus:ring-qyellow">
-                                        <label for="credit-card" class="ml-2 block text-sm text-gray-700">Carte bancaire</label>
-                                    </div>
-                                    <div class="flex items-center">
-                                        <input type="radio" id="cash" name="payment" class="h-4 w-4 text-qyellow focus:ring-qyellow">
-                                        <label for="cash" class="ml-2 block text-sm text-gray-700">Paiement à la livraison</label>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <div class="flex items-center space-x-2.5 mt-8">
-                                <a href="{{ route('searchProduct') }}">
-                                    <div class="w-full h-[50px] bg-[#F6F6F6] flex justify-center items-center rounded hover:bg-gray-200 transition">
-                                        <span class="text-sm font-semibold">Continuer mes achats</span>
-                                    </div>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    
+                    <!-- Formulaire supprimé : il n'y a plus que la fiche panier -->
+
                     <!-- Colonne droite - Panier -->
-                    <div class="lg:w-1/2 w-full">
+                    <div class="lg:w-1/2 w-full mx-auto">
                         <div class="w-full mb-[30px]">
                             <div class="relative w-full overflow-x-auto border border-[#EDEDED] rounded-lg shadow-sm">
                                 <table class="min-w-full border border-gray-200 bg-white">
                                     <thead>
-                                        <tr class="bg-gray-100 text-xs font-semibold uppercase text-gray-700">
-                                            <th class="py-3 px-4 text-left">Produit</th>
-                                            <th class="py-3 px-4 text-center">Prix</th>
-                                            <th class="py-3 px-4 text-center">Quantité</th>
-                                            <th class="py-3 px-4 text-center">Total</th>
-                                            <th class="py-3 px-4 text-right">Action</th>
+                                        <tr>
+                                            <th>PRODUIT</th>
+                                            <th>NOM</th>
+                                            <th>PRIX</th>
+                                            <th>QUANTITÉ</th>
+                                            <th>TOTAL</th>
+                                            <th>ACTION</th>
                                         </tr>
                                     </thead>
-                                    <tbody class="text-sm text-gray-700">
-                                        @forelse($items as $item)
-                                        <tr class="border-t" data-item-id="{{ $item['product']->id }}">
-                                            <td class="py-4 px-4">
-                                                <div class="flex items-center space-x-4">
-                                                    <img src="{{ $item['product']->image_url }}"
-                                                        alt="{{ $item['product']->name }}"
-                                                        class="w-16 h-16 object-cover border rounded" />
-                                                    <div>
-                                                        <div class="font-semibold">{{ $item['product']->name }}</div>
-                                                        <div class="text-gray-500 text-xs">{{ $item['product']->reference }}</div>
-                                                    </div>
-                                                </div>
+                                    <tbody>
+                                    @foreach($items as $item)
+                                        <tr class="border-b align-top" data-item-id="{{ $item['product']->id }}">
+                                            <!-- Image -->
+                                            <td class="p-4">
+                                                <img src="{{ asset($item['product']->image_url ?? 'images/default.jpg') }}"
+                                                     alt="{{ $item['product']->name }}"
+                                                     class="w-16 h-16 object-cover border rounded" />
                                             </td>
-                                            <td class="py-4 text-center font-medium text-qblack">
-                                                {{ sprintf('%.3f', $item['unit_price']) }} DT
+                                            <!-- Nom -->
+                                            <td class="p-4">
+                                                {{ $item['product']->name ?? 'Nom inconnu' }}
                                             </td>
-                                            <td class="py-4 text-center">
+                                            <!-- Prix -->
+                                            <td class="text-center p-4 align-middle">
+                                                {{ number_format($item['unit_price'], 3, '.', ' ') }} DT
+                                            </td>
+                                            <!-- Quantité -->
+                                            <td class="text-center p-4 align-middle">
                                                 <div class="flex items-center justify-center space-x-2">
                                                     <button class="quantity-btn decrement px-2 py-1 bg-gray-200 rounded text-qblack" data-item-id="{{ $item['product']->id }}">−</button>
                                                     <input type="number" class="quantity-update w-12 text-center border border-gray-300 rounded"
@@ -143,19 +72,20 @@
                                                     <button class="quantity-btn increment px-2 py-1 bg-gray-200 rounded text-qblack" data-item-id="{{ $item['product']->id }}">+</button>
                                                 </div>
                                             </td>
-                                            <td class="py-4 text-center line-total font-semibold text-qred">
-                                                {{ sprintf('%.3f', $item['line_total']) }} DT
+                                            <!-- Total ligne -->
+                                            <td class="text-center p-4 align-middle font-bold text-red-600">
+                                                {{ number_format($item['line_total'], 3, '.', ' ') }} DT
                                             </td>
-                                            <td class="py-4 px-4 text-right">
-                                                <button class="text-red-500 hover:text-red-700 text-sm remove-item"
-                                                    data-item-id="{{ $item['product']->id }}">Supprimer</button>
+                                            <!-- Supprimer -->
+                                            <td class="text-center p-4 align-middle">
+                                                <form action="{{ route('checkout.remove') }}" method="POST">
+                                                    @csrf
+                                                    <input type="hidden" name="product_id" value="{{ $item['product']->id }}">
+                                                    <button type="submit" class="text-red-500 hover:text-red-700 text-sm">Supprimer</button>
+                                                </form>
                                             </td>
                                         </tr>
-                                        @empty
-                                        <tr>
-                                            <td colspan="7" class="py-6 text-center text-gray-500">Votre panier est vide.</td>
-                                        </tr>
-                                        @endforelse
+                                    @endforeach
                                     </tbody>
                                 </table>
                             </div>
@@ -188,9 +118,9 @@
                                     <div class="w-full h-[1px] bg-[#EDEDED]"></div>
                                 </div>
                                 <a href="{{ route('checkout.show') }}">
-                              <div class="w-full h-[50px] bg-qyellow text-qblack font-bold flex justify-center items-center rounded hover:bg-yellow-400 transition text-lg shadow-md">
-                               Passer la commande
-                               </div>
+                                    <div class="w-full h-[50px] bg-qyellow text-qblack font-bold flex justify-center items-center rounded hover:bg-yellow-400 transition text-lg shadow-md">
+                                        Passer la commande
+                                    </div>
                                 </a>
                                 <div class="text-xs text-gray-500 mt-2 text-center">
                                     Livraison et retours gratuits. Paiement sécurisé.
@@ -211,6 +141,7 @@
                             </div>
                         </div>
                     </div>
+                    <!-- Fin colonne droite -->
                 </div>
             </div>
         </div>
