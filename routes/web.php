@@ -28,14 +28,24 @@ Route::get('/orders', [HomeController::class, 'orders'])->name('orders.index');
 Route::resource('products', ProductController::class);
 
 // PANIER
-Route::get('/cart/show', [CartController::class, 'show'])->name('cart.show');
 Route::post('/cart/add', [CartController::class, 'add'])->name('cart.add');
+
+
 Route::post('/cart/remove', [CartController::class, 'remove'])->name('cart.remove');
 Route::post('/cart/update', [CartController::class, 'update'])->name('cart.update');
+
+Route::get('/cart/show', [CartController::class, 'show'])->name('cart.show');
+
+Route::get('/cart/empty', [CartController::class, 'emptyCart'])->name('cart.empty');
+
 Route::get('/cart/items', [CartController::class, 'items'])->name('cart.items');
+
+
 
 // CHECKOUT
 
+// Routes pour le checkout
+Route::get('/checkout', [CheckoutController::class, 'show'])->name('checkout.show');
 
 
 
@@ -46,6 +56,9 @@ Route::post('/checkout/update', [CheckoutController::class, 'update']);
 
 
 
+Route::get('/checkout/payment', [CheckoutController::class, 'payment'])->name('checkout.payment');
+
+Route::post('/checkout/complete', [CheckoutController::class, 'complete'])->name('checkout.complete');
 
 
 // Confirmation commande

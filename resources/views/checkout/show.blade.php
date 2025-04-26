@@ -103,62 +103,66 @@
                         </div>
                     </div>
                     
-                    <!-- Colonne droite - Panier -->
-                    <div class="lg:w-1/2 w-full">
+                    <div class="lg:w-2/3 w-full">
                         <div class="w-full mb-[30px]">
                             <div class="relative w-full overflow-x-auto border border-[#EDEDED] rounded-lg shadow-sm">
                                 <table class="min-w-full border border-gray-200 bg-white">
-                                <thead>
-    <tr>
-        <th>PRODUIT</th>
-        <th>NOM</th> <!-- Ajoute cette colonne -->
-        <th>PRIX</th>
-        <th>QUANTITÉ</th>
-        <th>TOTAL</th>
-        <th>ACTION</th>
-    </tr>
-</thead>
-
-<tbody>
-                @foreach($items as $item)
-                    <tr class="border-b align-top">
-                        <!-- Image -->
-                        <td class="p-4">
-                            <img src="{{ asset($item['image_url'] ?? 'images/default.jpg') }}"
-                                 alt="Image produit"
-                                 class="w-16 h-16 object-cover border rounded" />
-                        </td>
-                        <!-- Nom -->
-                        <td class="p-4">
-                            {{ $item['product']->name ?? 'Nom inconnu' }}
-                        </td>
-                        <!-- Prix -->
-                        <td class="text-center p-4 align-middle">
-                            {{ number_format($item['unit_price'], 3, '.', ' ') }} DT
-                        </td>
-                        <!-- Quantité -->
-                        <td class="text-center p-4 align-middle">
-                            {{ $item['quantity'] }}
-                        </td>
-                        <!-- Total ligne -->
-                        <td class="text-center p-4 align-middle font-bold text-red-600">
-                            {{ number_format($item['line_total'], 3, '.', ' ') }} DT
-                        </td>
-                        <!-- Supprimer -->
-                        <td class="text-center p-4 align-middle">
-                            <form action="{{ route('checkout.remove') }}" method="POST">
-                                @csrf
-                                <input type="hidden" name="product_id" value="{{ $item['product']->id }}">
-                                <button type="submit" class="text-red-500 hover:text-red-700 text-sm">Supprimer</button>
-                            </form>
-                        </td>
-                    </tr>
-                @endforeach
-                </tbody>
+                                    <thead>
+                                        <tr>
+                                            <th class="p-3 text-left">PRODUIT</th>
+                                            <th class="p-3 text-left">NOM</th>
+                                            <th class="p-3 text-center">PRIX</th>
+                                            <th class="p-3 text-center">QUANTITÉ</th>
+                                            <th class="p-3 text-center">TOTAL</th>
+                                            <th class="p-3 text-center">ACTION</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="text-sm text-gray-700">
+                                        @forelse($items as $item)
+                                        <tr class="border-t hover:bg-gray-50 transition" data-item-id="{{ $item['product']->id }}">
+                                            <!-- Image -->
+                                            <td class="py-4 px-4">
+                                                <img src="{{ $item['product']->image_url }}" alt="{{ $item['product']->name }}" class="w-16 h-16 object-cover border rounded" />
+                                            </td>
+                                            <!-- Nom et référence -->
+                                            <td class="py-4 px-2">
+                                                <div class="font-semibold">{{ $item['product']->name }}</div>
+                                                <div class="text-gray-500 text-xs">{{ $item['product']->reference }}</div>
+                                            </td>
+                                            <!-- Prix unitaire -->
+                                            <td class="py-4 text-center font-medium text-qblack">
+                                                {{ number_format($item['unit_price'], 3, '.', ' ') }} DT
+                                            </td>
+                                            <!-- Quantité avec boutons -->
+                                            <td class="py-4 text-center">
+                                                <div class="flex items-center justify-center space-x-2">
+                                                    <button class="quantity-btn decrement px-2 py-1 bg-gray-200 rounded text-qblack" data-item-id="{{ $item['product']->id }}">−</button>
+                                                    <input type="number" class="quantity-update w-12 text-center border border-gray-300 rounded"
+                                                        min="1" data-item-id="{{ $item['product']->id }}"
+                                                        value="{{ $item['quantity'] }}">
+                                                    <button class="quantity-btn increment px-2 py-1 bg-gray-200 rounded text-qblack" data-item-id="{{ $item['product']->id }}">+</button>
+                                                </div>
+                                            </td>
+                                            <!-- Total ligne -->
+                                            <td class="py-4 text-center line-total font-semibold text-qred">
+                                                {{ number_format($item['line_total'], 3, '.', ' ') }} DT
+                                            </td>
+                                            <!-- Supprimer -->
+                                            <td class="py-4 px-4 text-center">
+                                                <button class="text-red-500 hover:text-red-700 text-sm remove-item"
+                                                    data-item-id="{{ $item['product']->id }}">Supprimer</button>
+                                            </td>
+                                        </tr>
+                                        @empty
+                                        <tr>
+                                            <td colspan="6" class="py-6 text-center text-gray-500">Votre panier est vide.</td>
+                                        </tr>
+                                        @endforelse
+                                    </tbody>
                                 </table>
                             </div>
                         </div>
-
+                        <!-- Code promo -->
                         <div class="w-full">
                             <div class="discount-code w-full mb-5 h-[50px] flex">
                                 <div class="flex-1 h-full">
@@ -173,7 +177,7 @@
                                 <button type="button" class="w-[90px] h-[50px] bg-qyellow text-qblack font-semibold rounded ml-2 hover:bg-yellow-400 transition">Appliquer</button>
                             </div>
                         </div>
-
+                        <!-- Récapitulatif -->
                         <div class="w-full mt-[30px]">
                             <div class="w-full border border-[#EDEDED] px-[30px] py-[26px] bg-gray-50 rounded-lg shadow">
                                 <div class="sub-total mb-6">
@@ -186,16 +190,16 @@
                                     <div class="w-full h-[1px] bg-[#EDEDED]"></div>
                                 </div>
                                 <a href="{{ route('checkout.show') }}">
-                              <div class="w-full h-[50px] bg-qyellow text-qblack font-bold flex justify-center items-center rounded hover:bg-yellow-400 transition text-lg shadow-md">
-                               Passer la commande
-                               </div>
+                                    <div class="w-full h-[50px] bg-qyellow text-qblack font-bold flex justify-center items-center rounded hover:bg-yellow-400 transition text-lg shadow-md">
+                                        Passer la commande
+                                    </div>
                                 </a>
                                 <div class="text-xs text-gray-500 mt-2 text-center">
                                     Livraison et retours gratuits. Paiement sécurisé.
                                 </div>
                             </div>
                         </div>
-
+                        <!-- Garanties -->
                         <div class="w-full mt-10">
                             <div class="flex items-center justify-center space-x-4">
                                 <div class="flex items-center space-x-2">
@@ -209,14 +213,12 @@
                             </div>
                         </div>
                     </div>
+                    <!-- Colonne gauche (vide ou pour suggestions/infos) -->
+                    <div class="lg:w-1/3 w-full"></div>
                 </div>
             </div>
         </div>
     </div>
-</div>
-
-<!-- Toast de feedback utilisateur -->
-<div id="toast-message" class="fixed bottom-5 right-5 bg-qyellow text-qblack px-4 py-2 rounded shadow-lg hidden z-50"></div>
 @endsection
 
 @section('js')
@@ -241,6 +243,17 @@ $(document).ready(function() {
             input.val(current - 1).trigger('change');
         }
     });
+    $(document).ready(function() {
+    // Ton ancien code...
+
+    // Quand on choisit un mode de paiement
+    $("input[name='payment']").on('change', function() {
+        if ($('#credit-card').is(':checked')) {
+            window.location.href = '{{ route('checkout.payment') }}'; // redirection directe vers checkout
+        }
+    });
+});
+
 
     // Mise à jour quantité AJAX
     $(document).on('change', '.quantity-update', function() {

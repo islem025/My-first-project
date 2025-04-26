@@ -9,11 +9,11 @@
                     <div class="mb-5">
                         <div class="breadcrumb-wrapper font-400 text-[13px] text-qblack mb-[23px]">
                             <span>
-                                <a href="index.html"><span class="mx-1 capitalize">home</span></a>
+                                <a href="/"><span class="mx-1 capitalize">home</span></a>
                                 <span class="sperator">/</span>
                             </span>
                             <span>
-                                <a href="cart.html"><span class="mx-1 capitalize">cart</span></a>
+                                <a href="{{ route('cart.show') }}"><span class="mx-1 capitalize">cart</span></a>
                                 <span class="sperator">/</span>
                             </span>
                         </div>
@@ -28,42 +28,39 @@
         <div class="w-full mt-[23px]">
             <div class="container-x mx-auto">
                 <div class="flex flex-col lg:flex-row gap-8">
-                    <!-- Formulaire supprimé : il n'y a plus que la fiche panier -->
-
                     <!-- Colonne droite - Panier -->
-                    <div class="lg:w-1/2 w-full mx-auto">
+                    <div class="lg:w-2/3 w-full">
                         <div class="w-full mb-[30px]">
                             <div class="relative w-full overflow-x-auto border border-[#EDEDED] rounded-lg shadow-sm">
                                 <table class="min-w-full border border-gray-200 bg-white">
                                     <thead>
                                         <tr>
-                                            <th>PRODUIT</th>
-                                            <th>NOM</th>
-                                            <th>PRIX</th>
-                                            <th>QUANTITÉ</th>
-                                            <th>TOTAL</th>
-                                            <th>ACTION</th>
+                                            <th class="p-3 text-left">PRODUIT</th>
+                                            <th class="p-3 text-left">NOM</th>
+                                            <th class="p-3 text-center">PRIX</th>
+                                            <th class="p-3 text-center">QUANTITÉ</th>
+                                            <th class="p-3 text-center">TOTAL</th>
+                                            <th class="p-3 text-center">ACTION</th>
                                         </tr>
                                     </thead>
-                                    <tbody>
-                                    @foreach($items as $item)
-                                        <tr class="border-b align-top" data-item-id="{{ $item['product']->id }}">
+                                    <tbody class="text-sm text-gray-700">
+                                        @forelse($items as $item)
+                                        <tr class="border-t hover:bg-gray-50 transition" data-item-id="{{ $item['product']->id }}">
                                             <!-- Image -->
-                                            <td class="p-4">
-                                                <img src="{{ asset($item['product']->image_url ?? 'images/default.jpg') }}"
-                                                     alt="{{ $item['product']->name }}"
-                                                     class="w-16 h-16 object-cover border rounded" />
+                                            <td class="py-4 px-4">
+                                                <img src="{{ $item['product']->image_url }}" alt="{{ $item['product']->name }}" class="w-16 h-16 object-cover border rounded" />
                                             </td>
-                                            <!-- Nom -->
-                                            <td class="p-4">
-                                                {{ $item['product']->name ?? 'Nom inconnu' }}
+                                            <!-- Nom et référence -->
+                                            <td class="py-4 px-2">
+                                                <div class="font-semibold">{{ $item['product']->name }}</div>
+                                                <div class="text-gray-500 text-xs">{{ $item['product']->reference }}</div>
                                             </td>
-                                            <!-- Prix -->
-                                            <td class="text-center p-4 align-middle">
+                                            <!-- Prix unitaire -->
+                                            <td class="py-4 text-center font-medium text-qblack">
                                                 {{ number_format($item['unit_price'], 3, '.', ' ') }} DT
                                             </td>
-                                            <!-- Quantité -->
-                                            <td class="text-center p-4 align-middle">
+                                            <!-- Quantité avec boutons -->
+                                            <td class="py-4 text-center">
                                                 <div class="flex items-center justify-center space-x-2">
                                                     <button class="quantity-btn decrement px-2 py-1 bg-gray-200 rounded text-qblack" data-item-id="{{ $item['product']->id }}">−</button>
                                                     <input type="number" class="quantity-update w-12 text-center border border-gray-300 rounded"
@@ -73,24 +70,25 @@
                                                 </div>
                                             </td>
                                             <!-- Total ligne -->
-                                            <td class="text-center p-4 align-middle font-bold text-red-600">
+                                            <td class="py-4 text-center line-total font-semibold text-qred">
                                                 {{ number_format($item['line_total'], 3, '.', ' ') }} DT
                                             </td>
                                             <!-- Supprimer -->
-                                            <td class="text-center p-4 align-middle">
-                                                <form action="{{ route('checkout.remove') }}" method="POST">
-                                                    @csrf
-                                                    <input type="hidden" name="product_id" value="{{ $item['product']->id }}">
-                                                    <button type="submit" class="text-red-500 hover:text-red-700 text-sm">Supprimer</button>
-                                                </form>
+                                            <td class="py-4 px-4 text-center">
+                                                <button class="text-red-500 hover:text-red-700 text-sm remove-item"
+                                                    data-item-id="{{ $item['product']->id }}">Supprimer</button>
                                             </td>
                                         </tr>
-                                    @endforeach
+                                        @empty
+                                        <tr>
+                                            <td colspan="6" class="py-6 text-center text-gray-500">Votre panier est vide.</td>
+                                        </tr>
+                                        @endforelse
                                     </tbody>
                                 </table>
                             </div>
                         </div>
-
+                        <!-- Code promo -->
                         <div class="w-full">
                             <div class="discount-code w-full mb-5 h-[50px] flex">
                                 <div class="flex-1 h-full">
@@ -105,7 +103,7 @@
                                 <button type="button" class="w-[90px] h-[50px] bg-qyellow text-qblack font-semibold rounded ml-2 hover:bg-yellow-400 transition">Appliquer</button>
                             </div>
                         </div>
-
+                        <!-- Récapitulatif -->
                         <div class="w-full mt-[30px]">
                             <div class="w-full border border-[#EDEDED] px-[30px] py-[26px] bg-gray-50 rounded-lg shadow">
                                 <div class="sub-total mb-6">
@@ -127,7 +125,7 @@
                                 </div>
                             </div>
                         </div>
-
+                        <!-- Garanties -->
                         <div class="w-full mt-10">
                             <div class="flex items-center justify-center space-x-4">
                                 <div class="flex items-center space-x-2">
@@ -141,7 +139,8 @@
                             </div>
                         </div>
                     </div>
-                    <!-- Fin colonne droite -->
+                    <!-- Colonne gauche (vide ou pour suggestions/infos) -->
+                    <div class="lg:w-1/3 w-full"></div>
                 </div>
             </div>
         </div>
