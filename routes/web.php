@@ -42,15 +42,13 @@ Route::resource('products', ProductController::class);
 
 
 // Afficher le panier
-Route::get('/checkout/cart', [CartController::class, 'show'])->name('checkout.show');
-Route::get('/checkout', [CheckoutController::class, 'showCardPaymentForm'])->name('checkout.show');
-
-
+Route::get('/checkout', [CheckoutController::class, 'show'])->name('checkout.show');
 
 
 // Route pour afficher le formulaire de paiement par carte de crédit
-Route::get('/checkout', [CheckoutController::class, 'showCardPaymentForm'])->name('checkout');
+Route::get('/checkout/payment', [CheckoutController::class, 'showCardPaymentForm'])->name('payment.show');
 Route::post('/checkout/complete', [CheckoutController::class, 'complete'])->name('checkout.complete'); // Traite le paiement
+Route::post('/checkout/store', [CheckoutController::class, 'store'])->name('checkout.store'); // Traite le paiement
 
 
 
