@@ -81,11 +81,7 @@ class CheckoutController extends Controller
     }
 
     // Méthode show() pour rediriger vers showCardPaymentForm
-<<<<<<< HEAD
     public function showCard()
-=======
-    public function showPayment()
->>>>>>> 72ce7b9ac310d96ec4ea9369d6828bc4501f18ed
     {
         return $this->showCardPaymentForm();
     }
@@ -122,20 +118,4 @@ class CheckoutController extends Controller
         }
         return view('checkout.payment', compact('total'));
     }
-<<<<<<< HEAD
 }
-=======
-
-    // Ajouter un produit au panier
-    public function store(Request $request)
-    {
-        $cart = session()->get('cart', []);
-
-        print_r($cart);
-        print_r($_REQUEST);
-
-     return "SVP completer ce code CheckoutController@store";
-       
-    }
-}
->>>>>>> 72ce7b9ac310d96ec4ea9369d6828bc4501f18ed
