@@ -1,6 +1,7 @@
 <?php
 namespace App\Http\Controllers;
 
+use App\Models\Product;
 use Illuminate\Http\Request;
 use App\Models\Product;
 
@@ -45,11 +46,46 @@ class CheckoutController extends Controller
                 $total += $item['price'] * $item['quantity'];
             }
         }
-        return view('cart.credit-card', compact('cart', 'total'));
+        return view('checkout.credit-card', compact('cart', 'total'));
+    }
+
+
+    
+
+    // Afficher la page panier
+    public function show()
+    {
+        $cart = session('cart', []);
+        $items = [];
+        $total = 0;
+
+        foreach ($cart as $productId => $item) {
+            $product = Product::find($productId);
+            if (!$product) {
+                continue; // ignore les produits supprimés de la BDD
+            }
+
+            if (isset($item['price'])) {
+                $lineTotal = $item['quantity'] * $item['price'];
+                $items[] = [
+                    'product' => $product,
+                    'quantity' => $item['quantity'],
+                    'unit_price' => $item['price'],
+                    'line_total' => $lineTotal,
+                ];
+                $total += $lineTotal;
+            }
+        }
+
+        return view('checkout.show', compact('items', 'total'));
     }
 
     // Méthode show() pour rediriger vers showCardPaymentForm
+<<<<<<< HEAD
     public function showCard()
+=======
+    public function showPayment()
+>>>>>>> 72ce7b9ac310d96ec4ea9369d6828bc4501f18ed
     {
         return $this->showCardPaymentForm();
     }
@@ -86,4 +122,20 @@ class CheckoutController extends Controller
         }
         return view('checkout.payment', compact('total'));
     }
+<<<<<<< HEAD
 }
+=======
+
+    // Ajouter un produit au panier
+    public function store(Request $request)
+    {
+        $cart = session()->get('cart', []);
+
+        print_r($cart);
+        print_r($_REQUEST);
+
+     return "SVP completer ce code CheckoutController@store";
+       
+    }
+}
+>>>>>>> 72ce7b9ac310d96ec4ea9369d6828bc4501f18ed
