@@ -31,7 +31,6 @@ Route::resource('products', ProductController::class);
 Route::post('/cart/add', [CartController::class, 'add'])->name('cart.add');
 
 
-<<<<<<< HEAD
 Route::post('/cart/remove', [CartController::class, 'remove'])->name('cart.remove');
 Route::post('/cart/update', [CartController::class, 'update'])->name('cart.update');
 
@@ -42,22 +41,11 @@ Route::get('/cart/empty', [CartController::class, 'emptyCart'])->name('cart.empt
 Route::get('/cart/items', [CartController::class, 'items'])->name('cart.items');
 
 
-=======
-// Afficher le panier
-Route::get('/checkout', [CheckoutController::class, 'show'])->name('checkout.show');
->>>>>>> 72ce7b9ac310d96ec4ea9369d6828bc4501f18ed
 
 // CHECKOUT
 
-<<<<<<< HEAD
 // Routes pour le checkout
 Route::get('/checkout', [CheckoutController::class, 'show'])->name('checkout.show');
-=======
-// Route pour afficher le formulaire de paiement par carte de crédit
-Route::get('/checkout/payment', [CheckoutController::class, 'showCardPaymentForm'])->name('payment.show');
-Route::post('/checkout/complete', [CheckoutController::class, 'complete'])->name('checkout.complete'); // Traite le paiement
-Route::post('/checkout/store', [CheckoutController::class, 'store'])->name('checkout.store'); // Traite le paiement
->>>>>>> 72ce7b9ac310d96ec4ea9369d6828bc4501f18ed
 
 
 
