@@ -9,11 +9,11 @@
                     <div class="mb-5">
                         <div class="breadcrumb-wrapper font-400 text-[13px] text-qblack mb-[23px]">
                             <span>
-                                <a href="/"><span class="mx-1 capitalize">home</span></a>
+                                <a href="index.html"><span class="mx-1 capitalize">home</span></a>
                                 <span class="sperator">/</span>
                             </span>
                             <span>
-                                <a href="{{ route('cart.show') }}"><span class="mx-1 capitalize">cart</span></a>
+                                <a href="cart.html"><span class="mx-1 capitalize">cart</span></a>
                                 <span class="sperator">/</span>
                             </span>
                         </div>
@@ -130,8 +130,6 @@
                             <span class="text-sm text-blue-700">Paiement sécurisé</span>
                         </div>
                     </div>
-                    <!-- Colonne gauche (vide ou pour suggestions/infos) -->
-                    <div class="lg:w-1/3 w-full"></div>
                 </div>
             </div>
         </div>
@@ -203,3 +201,4 @@ $(document).ready(function() {
 });
 </script>
 @endsection
+

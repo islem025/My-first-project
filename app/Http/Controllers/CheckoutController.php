@@ -1,40 +1,13 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use App\Models\Product;
 use Illuminate\Http\Request;
-use App\Models\Product;
 
 class CheckoutController extends Controller
 {
-    public function show()
-    {
-        // Exemple si vous stockez le panier en session
-        $cart = session('cart', []);
-    
-        $items = [];
-        $total = 0;
-    
-        foreach ($cart as $productId => $item) {
-            $product = \App\Models\Product::find($productId);
-            if (!$product) continue;
-    
-            $lineTotal = $item['quantity'] * $product->final_price;
-    
-            $items[] = [
-                'product' => $product,
-                'quantity' => $item['quantity'],
-                'unit_price' => $product->final_price,
-                'line_total' => $lineTotal,
-                'image_url' => $product->image_url ?? 'images/default.jpg',
-            ];
-    
-            $total += $lineTotal;
-        }
-    
-        // Passez bien $items et $total à la vue !
-        return view('checkout.show', compact('items', 'total'));
-    }
+    // Afficher la page de paiement avec formulaire de carte de crédit
     public function showCardPaymentForm()
     {
         $cart = session()->get('cart', []);
@@ -81,7 +54,7 @@ class CheckoutController extends Controller
     }
 
     // Méthode show() pour rediriger vers showCardPaymentForm
-    public function showCard()
+    public function showPayment()
     {
         return $this->showCardPaymentForm();
     }
@@ -103,19 +76,18 @@ class CheckoutController extends Controller
 
         // Rediriger vers la confirmation de commande après un paiement réussi
         return redirect()->route('order.confirmation')->with('success', 'Paiement réussi et panier vidé.');
-    }    
-   
-    public function payment()
+    }
+
+    // Ajouter un produit au panier
+    public function store(Request $request)
     {
-        // Calcul du total si besoin
-        $cart = session('cart', []);
-        $total = 0;
-        foreach ($cart as $productId => $item) {
-            $product = \App\Models\Product::find($productId);
-            if ($product) {
-                $total += $product->final_price * $item['quantity'];
-            }
-        }
-        return view('checkout.payment', compact('total'));
+        $cart = session()->get('cart', []);
+
+        print_r($cart);
+        print_r($_REQUEST);
+
+     return "SVP completer ce code CheckoutController@store";
+       
     }
 }
+

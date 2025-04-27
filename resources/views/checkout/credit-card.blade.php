@@ -7,7 +7,9 @@
         
         <div class="mb-8">
             <div class="flex justify-between mb-2">
-                <span class="font-bold">{{ number_format($total, 3, '.', ' ') }} DT</span>
+            <span class="font-bold">{{ number_format($total, 3, '.', ' ') }} DT</span>
+
+                <span class="font-bold">{{ sprintf('%.3f', $total) }} DT</span>
             </div>
         </div>
 
