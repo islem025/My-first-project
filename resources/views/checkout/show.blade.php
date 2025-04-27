@@ -40,30 +40,30 @@
                                     <div class="space-y-4">
                                         <div>
                                             <label class="block text-sm font-medium text-gray-700 mb-1">Nom complet</label>
-                                            <input type="text"
+                                            <input name="full_name" type="text"
                                                 class="w-full px-4 py-2 border border-gray-300 rounded focus:ring-qyellow focus:border-qyellow">
                                         </div>
                                         <div>
                                             <label class="block text-sm font-medium text-gray-700 mb-1">Adresse</label>
-                                            <input type="text"
+                                            <input name="address" type="text"
                                                 class="w-full px-4 py-2 border border-gray-300 rounded focus:ring-qyellow focus:border-qyellow">
                                         </div>
                                         <div class="grid grid-cols-2 gap-4">
                                             <div>
                                                 <label class="block text-sm font-medium text-gray-700 mb-1">Ville</label>
-                                                <input type="text"
+                                                <input name="city" type="text"
                                                     class="w-full px-4 py-2 border border-gray-300 rounded focus:ring-qyellow focus:border-qyellow">
                                             </div>
                                             <div>
                                                 <label class="block text-sm font-medium text-gray-700 mb-1">Code
                                                     postal</label>
-                                                <input type="text"
+                                                <input name="postal_code" type="text"
                                                     class="w-full px-4 py-2 border border-gray-300 rounded focus:ring-qyellow focus:border-qyellow">
                                             </div>
                                         </div>
                                         <div>
                                             <label class="block text-sm font-medium text-gray-700 mb-1">Téléphone</label>
-                                            <input type="tel"
+                                            <input name="phone" type="tel"
                                                 class="w-full px-4 py-2 border border-gray-300 rounded focus:ring-qyellow focus:border-qyellow">
                                         </div>
                                     </div>
@@ -73,19 +73,19 @@
                                     <h3 class="text-lg font-medium mb-3">Méthode de livraison</h3>
                                     <div class="space-y-3">
                                         <div class="flex items-center">
-                                            <input type="radio" id="standard" name="delivery"
+                                            <input type="radio" name="delivery" value="standard" id="standard"
                                                 class="h-4 w-4 text-qyellow focus:ring-qyellow">
                                             <label for="standard" class="ml-2 block text-sm text-gray-700">Livraison
                                                 standard (3-5 jours) - 7.000 DT</label>
                                         </div>
                                         <div class="flex items-center">
-                                            <input type="radio" id="express" name="delivery"
+                                            <input type="radio" name="delivery" value="express" id="express"
                                                 class="h-4 w-4 text-qyellow focus:ring-qyellow">
                                             <label for="express" class="ml-2 block text-sm text-gray-700">Livraison express
                                                 (24h) - 12.000 DT</label>
                                         </div>
                                         <div class="flex items-center">
-                                            <input type="radio" id="pickup" name="delivery"
+                                            <input type="radio" name="delivery" value="pickup" id="pickup"
                                                 class="h-4 w-4 text-qyellow focus:ring-qyellow">
                                             <label for="pickup" class="ml-2 block text-sm text-gray-700">Retrait en
                                                 magasin - Gratuit</label>
@@ -97,13 +97,13 @@
                                     <h3 class="text-lg font-medium mb-3">Méthode de paiement</h3>
                                     <div class="space-y-3">
                                         <div class="flex items-center">
-                                            <input type="radio" id="credit-card" name="payment"
+                                            <input type="radio" name="payment" value="credit-card" id="credit-card"
                                                 class="h-4 w-4 text-qyellow focus:ring-qyellow">
                                             <label for="credit-card" class="ml-2 block text-sm text-gray-700">Carte
                                                 bancaire</label>
                                         </div>
                                         <div class="flex items-center">
-                                            <input type="radio" id="cash" name="payment"
+                                            <input type="radio" name="payment" value="cash" id="cash"
                                                 class="h-4 w-4 text-qyellow focus:ring-qyellow">
                                             <label for="cash" class="ml-2 block text-sm text-gray-700">Paiement à la
                                                 livraison</label>

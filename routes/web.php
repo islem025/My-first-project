@@ -59,6 +59,16 @@ Route::post('/checkout/update', [CheckoutController::class, 'update']);
 Route::get('/checkout/payment', [CheckoutController::class, 'payment'])->name('checkout.payment');
 
 Route::post('/checkout/complete', [CheckoutController::class, 'complete'])->name('checkout.complete');
+Route::get('/payment/id', [CheckoutController::class, 'show'])->name('payment.show');
+Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
+Route::post('/checkout/complete', [CheckoutController::class, 'complete'])->name('checkout.complete');
+// routes/web.php
+Route::get('/home', [HomeController::class, 'index'])->name('home');
+Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
+Route::get('/commande/confirmation/{orderId}', [checkoutController::class, 'confirmationCommande'])->name('order.confirmation');
+
+
+
 
 
 // Confirmation commande

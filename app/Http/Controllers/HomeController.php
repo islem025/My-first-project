@@ -26,9 +26,12 @@ $TopSellingProducts = Product::where('active', '=', true)
 
         
 
-        return view('welcome', compact('NewArrivals', 'TopSellingProducts'));
+      return view('welcome', compact('NewArrivals', 'TopSellingProducts'));
     }
-
+    public function index()
+    {
+        return view('checkout.confirmer-commande');  // Assurez-vous que la vue 'home' existe
+    }
     
    
 }
