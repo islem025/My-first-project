@@ -27,6 +27,15 @@
 
             <div class="w-full mt-[23px]">
                 <div class="container-x mx-auto">
+                    @if ($errors->any())
+                        <div class="mb-4">
+                            <ul class="list-disc list-inside text-red-500 text-sm" style="color: red">
+                                @foreach ($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
                     <form method="POST" action="{{ route('checkout.store') }}">
                         @csrf
                     <div class="flex flex-col lg:flex-row gap-8">
@@ -40,58 +49,36 @@
                                     <div class="space-y-4">
                                         <div>
                                             <label class="block text-sm font-medium text-gray-700 mb-1">Nom complet</label>
-                                            <input name="full_name" type="text"
+                                            <input name="full_name" type="text" value="{{old('full_name')}}"
                                                 class="w-full px-4 py-2 border border-gray-300 rounded focus:ring-qyellow focus:border-qyellow">
                                         </div>
                                         <div>
                                             <label class="block text-sm font-medium text-gray-700 mb-1">Adresse</label>
-                                            <input name="address" type="text"
+                                            <input name="address" type="text" value="{{old('address')}}"
                                                 class="w-full px-4 py-2 border border-gray-300 rounded focus:ring-qyellow focus:border-qyellow">
                                         </div>
                                         <div class="grid grid-cols-2 gap-4">
                                             <div>
                                                 <label class="block text-sm font-medium text-gray-700 mb-1">Ville</label>
-                                                <input name="city" type="text"
+                                                <input name="city" type="text" value="{{old('city')}}"
                                                     class="w-full px-4 py-2 border border-gray-300 rounded focus:ring-qyellow focus:border-qyellow">
                                             </div>
                                             <div>
                                                 <label class="block text-sm font-medium text-gray-700 mb-1">Code
                                                     postal</label>
-                                                <input name="postal_code" type="text"
+                                                <input name="postal_code" type="text" value="{{old('postal_code')}}"
                                                     class="w-full px-4 py-2 border border-gray-300 rounded focus:ring-qyellow focus:border-qyellow">
                                             </div>
                                         </div>
                                         <div>
                                             <label class="block text-sm font-medium text-gray-700 mb-1">Téléphone</label>
-                                            <input name="phone" type="tel"
+                                            <input name="phone" type="tel"  value="{{old('phone')}}"
                                                 class="w-full px-4 py-2 border border-gray-300 rounded focus:ring-qyellow focus:border-qyellow">
                                         </div>
                                     </div>
                                 </div>
 
-                                <div class="mb-6">
-                                    <h3 class="text-lg font-medium mb-3">Méthode de livraison</h3>
-                                    <div class="space-y-3">
-                                        <div class="flex items-center">
-                                            <input type="radio" name="delivery" value="standard" id="standard"
-                                                class="h-4 w-4 text-qyellow focus:ring-qyellow">
-                                            <label for="standard" class="ml-2 block text-sm text-gray-700">Livraison
-                                                standard (3-5 jours) - 7.000 DT</label>
-                                        </div>
-                                        <div class="flex items-center">
-                                            <input type="radio" name="delivery" value="express" id="express"
-                                                class="h-4 w-4 text-qyellow focus:ring-qyellow">
-                                            <label for="express" class="ml-2 block text-sm text-gray-700">Livraison express
-                                                (24h) - 12.000 DT</label>
-                                        </div>
-                                        <div class="flex items-center">
-                                            <input type="radio" name="delivery" value="pickup" id="pickup"
-                                                class="h-4 w-4 text-qyellow focus:ring-qyellow">
-                                            <label for="pickup" class="ml-2 block text-sm text-gray-700">Retrait en
-                                                magasin - Gratuit</label>
-                                        </div>
-                                    </div>
-                                </div>
+                       
 
                                 <div class="mb-6">
                                     <h3 class="text-lg font-medium mb-3">Méthode de paiement</h3>

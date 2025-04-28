@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\OrderController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProductController;
 
@@ -26,6 +27,7 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 Route::get('/modifierProfile', [AuthController::class, 'profileEdit'])->name('profile.edit');
 Route::get('/profileUpdate', [AuthController::class, 'profileUpdate'])->name('profile.update');
 Route::get('/orders', [HomeController::class, 'orders'])->name('orders.index');
+Route::get('/orders/{id}', [OrderController::class, 'show'])->name('orders.show');
 
 
 Route::post('/cart/add', [CartController::class, 'add'])->name('cart.add');
