@@ -53,29 +53,3 @@ Route::post('/checkout/store', [CheckoutController::class, 'store'])->name('chec
 
 
 
-<<<<<<< HEAD
-Route::post('/checkout/complete', [CheckoutController::class, 'complete'])->name('checkout.complete');
-Route::get('/payment/id', [CheckoutController::class, 'show'])->name('payment.show');
-Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
-Route::post('/checkout/complete', [CheckoutController::class, 'complete'])->name('checkout.complete');
-// routes/web.php
-Route::get('/home', [HomeController::class, 'index'])->name('home');
-Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
-Route::get('/commande/confirmation/{orderId}', [checkoutController::class, 'confirmationCommande'])->name('order.confirmation');
-
-
-
-
-
-// Confirmation commande
-Route::get('/order-confirmation', function () {
-    return view('checkout.confirmation');
-})->name('order.confirmation');
-
-// Route temporaire pour vider le panier (à retirer en prod)
-Route::get('/clear-cart', function () {
-    session()->forget('cart');
-    return 'Panier vidé';
-});
-=======
->>>>>>> 3cff9ba22ee6de3b44f7e34496adaf8a2ec0cb35
