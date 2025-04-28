@@ -20,11 +20,7 @@ return new class extends Migration
                 $table->integer('stock')->default(0); // Quantité en stock
                 $table->text('image')->nullable(); // Image du produit
                 $table->string('sku')->unique(); // Référence unique
-<<<<<<< HEAD
                 $table->string('status')->nullable(); 
-=======
-                $table->foreignId('active')->constrained('status')->onDelete('cascade'); // Status
->>>>>>> 62ee64e7cc72707499b974bf8c0d06e54fc5f136
                 $table->foreignId('category_id')->constrained('categories')->onDelete('cascade'); // Catégorie
                 $table->foreignId('brand_id')->constrained('brands')->onDelete('cascade'); // Marque
                 $table->timestamps(); // Dates de création et mise à jour
