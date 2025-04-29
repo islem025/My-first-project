@@ -1,10 +1,10 @@
-
 <!DOCTYPE html>
 <html>
 
 <head>
     <title>Mon Profile</title>
-    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"><style>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
         .sidebar {
             height: 100vh;
             background-color: #343a40;
@@ -61,20 +61,20 @@
                         <div class="space-y-4">
                             <div>
                                 <label class="text-gray-600 font-medium">Nom</label>
-                                <p class="text-gray-800">{{ Auth::user()->name }}</p>
+                                <p class="text-gray-800">{{ Auth::user()?->name }}</p>
                             </div>
                             <div>
                                 <label class="text-gray-600 font-medium">Email</label>
-                                <p class="text-gray-800">{{ Auth::user()->email }}</p>
+                                <p class="text-gray-800">{{ Auth::user()?->email }}</p>
                             </div>
 
                             <div>
                                 <label class="text-gray-600 font-medium">Genre</label>
-                                <p class="text-gray-800">{{ Auth::user()->sexe }}</p>
+                                <p class="text-gray-800">{{ Auth::user()?->sexe }}</p>
                             </div>
                             <div>
                                 <label class="text-gray-600 font-medium">Date d'inscription</label>
-                                <p class="text-gray-800">{{ Auth::user()->created_at->format('d/m/Y') }}</p>
+                                <p class="text-gray-800">{{ Auth::user()?->created_at->format('d/m/Y') }}</p>
                             </div>
                         </div>
                         
@@ -96,9 +96,23 @@
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-gray-200">
-                            <tr>
-                                <td class="px-6 py-4 text-center text-gray-500" colspan="5">Aucune commande trouvée</td>
-                            </tr>
+                            @if($orders->isEmpty())
+                                <tr>
+                                    <td class="px-6 py-4 text-center text-gray-500" colspan="5">Aucune commande trouvée</td>
+                                </tr>
+                            @else
+                                @foreach($orders as $order)
+                                    <tr>
+                                        <td class="px-6 py-4 text-gray-500">{{ $order->id }}</td>
+                                        <td class="px-6 py-4 text-gray-500">{{ $order->created_at->format('d/m/Y') }}</td>
+                                        <td class="px-6 py-4 text-gray-500">{{ number_format($order->total_amount, 2) }} €</td>
+                                        <td class="px-6 py-4 text-gray-500">{{ $order->status }}</td>
+                                        <td class="px-6 py-4 text-gray-500">
+                                            <!-- Ajoute des actions ici si nécessaire -->
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            @endif
                         </tbody>
                     </table>
                 </div>
@@ -108,7 +122,6 @@
 
     <script src="https://kit.fontawesome.com/your-code.js"></script>
     <script>
-        // Simple tab functionality
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
                 e.preventDefault();

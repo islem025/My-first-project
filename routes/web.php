@@ -56,3 +56,6 @@ Route::post('/checkout/store', [CheckoutController::class, 'store'])->middleware
 
 
 
+use App\Http\Controllers\ProfileController;
+
+Route::get('/profile', [ProfileController::class, 'index'])->name('profile');
