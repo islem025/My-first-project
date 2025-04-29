@@ -1,5 +1,7 @@
 <?php
 
+
+
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\OrderResource\Pages;
@@ -23,40 +25,56 @@ class OrderResource extends Resource
 
     public static function form(Form $form): Form
     {
+        $isEditing = $form->getOperation() === 'edit';
+
         return $form
             ->schema([
                 Forms\Components\TextInput::make('user_id')
                     ->required()
-                    ->numeric(),
+                    ->numeric()
+                    ->disabled($isEditing),
+                    
                 Forms\Components\Select::make('status')
+                    ->label('Statut')
                     ->options([
                         'pending' => 'En attente',
                         'confirmed' => 'Confirmée',
                         'paid' => 'Payée',
                         'cancelled' => 'Annulée',
                     ])
-                    ->required()
-                    ->default('pending'),
+                    ->required(),
+                    
                 Forms\Components\TextInput::make('total_amount')
                     ->required()
                     ->numeric()
-                    ->default(0),
+                    ->default(0)
+                    ->disabled($isEditing),
+                    
                 Forms\Components\TextInput::make('shipping_address')
                     ->maxLength(255)
-                    ->default(null),
+                    ->default(null)
+                    ->disabled($isEditing),
+                    
                 Forms\Components\TextInput::make('payment_method')
                     ->maxLength(255)
-                    ->default(null),
+                    ->default(null)
+                    ->disabled($isEditing),
+                    
                 Forms\Components\TextInput::make('full_name')
                     ->required()
-                    ->maxLength(255),
+                    ->maxLength(255)
+                    ->disabled($isEditing),
+                    
                 Forms\Components\TextInput::make('city')
                     ->required()
-                    ->maxLength(255),
+                    ->maxLength(255)
+                    ->disabled($isEditing),
+                    
                 Forms\Components\TextInput::make('phone')
                     ->tel()
                     ->required()
-                    ->maxLength(255),
+                    ->maxLength(255)
+                    ->disabled($isEditing),
             ]);
     }
 
