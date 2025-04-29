@@ -7,6 +7,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\OrderController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\ProfileController;
 
 
 Route::get('/', [HomeController::class, 'welcome'])->name('welcome');
@@ -28,6 +29,7 @@ Route::get('/modifierProfile', [AuthController::class, 'profileEdit'])->name('pr
 Route::get('/profileUpdate', [AuthController::class, 'profileUpdate'])->name('profile.update');
 Route::get('/orders', [HomeController::class, 'orders'])->name('orders.index');
 Route::get('/orders/{id}', [OrderController::class, 'show'])->name('orders.show');
+Route::get('/profile', [ProfileController::class, 'index'])->name('profile');
 
 
 Route::post('/cart/add', [CartController::class, 'add'])->name('cart.add');
@@ -36,6 +38,7 @@ Route::post('/cart/remove', [CartController::class, 'remove'])->name('cart.remov
 Route::post('/cart/update', [CartController::class, 'update'])->name('cart.update');
 Route::get('/cart/show', [CartController::class, 'show'])->name('cart.show');
 Route::get('/checkout/items', [CheckoutController::class, 'show'])->name('checkout.show');
+
 
 
 // Routes pour le CRUD des produits
@@ -56,6 +59,6 @@ Route::post('/checkout/store', [CheckoutController::class, 'store'])->middleware
 
 
 
-use App\Http\Controllers\ProfileController;
+
 
 Route::get('/profile', [ProfileController::class, 'index'])->name('profile');
