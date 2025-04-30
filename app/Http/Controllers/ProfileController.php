@@ -6,6 +6,9 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
+use App\Models\Order;
+
+
 
 class ProfileController extends Controller
 {
@@ -13,6 +16,20 @@ class ProfileController extends Controller
     {
         return view('profile');
     }
+
+    public function index()
+    {
+        if (Auth::check()) {
+            $orders = Order::where('user_id', Auth::id())->get();
+            return view('profile', compact('orders'));
+        } else {
+            return redirect()->route('login');
+        }
+    }
+    
+
+    
+
 
     public function update(Request $request)
     {

@@ -23,6 +23,8 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 // Profil utilisateur
 Route::get('/profile', [ProfileController::class, 'edit'])->name('profile');
 Route::put('/profileUpdate', [ProfileController::class, 'update'])->name('profileUpdate');
+Route::get('/profile', [ProfileController::class, 'index'])->name('profile');
+
 
 
 // Commandes

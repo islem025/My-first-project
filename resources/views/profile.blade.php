@@ -35,9 +35,9 @@
 
     <!-- Main Content -->
     <div class="ml-64 flex-1 p-8">
-        <div id="dashboard" class="block">
+        <!-- Dashboard Section -->
+        <div id="dashboard" class="tab-section block">
             <h2 class="text-2xl font-bold mb-6">Dashboard</h2>
-            <!-- Zone blanche du profil -->
             <div class="bg-white shadow-md rounded-lg p-6">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div class="space-y-4">
@@ -75,8 +75,6 @@
             <!-- Formulaire de modification, caché par défaut -->
             <div id="editForm" class="bg-white shadow-md rounded-lg p-6 mt-8 hidden">
                 <h2 class="text-xl font-semibold mb-4">Modifier mes informations</h2>
-
-                <!-- Affichage des erreurs de validation -->
                 @if($errors->any())
                     <div class="bg-red-500 text-white p-4 mb-4 rounded">
                         <ul>
@@ -136,11 +134,81 @@
                 </form>
             </div>
         </div>
-        <!-- ... (autres sections comme Mes Commandes) ... -->
+
+        <!-- Section des commandes -->
+        <div id="orders" class="tab-section hidden mt-8">
+            <h2 class="text-2xl font-bold mb-6">Mes Commandes</h2>
+            <div class="overflow-x-auto">
+                <table class="min-w-full bg-white shadow-md rounded-lg overflow-hidden">
+                    <thead class="bg-gray-100">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">N° Commande</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Date</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Total</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Statut</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                        @if($orders->isEmpty())
+                            <tr>
+                                <td class="px-6 py-4 text-center text-gray-500" colspan="5">Aucune commande trouvée</td>
+                            </tr>
+                        @else
+                            @foreach($orders as $order)
+                                <tr>
+                                    <td class="px-6 py-4 text-gray-500">{{ $order->id }}</td>
+                                    <td class="px-6 py-4 text-gray-500">{{ $order->created_at->format('d/m/Y') }}</td>
+                                    <td class="px-6 py-4 text-gray-500">{{ number_format($order->total_amount, 2) }} DT</td>
+                                    <td class="px-6 py-4 text-gray-500">
+                                        <span class="px-2 py-1 text-xs rounded-full 
+                                            @if($order->status === 'completed') bg-green-100 text-green-800
+                                            @elseif($order->status === 'pending') bg-yellow-100 text-yellow-800
+                                            @elseif($order->status === 'cancelled') bg-red-100 text-red-800
+                                            @else bg-gray-100 text-gray-800 @endif">
+                                            {{ ucfirst($order->status) }}
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4 text-gray-500">
+                                        <a href="#" onclick="openModal({{ $order->id }})" 
+                                           class="text-blue-600 hover:text-blue-800 hover:underline"
+                                           title="Voir les détails">
+                                            <i class="fas fa-eye mr-1"></i> Détails
+                                        </a>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        @endif
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Modal pour les détails de commande -->
+        <div id="orderDetailsModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full hidden">
+            <div class="relative top-20 mx-auto p-5 border w-11/12 md:w-2/3 lg:w-1/2 shadow-lg rounded-md bg-white">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-bold">Détails de la commande #<span id="modalOrderId"></span></h3>
+                    <button onclick="closeModal()" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div id="modalOrderContent" class="py-4">
+                    <!-- Contenu chargé dynamiquement -->
+                </div>
+                <div class="mt-4 flex justify-end">
+                    <button onclick="closeModal()" class="px-4 py-2 bg-gray-500 text-white rounded hover:bg-gray-600">
+                        Fermer
+                    </button>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 
+<!-- Scripts -->
 <script>
+    // Formulaire édition profil
     document.getElementById('editBtn').onclick = function() {
         document.getElementById('editForm').classList.remove('hidden');
         window.scrollTo(0, document.getElementById('editForm').offsetTop - 40);
@@ -148,6 +216,40 @@
     document.getElementById('cancelBtn').onclick = function() {
         document.getElementById('editForm').classList.add('hidden');
     };
+
+    // Modal commandes
+    function openModal(orderId) {
+        fetch(`{{ route('orders.show', '') }}/${orderId}`)
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('modalOrderId').innerText = orderId;
+                document.getElementById('modalOrderContent').innerHTML = data;
+                document.getElementById('orderDetailsModal').classList.remove('hidden');
+            });
+    }
+    function closeModal() {
+        document.getElementById('orderDetailsModal').classList.add('hidden');
+    }
+
+    // Gestion des onglets Dashboard / Mes Commandes
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            document.querySelectorAll('.tab-section').forEach(tab => {
+                tab.classList.add('hidden');
+            });
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) target.classList.remove('hidden');
+        });
+    });
+
+    // Fermer la modal si on clique en dehors
+    window.onclick = function(event) {
+        const modal = document.getElementById('orderDetailsModal');
+        if (event.target === modal) {
+            closeModal();
+        }
+    }
 </script>
 </body>
 </html>

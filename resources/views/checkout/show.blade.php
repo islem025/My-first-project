@@ -193,10 +193,7 @@
                                         <div class="w-full h-[1px] bg-[#EDEDED]"></div>
                                     </div>
 
-                                        <button type="submit"
-                                            class="w-full h-[50px] bg-qyellow text-qblack font-bold flex justify-center items-center rounded hover:bg-yellow-400 transition text-lg shadow-md">
-                                            Finaliser la commande
-                                        </button>
+                                      c
                                     </a>
                                     <div class="text-xs text-gray-500 mt-2 text-center">
                                         Livraison et retours gratuits. Paiement sécurisé.
