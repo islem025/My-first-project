@@ -15,19 +15,17 @@ class HomeController extends Controller
     public function welcome()
     {
         $NewArrivals = Product::where('active', '=', true)
-    ->orderBy('id', 'DESC')
-    ->limit(8)
-    ->get();
-
-$TopSellingProducts = Product::where('active', '=', true)
-    ->limit(4)
-    ->get();
-
-
-        
-
-      return view('welcome', compact('NewArrivals', 'TopSellingProducts'));
+            ->orderBy('id', 'DESC')
+            ->limit(8)
+            ->get();
+    
+        $TopSellingProducts = Product::where('active', '=', true)
+            ->limit(4)
+            ->get();
+    
+        return view('welcome', compact('NewArrivals', 'TopSellingProducts'));
     }
+    
     public function index()
     {
         return view('checkout.confirmer-commande');  // Assurez-vous que la vue 'home' existe

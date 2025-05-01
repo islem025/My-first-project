@@ -6,20 +6,19 @@ use App\Models\Commande;
 use App\Models\LigneCommande;
 use App\Models\Product;
 use Illuminate\Http\Request;
-use Carbon\Carbon; // N'oublie pas d'inclure Carbon
+use Carbon\Carbon;
 use App\Models\Order;
 use App\Models\OrderLine;
 
 class CheckoutController extends Controller
 {
-    // Afficher la page de récapitulatif du panier
+    // Affiche la page de récapitulatif du panier
     public function show()
     {
-        $cart = session('cart', []);  // Récupérer le panier en session
+        $cart = session('cart', []);
         $items = [];
         $total = 0;
 
-        // Calcul du total et préparation des articles
         foreach ($cart as $productId => $item) {
             $product = Product::find($productId);
             if ($product) {
@@ -37,40 +36,35 @@ class CheckoutController extends Controller
         return view('checkout.show', compact('items', 'total'));
     }
 
-    // Afficher le formulaire de paiement
+    // Affiche le formulaire de paiement (pour carte bancaire)
     public function showCardPaymentForm()
     {
-        $cart = session()->get('cart', []);  // Récupérer le panier
+        $cart = session('cart', []);
+        $checkoutData = session('checkout_data', []);
         $total = 0;
 
-        // Calcul du total du panier
         foreach ($cart as $item) {
             if (isset($item['price']) && isset($item['quantity'])) {
                 $total += $item['price'] * $item['quantity'];
             }
         }
 
-        return view('checkout.credit-card', compact('cart', 'total'));
+        return view('checkout.credit-card', compact('cart', 'total', 'checkoutData'));
     }
 
-    // Compléter la commande avec les informations de paiement
-
+    // Traitement initial de la commande (formulaire principal)
     public function store(Request $request)
     {
-
-        // Messages d'erreur personnalisés pour la validation
         $messages = [
             'full_name.required' => 'Le nom complet est requis.',
             'address.required' => 'L\'adresse est requise.',
             'city.required' => 'La ville est requise.',
             'postal_code.required' => 'Le code postal est requis.',
             'phone.required' => 'Le numéro de téléphone est requis.',
-            'delivery.required' => 'Le mode de livraison est requis.',
             'payment.required' => 'Le mode de paiement est requis.',
             'payment.in' => 'Le mode de paiement sélectionné est invalide.',
         ];
 
-        // Réexécuter la validation avec les messages personnalisés
         $validated = $request->validate([
             'full_name' => 'required|string|max:255',
             'address' => 'required|string|max:500',
@@ -80,84 +74,89 @@ class CheckoutController extends Controller
             'payment' => 'required|in:credit-card,cash',
         ], $messages);
 
-        // 1. Créer la commande dans la base de données
-        $order = Order::create([
-            'user_id' => auth()->id()??1,
-            'status' => 'pending',
-            'total_amount' => 0, // sera mis à jour après
-            'shipping_address' => $request->address,
-            'payment_method' => $request->payment,
-            'full_name' => $request->full_name,
-            'city' => $request->city,
-            'phone' => $request->phone,
-        ]);
+        if ($request->payment === 'credit-card') {
+            session([
+                'checkout_data' => $validated,
+                'cart' => session('cart', []),
+            ]);
+            return redirect()->route('checkout.paypal');
+        }
 
-        // 2. Récupérer les articles du panier
+        return $this->finalizeOrder($validated);
+    }
+
+    // Finalise et enregistre la commande
+    protected function finalizeOrder($data)
+    {
         $cart = session('cart', []);
         $total = 0;
 
+        $order = Order::create([
+            'user_id' => auth()->id() ?? 1,
+            'status' => 'pending',
+            'total_amount' => 0,
+            'shipping_address' => $data['address'],
+            'payment_method' => $data['payment'],
+            'full_name' => $data['full_name'],
+            'city' => $data['city'],
+            'phone' => $data['phone'],
+        ]);
+
         foreach ($cart as $productId => $item) {
             $product = Product::find($productId);
-
             if ($product) {
                 $lineTotal = $item['quantity'] * $product->final_price;
-
                 OrderLine::create([
-                    'order_id' => $order->id, // bien mettre order_id
-                    'product_name' => $product->name, // remplir product_name
+                    'order_id' => $order->id,
+                    'product_name' => $product->name,
                     'quantity' => $item['quantity'],
                     'unit_price' => $product->final_price,
                     'total_price' => $lineTotal,
-                    'product_id' => $product->id
-                    
+                    'product_id' => $product->id,
                 ]);
-
                 $total += $lineTotal;
             }
         }
 
-        // 3. Mettre à jour le montant total
-        $order->update([
-            'total_amount' => $total,
-        ]);
-
-        // 4. Vider le panier
+        $order->update(['total_amount' => $total]);
         session()->forget('cart');
+        session()->forget('checkout_data');
 
-        // 5. Redirection
         return redirect()->route('orders.show', $order->id)->with('success', 'Votre commande a été passée avec succès!');
     }
 
-    // Afficher la page de confirmation après paiement
-    public function confirmationCommande($orderId)
+    // Appelé depuis la page PayPal simulée après validation
+    public function processCardPayment()
     {
-        // Récupère la commande par son ID
-        $order = Order::find($orderId);
-
-        // Vérifie si la commande existe
-        if (!$order) {
-            // Gérer l'absence de commande, par exemple, rediriger vers une autre page
-            return redirect()->route('home')->with('error', 'Commande non trouvée.');
+        $checkoutData = session('checkout_data', []);
+        if (empty($checkoutData)) {
+            return redirect()->route('checkout.show')->with('error', 'Données de commande manquantes.');
         }
 
-        // Passe la variable $order à la vue
-        return view('checkout.confirmer-commande', compact('order'));
+        return $this->finalizeOrder($checkoutData);
     }
 
+    // Page de confirmation (si on passe par la méthode confirm)
+    public function confirmationCommande($orderId)
+    {
+        $order = Order::with('items')->find($orderId);
+        if (!$order) {
+            return redirect()->route('orders.index')->with('error', 'Commande non trouvée.');
+        }
+    
+        return view('checkout.confirmer-commande', compact('order'));
+    }
+    
 
-
-
+    // Exemple ancien (non utilisé ici, sauf besoin futur)
     public function storecheck(Request $request)
     {
-        // Vérifier si l'utilisateur est connecté
         if (!auth()->check()) {
             return redirect()->route('login')->with('error', 'Veuillez vous connecter pour passer une commande.');
         }
 
-        // Déboguer pour s'assurer que l'utilisateur est bien connecté
-        \Log::info('User ID: ' . auth()->id());  // Cette ligne enregistrera l'ID utilisateur dans le fichier de log
+        \Log::info('User ID: ' . auth()->id());
 
-        // Validation des données du formulaire de commande
         $validated = $request->validate([
             'full_name' => 'required|string|max:255',
             'address' => 'required|string|max:500',
@@ -168,9 +167,8 @@ class CheckoutController extends Controller
             'payment' => 'required|in:credit-card,cash',
         ]);
 
-        // Créer la commande dans la base de données
         $commande = Commande::create([
-            'user_id' => auth()->id(),  // Utilisateur connecté
+            'user_id' => auth()->id(),
             'total' => 0,
             'statut' => 'en_attente',
             'mode_paiement' => $request->payment,
@@ -179,6 +177,15 @@ class CheckoutController extends Controller
             'date_livraison' => null,
         ]);
 
-        // Code restant...
+        // ... éventuellement lignes de commande ici
+    }
+
+    public function confirm(Request $request)
+    {
+        $order = Order::create([
+            // À compléter
+        ]);
+
+        return view('confirmer-commande', ['order' => $order]);
     }
 }

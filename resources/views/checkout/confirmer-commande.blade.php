@@ -9,7 +9,7 @@
                         <div class="mb-5">
                             <div class="breadcrumb-wrapper font-400 text-[13px] text-qblack mb-[23px]">
                                 <span>
-                                    <a href="{{ route('home') }}"><span class="mx-1 capitalize">accueil</span></a>
+                                    <a href="{{ route('welcome') }}"><span class="mx-1 capitalize">accueil</span></a>
                                     <span class="sperator">/</span>
                                 </span>
                                 <span>
@@ -91,7 +91,7 @@
                                                         </tr>
                                                     </thead>
                                                     <tbody class="bg-white divide-y divide-gray-200">
-                                                        @foreach($order->items as $item)
+                                                    @foreach(($order->items ?? []) as $item)
                                                         <tr>
                                                             <td class="px-6 py-4 whitespace-nowrap">
                                                                 <div class="flex items-center">
@@ -135,7 +135,7 @@
 
                             <div class="text-center">
                                 <p class="text-gray-600 mb-4">Un email de confirmation vous a été envoyé à {{ auth()->user()->email }}</p>
-                                <a href="{{ route('home') }}" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-qyellow hover:bg-yellow-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-qyellow">
+                                <a href="{{ route('welcome') }}" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-qyellow hover:bg-yellow-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-qyellow">
                                     Retour à l'accueil
                                 </a>
                             </div>

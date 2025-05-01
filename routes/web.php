@@ -9,7 +9,10 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProductController;
 
 
-Route::get('/', [HomeController::class, 'welcome'])->name('welcome');
+
+
+Route::get('/welcome', [HomeController::class, 'welcome'])->name('welcome');
+
 Route::get('/search', [ProductController::class, 'search'])->name('searchProduct');
 Route::get('/register', [HomeController::class, 'inscription'])->name('register.form');
 Route::post('/register/traitement', [HomeController::class, 'traitement_register'])->name('register.process');
@@ -53,6 +56,9 @@ Route::post('/checkout/complete', [CheckoutController::class, 'complete'])->name
 
 Route::post('/checkout/store', [CheckoutController::class, 'store'])->middleware('auth')->name('checkout.store'); // Traite le paiement
 
+Route::get('/checkout/paypal', function () {
+    return view('checkout-paypal'); // Cette vue contiendra ton formulaire PayPal
+})->name('checkout.paypal');
 
 
 
@@ -60,3 +66,26 @@ use App\Http\Controllers\ProfileController;
 
 Route::get('/profile', [ProfileController::class, 'index'])->name('profile');
 Route::put('/profile/update', [ProfileController::class, 'update'])->name('profileUpdate');
+
+
+Route::get('/checkout', [CheckoutController::class, 'show'])->name('checkout.show');
+
+// Soumission du formulaire de commande (choix du paiement)
+Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
+
+// Formulaire de paiement par carte (simulé avec PayPal)
+Route::get('/checkout/paypal', [CheckoutController::class, 'showCardPaymentForm'])->name('checkout.paypal');
+
+// Traitement du paiement après le formulaire carte/PayPal
+Route::post('/checkout/pay', [CheckoutController::class, 'processCardPayment'])->name('checkout.process');
+
+// Page de confirmation après commande
+Route::get('/commande/{orderId}/confirmation', [CheckoutController::class, 'confirmationCommande'])->name('orders.show');
+
+
+
+
+
+
+Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
+

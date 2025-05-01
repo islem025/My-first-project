@@ -193,10 +193,11 @@
                                         <div class="w-full h-[1px] bg-[#EDEDED]"></div>
                                     </div>
 
-                                        <button type="submit"
-                                            class="w-full h-[50px] bg-qyellow text-qblack font-bold flex justify-center items-center rounded hover:bg-yellow-400 transition text-lg shadow-md">
-                                            Finaliser la commande
-                                        </button>
+                                    <button type="submit" id="finaliserCommandeBtn"
+    class="w-full h-[50px] bg-qyellow text-qblack font-bold flex justify-center items-center rounded hover:bg-yellow-400 transition text-lg shadow-md">
+    Finaliser la commande
+</button>
+
                                     </a>
                                     <div class="text-xs text-gray-500 mt-2 text-center">
                                         Livraison et retours gratuits. Paiement sécurisé.
@@ -310,6 +311,19 @@
                 $("tr[data-item-id='" + itemId + "']").remove();
             });
         });
+
+
+
+        $('form').on('submit', function (e) {
+    const selectedPayment = $("input[name='payment']:checked").val();
+
+    if (selectedPayment === 'credit-card') {
+        e.preventDefault(); // Empêche la soumission normale
+        window.location.href = "{{ route('checkout.paypal') }}"; // Redirige vers PayPal
+    }
+    // Si c'est "Paiement à la livraison", le formulaire est soumis normalement
+});
+
     </script>
 @endsection
 
