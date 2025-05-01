@@ -6,30 +6,25 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
-use App\Models\Order;
-
-
+use App\Models\Order; // N'oublie pas d'importer le modèle Order
 
 class ProfileController extends Controller
 {
-    public function edit()
-    {
-        return view('profile');
-    }
-
     public function index()
     {
         if (Auth::check()) {
-            $orders = Order::where('user_id', Auth::id())->get();
+            $orders = Order::where('user_id', Auth::id())->paginate(10);
+             
             return view('profile', compact('orders'));
         } else {
             return redirect()->route('login');
         }
     }
-    
 
-    
-
+    public function edit()
+    {
+        return view('profile');
+    }
 
     public function update(Request $request)
     {
@@ -61,3 +56,4 @@ class ProfileController extends Controller
         return back()->with('success', 'Profil mis à jour avec succès.');
     }
 }
+
