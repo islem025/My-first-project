@@ -11,7 +11,7 @@ use App\Http\Controllers\ProductController;
 
 
 
-Route::get('/welcome', [HomeController::class, 'welcome'])->name('welcome');
+Route::get('', [HomeController::class, 'welcome'])->name('welcome');
 
 Route::get('/search', [ProductController::class, 'search'])->name('searchProduct');
 Route::get('/register', [HomeController::class, 'inscription'])->name('register.form');
