@@ -111,7 +111,11 @@ class CheckoutController extends Controller
       
         //Envoiyer vers paypal
         if ($request->payment === 'credit-card') {
-            // URL sandbox de PayPal
+
+            $Konnect=new PaymentController;
+            return $Konnect->processKonnect($order);
+
+            /* // URL sandbox de PayPal
             $paypalUrl = 'https://www.sandbox.paypal.com/cgi-bin/webscr';
         
             // Adresse e-mail du compte BUSINESS Sandbox PayPal (créez un compte business dans https://developer.paypal.com)
@@ -139,7 +143,7 @@ class CheckoutController extends Controller
             ]);
         
             // Redirection vers PayPal
-            return redirect()->away($paypalUrl . '?' . $queryParams);
+            return redirect()->away($paypalUrl . '?' . $queryParams); */
         }
         
       
@@ -149,4 +153,6 @@ class CheckoutController extends Controller
     }
 
     
+
+
 }

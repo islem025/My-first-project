@@ -5,6 +5,7 @@ use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\PaymentController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
@@ -48,11 +49,8 @@ Route::resource('products', ProductController::class);
 
 
 // Afficher le panier
-Route::get('/checkout', [CheckoutController::class, 'show'])->name('checkout.show');
+Route::get('/checkout/show', [CheckoutController::class, 'show'])->name('checkout.show');
 Route::post('/checkout/store', [CheckoutController::class, 'store'])->middleware('auth')->name('checkout.store'); // Traite le paiement
-
-
-
 
 
 // Route pour afficher le formulaire de paiement par carte de crédit
@@ -73,6 +71,9 @@ Route::get('/orders/{id}/success', [OrderController::class, 'success'])->name('o
 Route::get('/orders/{id}/cancel', [OrderController::class, 'cancel'])->name('orders.cancel');
  
 
+
+Route::post('payment/konnect/{order}', [PaymentController::class, 'processKonnect'])->name('payment.konnect');
+Route::get('payment/callback', [PaymentController::class, 'paymentCallback'])->name('payment.callback');
 
 
 

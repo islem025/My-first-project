@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Order;
 use App\Models\OrderLine;
+use App\Models\Payment;
 use Illuminate\Http\Request;
 
 class OrderController extends Controller
@@ -47,6 +48,13 @@ class OrderController extends Controller
           session()->forget('cart');
           // Fetch the order by ID
           $order = Order::with('orderLines')->where('id', $id)->first();
+
+          $order->payment_ref= $_REQUEST['payment_ref']??null;
+          $order->save();
+          Payment::create([
+               'order_id' => $order->id,
+               'amount' => $order->total_amount,
+         ]);
 
           // Check if the order exists
           if (!$order) {

@@ -3,6 +3,10 @@
 @section('content')
 <div class="container-x mx-auto py-10">
     <h1 class="text-2xl font-bold mb-6">Commande #{{ $order->id }}</h1>
+    {{$order->payment_method_txt}}
+    <div class="text-right mb-6">
+        <p class="text-lg font-semibold">État de la commande : {!! $order->payment_status !!}</p>
+    </div>
     @if (session('message'))
         <div class="mb-6">
             <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative" role="alert">

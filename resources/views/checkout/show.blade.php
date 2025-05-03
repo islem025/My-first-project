@@ -262,18 +262,7 @@
                     input.val(current - 1).trigger('change');
                 }
             });
-            $(document).ready(function() {
-                // Ton ancien code...
-
-                // Quand on choisit un mode de paiement
-                $("input[name='payment']").on('change', function() {
-                    if ($('#credit-card').is(':checked')) {
-                        window.location.href =
-                        '{{ route('payment.show') }}'; // redirection directe vers checkout
-                    }
-                });
-            });
-
+  
 
             // Mise à jour quantité AJAX
             $(document).on('change', '.quantity-update', function() {
