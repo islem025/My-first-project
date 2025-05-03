@@ -3,7 +3,15 @@
 @section('content')
 <div class="container-x mx-auto py-10">
     <h1 class="text-2xl font-bold mb-6">Commande #{{ $order->id }}</h1>
+    @if (session('message'))
+        <div class="mb-6">
+            <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative" role="alert">
+                <span class="block sm:inline">{{ session('message') }}</span>
+            </div>
+        </div>
+    @endif
 
+ 
     <div class="bg-white shadow rounded-lg p-6">
         <h2 class="text-xl font-semibold mb-4">Détails de la commande</h2>
 
@@ -21,7 +29,7 @@
                     @foreach ($order->orderLines as $line)
                         <tr class="border-b">
                             <td class="px-4 py-4 flex items-center space-x-3">
-                                     <img src="{{ $line->product->image_url }}" alt="{{ $line->product->name }}" class="w-16 h-16 object-cover rounded" />
+                                     <img src="{{ $line->product->image_url }}" alt="{{ $line->product->name }}" class="w-16 h-16 object-cover rounded"  style="width:120px;"/>
                                  <div>
                                     <p class="font-medium">{{ $line->product_name ?? 'Produit supprimé' }}</p>
                                     <p class="text-sm text-gray-500">SKU: {{ $line->product->sku ?? '-' }}</p>

@@ -128,7 +128,7 @@
                                                 <tr class="border-t" data-item-id="{{ $item['product']->id }}">
                                                     <td class="py-4 px-4">
                                                         <div class="flex items-center space-x-4">
-                                                            <img src="{{ $item['product']->image_url }}"
+                                                            <img src="{{ $item['product']->image_url }}" style="max-width: 120px;" 
                                                                 alt="{{ $item['product']->name }}"
                                                                 class="w-16 h-16 object-cover border rounded" />
                                                             <div>
@@ -312,17 +312,7 @@
             });
         });
 
-
-
-        $('form').on('submit', function (e) {
-    const selectedPayment = $("input[name='payment']:checked").val();
-
-    if (selectedPayment === 'credit-card') {
-        e.preventDefault(); // Empêche la soumission normale
-        window.location.href = "{{ route('checkout.paypal') }}"; // Redirige vers PayPal
-    }
-    // Si c'est "Paiement à la livraison", le formulaire est soumis normalement
-});
+ 
 
     </script>
 @endsection

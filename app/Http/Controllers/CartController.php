@@ -57,7 +57,7 @@ class CartController extends Controller
                 'product' => $product,
             ];
 
-            $total += $item['price'] * $item['quantity'];
+            $total += $product->final_price * $item['quantity'];
             $count += $item['quantity'];
         }
 

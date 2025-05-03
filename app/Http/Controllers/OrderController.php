@@ -8,17 +8,52 @@ use Illuminate\Http\Request;
 
 class OrderController extends Controller
 {
-public function show($id)
-{
-     // Fetch the order by ID
-     $order = Order::with('orderLines')->where('id', $id)->first();
+     public function show($id)
+     {
 
-     // Check if the order exists
-     if (!$order) {
-          return response()->json(['message' => 'Order not found'], 404);
+
+          // Fetch the order by ID
+          $order = Order::with('orderLines')->where('id', $id)->first();
+
+          // Check if the order exists
+          if (!$order) {
+               return response()->json(['message' => 'Order not found'], 404);
+          }
+
+          // Return the order details
+          return view('orders.show', compact('order'));
      }
- 
-     // Return the order details
-    return view('orders.show', compact('order'));
-}
+
+     public function cancel($id)
+     {
+
+          session()->forget('cart');
+          // Fetch the order by ID
+          $order = Order::with('orderLines')->where('id', $id)->first();
+
+          // Check if the order exists
+          if (!$order) {
+               return response()->json(['message' => 'Order not found'], 404);
+          }
+
+          // Return the order details
+            return view('orders.show', compact('order'))->with('message', 'Le paiement a été annulée.');
+     }
+
+
+     public function success($id)
+     {
+
+          session()->forget('cart');
+          // Fetch the order by ID
+          $order = Order::with('orderLines')->where('id', $id)->first();
+
+          // Check if the order exists
+          if (!$order) {
+               return response()->json(['message' => 'Order not found'], 404);
+          }
+
+          // Return the order details
+          return view('orders.show', compact('order'))->with('message', 'Le paiement a été traitée avec succès.');
+     }
 }

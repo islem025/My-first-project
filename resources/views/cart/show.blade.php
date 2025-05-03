@@ -46,7 +46,7 @@
                                         <div class="flex items-center space-x-4">
                                             <img src="{{ $item['product']->image_url }}"
                                                 alt="{{ $item['product']->name }}"
-                                                class="w-16 h-16 object-cover border rounded" />
+                                                class="w-16 h-16 object-cover border rounded" style="max-width: 250px;" />
                                             <div>
                                                 <div class="font-semibold">{{ $item['product']->name }}</div>
                                                 <div class="text-gray-500 text-xs">{{ $item['product']->reference }}</div>

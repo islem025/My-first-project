@@ -7,6 +7,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\OrderController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\ProfileController;
 
 
 
@@ -48,41 +49,29 @@ Route::resource('products', ProductController::class);
 
 // Afficher le panier
 Route::get('/checkout', [CheckoutController::class, 'show'])->name('checkout.show');
+Route::post('/checkout/store', [CheckoutController::class, 'store'])->middleware('auth')->name('checkout.store'); // Traite le paiement
+
+
+
 
 
 // Route pour afficher le formulaire de paiement par carte de crédit
 Route::get('/checkout/payment', [CheckoutController::class, 'showCardPaymentForm'])->name('payment.show');
 Route::post('/checkout/complete', [CheckoutController::class, 'complete'])->name('checkout.complete'); // Traite le paiement
-
-Route::post('/checkout/store', [CheckoutController::class, 'store'])->middleware('auth')->name('checkout.store'); // Traite le paiement
-
 Route::get('/checkout/paypal', function () {
     return view('checkout-paypal'); // Cette vue contiendra ton formulaire PayPal
 })->name('checkout.paypal');
 
 
 
-use App\Http\Controllers\ProfileController;
 
 Route::get('/profile', [ProfileController::class, 'index'])->name('profile');
 Route::put('/profile/update', [ProfileController::class, 'update'])->name('profileUpdate');
 
-
-Route::get('/checkout', [CheckoutController::class, 'show'])->name('checkout.show');
-
-// Soumission du formulaire de commande (choix du paiement)
-Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
-
 // Formulaire de paiement par carte (simulé avec PayPal)
-Route::get('/checkout/paypal', [CheckoutController::class, 'showCardPaymentForm'])->name('checkout.paypal');
-
-// Traitement du paiement après le formulaire carte/PayPal
-Route::post('/checkout/pay', [CheckoutController::class, 'processCardPayment'])->name('checkout.process');
-
-// Page de confirmation après commande
-Route::get('/commande/{orderId}/confirmation', [CheckoutController::class, 'confirmationCommande'])->name('orders.show');
-
-
+Route::get('/orders/{id}/success', [OrderController::class, 'success'])->name('orders.success');
+Route::get('/orders/{id}/cancel', [OrderController::class, 'cancel'])->name('orders.cancel');
+ 
 
 
 

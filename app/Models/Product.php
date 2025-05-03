@@ -26,6 +26,7 @@ class Product extends Model
 
 
     ];
+protected $appends = ['final_price'];
 
     public function getImageUrlAttribute()
     {

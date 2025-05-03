@@ -74,20 +74,9 @@ class CheckoutController extends Controller
             'payment' => 'required|in:credit-card,cash',
         ], $messages);
 
-        if ($request->payment === 'credit-card') {
-            session([
-                'checkout_data' => $validated,
-                'cart' => session('cart', []),
-            ]);
-            return redirect()->route('checkout.paypal');
-        }
+      
+  
 
-        return $this->finalizeOrder($validated);
-    }
-
-    // Finalise et enregistre la commande
-    protected function finalizeOrder($data)
-    {
         $cart = session('cart', []);
         $total = 0;
 
@@ -95,11 +84,11 @@ class CheckoutController extends Controller
             'user_id' => auth()->id() ?? 1,
             'status' => 'pending',
             'total_amount' => 0,
-            'shipping_address' => $data['address'],
-            'payment_method' => $data['payment'],
-            'full_name' => $data['full_name'],
-            'city' => $data['city'],
-            'phone' => $data['phone'],
+            'shipping_address' => $request['address'],
+            'payment_method' => $request['payment'],
+            'full_name' => $request['full_name'],
+            'city' => $request['city'],
+            'phone' => $request['phone'],
         ]);
 
         foreach ($cart as $productId => $item) {
@@ -119,73 +108,45 @@ class CheckoutController extends Controller
         }
 
         $order->update(['total_amount' => $total]);
+      
+        //Envoiyer vers paypal
+        if ($request->payment === 'credit-card') {
+            // URL sandbox de PayPal
+            $paypalUrl = 'https://www.sandbox.paypal.com/cgi-bin/webscr';
+        
+            // Adresse e-mail du compte BUSINESS Sandbox PayPal (créez un compte business dans https://developer.paypal.com)
+            $paypalBusinessEmail = 'sb-merchant@business.example.com'; // remplacez par un email valide de compte sandbox business
+        
+            // Données de test
+            $orderId = uniqid(); // simulé
+            $amount = $total; // montant de test
+        
+            // URLs de retour et d'annulation
+            $returnUrl = route('orders.success', $order->id);
+            $cancelUrl = route('orders.cancel', $order->id);
+        
+            // Construction des paramètres de paiement
+            $queryParams = http_build_query([
+                'cmd' => '_xclick',
+                'business' => $paypalBusinessEmail,
+                'item_name' => 'Commande  #' . $orderId,
+                'amount' => $amount,
+                'currency_code' => 'USD',
+                //'currency_code' => 'TND', // Dinar Tunisien
+                'return' => $returnUrl,
+                'cancel_return' => $cancelUrl,
+                'cbt' => 'Retourner sur TechXplore',
+            ]);
+        
+            // Redirection vers PayPal
+            return redirect()->away($paypalUrl . '?' . $queryParams);
+        }
+        
+      
         session()->forget('cart');
-        session()->forget('checkout_data');
 
         return redirect()->route('orders.show', $order->id)->with('success', 'Votre commande a été passée avec succès!');
     }
 
-    // Appelé depuis la page PayPal simulée après validation
-    public function processCardPayment()
-    {
-        $checkoutData = session('checkout_data', []);
-        if (empty($checkoutData)) {
-            return redirect()->route('checkout.show')->with('error', 'Données de commande manquantes.');
-        }
-
-        return $this->finalizeOrder($checkoutData);
-    }
-
-    // Page de confirmation (si on passe par la méthode confirm)
-    public function confirmationCommande($orderId)
-    {
-        $order = Order::with('items')->find($orderId);
-        if (!$order) {
-            return redirect()->route('orders.index')->with('error', 'Commande non trouvée.');
-        }
     
-        return view('checkout.confirmer-commande', compact('order'));
-    }
-    
-
-    // Exemple ancien (non utilisé ici, sauf besoin futur)
-    public function storecheck(Request $request)
-    {
-        if (!auth()->check()) {
-            return redirect()->route('login')->with('error', 'Veuillez vous connecter pour passer une commande.');
-        }
-
-        \Log::info('User ID: ' . auth()->id());
-
-        $validated = $request->validate([
-            'full_name' => 'required|string|max:255',
-            'address' => 'required|string|max:500',
-            'city' => 'required|string|max:255',
-            'postal_code' => 'required|string|max:20',
-            'phone' => 'required|string|max:20',
-            'delivery' => 'required|in:standard,express,pickup',
-            'payment' => 'required|in:credit-card,cash',
-        ]);
-
-        $commande = Commande::create([
-            'user_id' => auth()->id(),
-            'total' => 0,
-            'statut' => 'en_attente',
-            'mode_paiement' => $request->payment,
-            'adresse_livraison' => $request->address,
-            'date_commande' => Carbon::now(),
-            'date_livraison' => null,
-        ]);
-
-        // ... éventuellement lignes de commande ici
-    }
-
-    public function confirm(Request $request)
-    {
-        $order = Order::create([
-            // À compléter
-        ]);
-
-        return view('confirmer-commande', ['order' => $order]);
-    }
 }
