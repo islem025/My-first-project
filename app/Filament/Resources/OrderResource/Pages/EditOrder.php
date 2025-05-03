@@ -4,6 +4,7 @@ namespace App\Filament\Resources\OrderResource\Pages;
 
 use App\Filament\Resources\OrderResource;
 use Filament\Actions;
+use Filament\Actions\Action;
 use Filament\Resources\Pages\EditRecord;
 
 class EditOrder extends EditRecord
@@ -16,4 +17,18 @@ class EditOrder extends EditRecord
             Actions\DeleteAction::make(),
         ];
     }
+    
+    // Surcharge correcte pour la confirmation sur "Save changes"
+    protected function getSaveFormAction(): Action
+    {
+        return Action::make('save')
+            ->label(('Save changes'))
+            ->requiresConfirmation()
+            ->modalHeading('Confirmation')
+            ->modalDescription('Êtes-vous sûr d\'enregistrer l\'état de la commande ?')
+            ->modalSubmitActionLabel('Oui, enregistrer')
+            ->action(fn () => $this->save());
+        
+    }
+
 }
