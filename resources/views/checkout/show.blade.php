@@ -163,7 +163,7 @@
                                 </div>
                             </div>
 
-                            <div class="w-full">
+                   {{--          <div class="w-full">
                                 <div class="discount-code w-full mb-5 h-[50px] flex">
                                     <div class="flex-1 h-full">
                                         <div class="input-com w-full h-full">
@@ -178,7 +178,7 @@
                                     <button type="button"
                                         class="w-[90px] h-[50px] bg-qyellow text-qblack font-semibold rounded ml-2 hover:bg-yellow-400 transition">Appliquer</button>
                                 </div>
-                            </div>
+                            </div> --}}
 
                             <div class="w-full mt-[30px]">
                                 <div
