@@ -50,6 +50,7 @@ class OrderController extends Controller
           $order = Order::with('orderLines')->where('id', $id)->first();
 
           $order->payment_ref= $_REQUEST['payment_ref']??null;
+          $order->status ='paid';
           $order->save();
           Payment::create([
                'order_id' => $order->id,
