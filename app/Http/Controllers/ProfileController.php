@@ -13,7 +13,7 @@ class ProfileController extends Controller
     public function index()
     {
         if (Auth::check()) {
-            $orders = Order::where('user_id', Auth::id())->paginate(10);
+            $orders = Order::where('user_id', Auth::id())->latest()->take(10)->get();
              
             return view('profile', compact('orders'));
         } else {
