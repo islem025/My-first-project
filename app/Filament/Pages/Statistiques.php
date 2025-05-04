@@ -86,7 +86,7 @@ class Statistiques extends Page
             $count = Order::whereYear('created_at', $month['year'])
                 ->whereMonth('created_at', $month['month'])
                 ->count();
-            
+
             $revenue = Order::whereYear('created_at', $month['year'])
                 ->whereMonth('created_at', $month['month'])
                 ->sum('total_amount');
@@ -101,8 +101,8 @@ class Statistiques extends Page
         ];
     }
 
- 
- 
+
+
 
     // Répartition par marque
     public function getSalesByBrand(): array
@@ -128,9 +128,9 @@ class Statistiques extends Page
         return Order::avg('total_amount') ?? 0;
     }
 
-    
- 
-    
+
+
+
     // Ventes journalières sur les 7 derniers jours
     public function getDailySalesLastWeek(): array
     {
@@ -158,5 +158,10 @@ class Statistiques extends Page
             'counts' => $salesData,
             'revenue' => $revenueData
         ];
+    }
+    public static function canAccess(): bool
+    {
+        // Vérifier que l'utilisateur authentifié a l'ID 1
+        return auth()->check() && (  auth()->user()->role == 2);
     }
 }
