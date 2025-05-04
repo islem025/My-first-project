@@ -16,7 +16,7 @@ class Statistiques extends Page
 {
     protected static string $view = 'filament.pages.statistiques';
     protected static ?string $navigationIcon = 'heroicon-o-chart-bar';
-    protected static ?string $navigationLabel = 'Tableau de bord';
+    protected static ?string $navigationLabel = 'Statistiques';
     protected static ?int $navigationSort = 1;
 
     // Statistiques globales
