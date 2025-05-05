@@ -277,7 +277,42 @@
 
     
     </div>
+
+    {{-- Ajouter cette section à votre page --}}
+<div class="grid grid-cols-1 gap-6 mb-6">
+    <x-filament::section>
+        <h2 class="text-xl font-semibold mb-4">Top 10 des produits les plus vendus</h2>
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+                <thead class="text-xs uppercase bg-gray-50">
+                    <tr>
+                        <th class="px-6 py-3">Produit</th>
+                        <th class="px-6 py-3 text-right">Prix unitaire</th>
+                        <th class="px-6 py-3 text-right">Quantité vendue</th>
+                        <th class="px-6 py-3 text-right">Chiffre d'affaires</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach($this->getTopSellingProducts() as $product)
+                    <tr class="bg-white border-b hover:bg-gray-50">
+                        <td class="px-6 py-4 font-medium text-gray-900">{{ $product['name'] }}</td>
+                        <td class="px-6 py-4 text-right">{{ number_format($product['price'], 2) }} DT</td>
+                        <td class="px-6 py-4 text-right">{{ $product['total_quantity'] }}</td>
+                        <td class="px-6 py-4 text-right">{{ number_format($product['total_revenue'], 2) }} DT</td>
+                    </tr>
+                    @endforeach
+                    @if(count($this->getTopSellingProducts()) == 0)
+                    <tr class="bg-white border-b">
+                        <td colspan="4" class="px-6 py-4 text-center">Aucune donnée disponible</td>
+                    </tr>
+                    @endif
+                </tbody>
+            </table>
+        </div>
+    </x-filament::section>
+</div>
 </x-filament-panels::page>
+
 
 {{-- Inclure les scripts ApexCharts --}}
 @push('scripts')

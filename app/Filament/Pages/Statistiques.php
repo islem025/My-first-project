@@ -159,9 +159,28 @@ class Statistiques extends Page
             'revenue' => $revenueData
         ];
     }
+
+    // Méthode à ajouter dans la classe Statistiques 
+    public function getTopSellingProducts(): array
+    {
+        return OrderLine::join('products', 'order_lines.product_id', '=', 'products.id')
+            ->select(
+                'products.id',
+                'products.name',
+                'products.price',
+                DB::raw('SUM(order_lines.quantity) as total_quantity'),
+                DB::raw('SUM(order_lines.total_price) as total_revenue')
+            )
+            ->groupBy('products.id', 'products.name', 'products.price')
+            ->orderByDesc('total_quantity')
+            ->limit(10)
+            ->get()
+            ->toArray();
+    }
+
     public static function canAccess(): bool
     {
         // Vérifier que l'utilisateur authentifié a l'ID 1
-        return auth()->check() && (  auth()->user()->role == 2);
+        return auth()->check() && (auth()->user()->role == 2);
     }
 }
