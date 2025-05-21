@@ -195,6 +195,7 @@ $(document).ready(function() {
     // Suppression d'article (à compléter côté serveur)
     $(document).on('click', '.remove-item', function() {
         var itemId = $(this).data('item-id');
+        removeFromCart(itemId);
         showToast('Article supprimé du panier.', true);
         $("tr[data-item-id='" + itemId + "']").remove();
     });
