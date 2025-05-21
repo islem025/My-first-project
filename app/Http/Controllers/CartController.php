@@ -69,19 +69,32 @@ class CartController extends Controller
     }
 
     // Supprimer un article du panier
-    public function remove(Request $request)
-    {
-        $cart = session()->get('cart', []);
-        $product_id = $request->item_id;
+   public function remove(Request $request)
+{
+    $cart = session()->get('cart', []);
+    $product_id = $request->product_id;
 
-        if (isset($cart[$product_id])) {
-            unset($cart[$product_id]);
-            session()->put('cart', $cart);
-            return response()->json(['success' => true]);
+    if (isset($cart[$product_id])) {
+        unset($cart[$product_id]);
+        session()->put('cart', $cart);
+
+        // Calcul du nouveau total
+        $total = 0;
+        foreach ($cart as $id => $item) {
+            $total += $item['price'] * $item['quantity'];
         }
 
-        return response()->json(['success' => false]);
+        return response()->json([
+            'success' => true,
+            'message' => 'Article supprimé du panier.',
+            'total' => sprintf('%.3f', $total) . ' DT'
+        ]);
     }
+
+    return response()->json(['success' => false, 'message' => 'Produit non trouvé dans le panier.']);
+}
+
+
 
     // Afficher la page panier
     public function show()

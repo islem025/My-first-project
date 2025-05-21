@@ -69,8 +69,8 @@
                                         {{ sprintf('%.3f', $item['line_total']) }} DT
                                     </td>
                                     <td class="py-4 px-4 text-right">
-                                        <button class="text-red-500 hover:text-red-700 text-sm remove-item"
-                                            data-item-id="{{ $item['product']->id }}">Supprimer</button>
+                                        <button class="remove-item" data-item-id="{{ $item['product']->id }}">Supprimer</button>
+
                                     </td>
                                 </tr>
                                 @empty
@@ -140,11 +140,10 @@
 <div id="toast-message" class="fixed bottom-5 right-5 bg-qyellow text-qblack px-4 py-2 rounded shadow-lg hidden z-50"></div>
 @endsection
 
-@section('js')
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script>
 $(document).ready(function() {
-    // Toast feedback
+    // Toast feedback (optionnel, à adapter selon ta structure)
     function showToast(message, success = true) {
         $('#toast-message').removeClass('hidden').text(message)
             .css('background', success ? '#FFD600' : '#F87171')
@@ -152,7 +151,7 @@ $(document).ready(function() {
         setTimeout(() => $('#toast-message').addClass('hidden'), 2500);
     }
 
-    // +/− boutons pour quantité
+    // +/− boutons pour quantité (optionnel, à adapter)
     $(document).on('click', '.quantity-btn', function() {
         var input = $(this).siblings('.quantity-update');
         var current = parseInt(input.val());
@@ -163,42 +162,87 @@ $(document).ready(function() {
         }
     });
 
-    // Mise à jour quantité AJAX
-    $(document).on('change', '.quantity-update', function() {
-        var itemId = $(this).data('item-id');
-        var quantity = $(this).val();
-        if (quantity <= 0) return;
-        $.ajax({
-            url: '{{ route('cart.update') }}',
-            method: 'POST',
-            data: {
-                _token: '{{ csrf_token() }}',
-                product_id: itemId,
-                quantity: quantity
-            },
-            success: function(response) {
-                if (response.success) {
-                    showToast(response.message, true);
+   $(document).on('click', '.remove-item', function() {
+    var itemId = $(this).data('item-id');
+    $.ajax({
+        url: '{{ route('cart.remove') }}',
+        method: 'POST',
+        data: {
+            _token: '{{ csrf_token() }}',
+            product_id: itemId
+        },
+        success: function(response) {
+            if (response.success) {
+                // Supprime la ligne du panier principal
+                $("tr[data-item-id='" + itemId + "']").remove();
+                // Met à jour le total si présent
+                if (response.total !== undefined) {
                     $('#cart-total').text(response.total);
-                    $("tr[data-item-id='" + itemId + "'] .line-total").text(response.line_total);
-                    loadCart();
-                } else {
-                    showToast('Erreur lors de la mise à jour.', false);
                 }
-            },
-            error: function() {
-                showToast('Une erreur est survenue.', false);
+                // Recharge le mini panier et le compteur
+                loadMiniCart();
+                // Met à jour le compteur explicitement si besoin
+                updateCartCounter(response.count);
+            } else {
+                alert('Erreur lors de la suppression.');
             }
-        });
-    });
-
-    // Suppression d'article (à compléter côté serveur)
-    $(document).on('click', '.remove-item', function() {
-        var itemId = $(this).data('item-id');
-        showToast('Article supprimé du panier.', true);
-        $("tr[data-item-id='" + itemId + "']").remove();
+        },
+        error: function() {
+            alert('Une erreur est survenue.');
+        }
     });
 });
-</script>
-@endsection
 
+function loadMiniCart() {
+    fetch('{{ route('cart.items') }}')
+        .then(response => response.json())
+        .then(data => {
+            // Met à jour la liste des produits dans .product-items
+            let html = '';
+            if (data.items && data.items.length > 0) {
+                data.items.forEach(item => {
+                    html += `
+                        <li class="w-full h-full flex">
+                            <div class="flex space-x-[6px] justify-center items-center px-4 my-[20px]">
+                                <div class="w-[65px] h-full">
+                                    <img src="${item.product.image}" class="w-full h-full object-contain"/>
+                                </div>
+                                <div class="flex-1 h-full flex flex-col justify-center">
+                                    <p class="title mb-2 text-[13px] font-600 text-qblack leading-4 line-clamp-2 hover:text-blue-600">
+                                        ${item.product.name}
+                                    </p>
+                                    <p class="price">
+                                        <span class="offer-price text-qred font-600 text-[15px] ml-2">${item.product.final_price} DT</span>
+                                    </p>
+                                </div>
+                            </div>
+                        </li>
+                    `;
+                });
+            } else {
+                html = '<li class="p-4 text-center text-gray-400">Votre panier est vide.</li>';
+            }
+            document.querySelector('.product-items').innerHTML = html;
+
+            // Met à jour le sous-total
+            const subtotalElement = document.querySelector('.product-actions .total-equation .text-qred');
+            if (subtotalElement && data.total !== undefined) {
+                subtotalElement.textContent = data.total;
+            }
+
+            // Met à jour le compteur
+            const cartCounters = document.querySelectorAll('.cart .rounded-full');
+            cartCounters.forEach(counter => {
+                counter.textContent = data.count || 0;
+            });
+        });
+}
+
+
+function updateCartCounter(count) {
+    // Adapte le sélecteur selon ton code (ex : '.cart-count')
+    $('.cart-count').text(count);
+}
+
+});
+</script>

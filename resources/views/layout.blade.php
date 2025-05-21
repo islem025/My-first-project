@@ -907,6 +907,9 @@
                 console.error('Error:', error);
                 alert('Error removing item from cart');
             });
+
+
+            
         }
     </script>
         @yield('js')
