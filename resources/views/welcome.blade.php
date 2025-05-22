@@ -11,6 +11,7 @@
                   
             </div>
         </div>
+<img src="{{ asset('storage/categories/ordinateurs et marques.jpeg') }}" alt="Ordinateurs et marques" style="width:100%;max-width:900px;display:block;margin:0 auto 30px auto;">
 
       
         @include('welcome_bestsellers')

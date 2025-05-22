@@ -781,8 +781,7 @@
                             rights reserved</span>
                     </div>
 
-                    <div class=""><a href="#"><img width="318" height="28"
-                                src="assets/images/payment-getways.png" alt="payment-getways" /></a></div>
+                  <img src="payment-getways" alt="payment-getways">
 
                 </div>
 

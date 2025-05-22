@@ -3,7 +3,8 @@
         <div class="container-x mx-auto">
             <div class=" section-title flex justify-between items-center mb-5">
                 <div>
-                    <h1 class="sm:text-3xl text-xl font-600 text-qblacktext leading-none">Meilleurs Vente
+                    <h1 class="sm:text-3xl text-xl font-600 text-qblacktext leading-none">Meilleurs Ventes
+                        
                     </h1>
                 </div>
                 <div><a href="{{ route('searchProduct') }}">

@@ -55,7 +55,13 @@ class BrandResource extends Resource
             ->filters([])
             ->actions([
                 Tables\Actions\EditAction::make(),
-                Tables\Actions\DeleteAction::make(),
+                Tables\Actions\DeleteAction::make()
+    ->requiresConfirmation()
+    ->modalHeading('Supprimer la marque')
+    ->modalDescription('Êtes-vous sûr de vouloir supprimer cette marque ?')
+    ->modalSubmitActionLabel('Oui')
+    ->modalCancelActionLabel('Non'),
+
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([

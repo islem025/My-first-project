@@ -39,7 +39,7 @@
                                     <th class="py-3 px-4 text-right">Action</th>
                                 </tr>
                             </thead>
-                            <tbody class="text-sm text-gray-700">
+                            <tbody id="cart-table-body">
                                 @forelse($items as $item)
                                 <tr class="border-t" data-item-id="{{ $item['product']->id }}">
                                     <td class="py-4 px-4">
@@ -70,12 +70,11 @@
                                     </td>
                                     <td class="py-4 px-4 text-right">
                                         <button class="remove-item" data-item-id="{{ $item['product']->id }}">Supprimer</button>
-
                                     </td>
                                 </tr>
                                 @empty
                                 <tr>
-                                    <td colspan="7" class="py-6 text-center text-gray-500">Votre panier est vide.</td>
+                                    <td colspan="5" class="py-6 text-center text-gray-500">Votre panier est vide.</td>
                                 </tr>
                                 @endforelse
                             </tbody>
@@ -85,8 +84,6 @@
 
                 <div class="w-full sm:flex justify-between items-center mb-6">
                     <div class="discount-code sm:w-[270px] w-full mb-5 sm:mb-0 h-[50px] flex">
-                       
-                      
                     </div>
                     <div class="flex space-x-2.5 items-center">
                         <a href="{{ route('searchProduct') }}">
@@ -162,92 +159,94 @@ $(document).ready(function() {
         }
     });
 
-   $(document).on('click', '.remove-item', function() {
-    var itemId = $(this).data('item-id');
-    $.ajax({
-        url: '{{ route('cart.remove') }}',
-        method: 'POST',
-        data: {
-            _token: '{{ csrf_token() }}',
-            product_id: itemId
-        },
-        success: function(response) {
-            if (response.success) {
-                // Supprime la ligne du panier principal
-                $("tr[data-item-id='" + itemId + "']").remove();
-                // Met à jour le total si présent
-                if (response.total !== undefined) {
-                    $('#cart-total').text(response.total);
-                }
-                // Recharge le mini panier et le compteur
-                loadMiniCart();
-                // Met à jour le compteur explicitement si besoin
-                updateCartCounter(response.count);
-            } else {
-                alert('Erreur lors de la suppression.');
-            }
-        });
-    });
-
-    // Suppression d'article (à compléter côté serveur)
+    // Suppression d'un produit du panier
     $(document).on('click', '.remove-item', function() {
         var itemId = $(this).data('item-id');
-        removeFromCart(itemId);
-        showToast('Article supprimé du panier.', true);
-        $("tr[data-item-id='" + itemId + "']").remove();
-    });
-});
+        $.ajax({
+            url: '{{ route("cart.remove") }}',
+            method: 'POST',
+            data: {
+                _token: '{{ csrf_token() }}',
+                product_id: itemId
+            },
+            success: function(response) {
+                if (response.success) {
+                    // Supprime la ligne du panier principal
+                    $("tr[data-item-id='" + itemId + "']").remove();
+                    // Met à jour le total si présent
+                    if (response.total !== undefined) {
+                        $('#cart-total').text(response.total);
+                    }
+                    // Recharge le mini panier et le compteur
+                    loadMiniCart();
+                    updateCartCounter(response.count);
 
-function loadMiniCart() {
-    fetch('{{ route('cart.items') }}')
-        .then(response => response.json())
-        .then(data => {
-            // Met à jour la liste des produits dans .product-items
-            let html = '';
-            if (data.items && data.items.length > 0) {
-                data.items.forEach(item => {
-                    html += `
-                        <li class="w-full h-full flex">
-                            <div class="flex space-x-[6px] justify-center items-center px-4 my-[20px]">
-                                <div class="w-[65px] h-full">
-                                    <img src="${item.product.image}" class="w-full h-full object-contain"/>
-                                </div>
-                                <div class="flex-1 h-full flex flex-col justify-center">
-                                    <p class="title mb-2 text-[13px] font-600 text-qblack leading-4 line-clamp-2 hover:text-blue-600">
-                                        ${item.product.name}
-                                    </p>
-                                    <p class="price">
-                                        <span class="offer-price text-qred font-600 text-[15px] ml-2">${item.product.final_price} DT</span>
-                                    </p>
-                                </div>
-                            </div>
-                        </li>
-                    `;
-                });
-            } else {
-                html = '<li class="p-4 text-center text-gray-400">Votre panier est vide.</li>';
+                    // Si le panier est vide, affiche le message dans le tableau
+                    if ($("#cart-table-body tr").length === 0) {
+                        $("#cart-table-body").html(
+                            '<tr><td colspan="5" class="py-6 text-center text-gray-500">Votre panier est vide.</td></tr>'
+                        );
+                    }
+                } else {
+                    alert('Erreur lors de la suppression.');
+                }
+            },
+            error: function() {
+                alert('Une erreur est survenue.');
             }
-            document.querySelector('.product-items').innerHTML = html;
-
-            // Met à jour le sous-total
-            const subtotalElement = document.querySelector('.product-actions .total-equation .text-qred');
-            if (subtotalElement && data.total !== undefined) {
-                subtotalElement.textContent = data.total;
-            }
-
-            // Met à jour le compteur
-            const cartCounters = document.querySelectorAll('.cart .rounded-full');
-            cartCounters.forEach(counter => {
-                counter.textContent = data.count || 0;
-            });
         });
-}
+    });
 
+    // Met à jour le mini-panier
+    function loadMiniCart() {
+        fetch('{{ route("cart.items") }}')
+            .then(response => response.json())
+            .then(data => {
+                // Met à jour la liste des produits dans .product-items
+                let html = '';
+                if (data.items && data.items.length > 0) {
+                    data.items.forEach(item => {
+                        html += `
+                            <li class="w-full h-full flex">
+                                <div class="flex space-x-[6px] justify-center items-center px-4 my-[20px]">
+                                    <div class="w-[65px] h-full">
+                                        <img src="${item.product.image}" class="w-full h-full object-contain"/>
+                                    </div>
+                                    <div class="flex-1 h-full flex flex-col justify-center">
+                                        <p class="title mb-2 text-[13px] font-600 text-qblack leading-4 line-clamp-2 hover:text-blue-600">
+                                            ${item.product.name}
+                                        </p>
+                                        <p class="price">
+                                            <span class="offer-price text-qred font-600 text-[15px] ml-2">${item.product.final_price} DT</span>
+                                        </p>
+                                    </div>
+                                </div>
+                            </li>
+                        `;
+                    });
+                } else {
+                    html = '<li class="p-4 text-center text-gray-400">Votre panier est vide.</li>';
+                }
+                document.querySelector('.product-items').innerHTML = html;
 
-function updateCartCounter(count) {
-    // Adapte le sélecteur selon ton code (ex : '.cart-count')
-    $('.cart-count').text(count);
-}
+                // Met à jour le sous-total
+                const subtotalElement = document.querySelector('.product-actions .total-equation .text-qred');
+                if (subtotalElement && data.total !== undefined) {
+                    subtotalElement.textContent = data.total;
+                }
 
+                // Met à jour le compteur
+                const cartCounters = document.querySelectorAll('.cart .rounded-full');
+                cartCounters.forEach(counter => {
+                    counter.textContent = data.count || 0;
+                });
+            });
+    }
+
+    // Met à jour le compteur du panier principal
+    function updateCartCounter(count) {
+        // Adapte le sélecteur selon ton code (ex : '.cart-count')
+        $('.cart-count').text(count);
+    }
 });
 </script>
