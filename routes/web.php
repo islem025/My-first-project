@@ -46,6 +46,13 @@ Route::get('/checkout/items', [CheckoutController::class, 'show'])->name('checko
 // Routes pour le CRUD des produits
 Route::resource('products', ProductController::class);
 
+Route::get('/meilleures-ventes', [HomeController::class, 'bestSellers'])->name('products.bestsellers');
+
+
+
+
+
+
 
 
 // Afficher le panier

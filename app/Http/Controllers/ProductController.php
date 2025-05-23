@@ -6,9 +6,8 @@ use App\Models\Product;
 use App\Models\Category;
 use App\Models\Brand; 
 use App\Models\status;// Ajoutez cette ligne au début du fichier
-
-
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class ProductController extends Controller
 {
@@ -65,6 +64,11 @@ public function search()
  
         return view('products.show', compact('product'));
     }
+
+
+
+
+
 
     
 }
