@@ -159,6 +159,36 @@ $(document).ready(function() {
         }
     });
 
+    // Mise à jour quantité AJAX
+    $(document).on('change', '.quantity-update', function() {
+        var itemId = $(this).data('item-id');
+        var quantity = $(this).val();
+        if (quantity <= 0) return;
+        $.ajax({
+            url: '{{ route('cart.update') }}',
+            method: 'POST',
+            data: {
+                _token: '{{ csrf_token() }}',
+                product_id: itemId,
+                quantity: quantity
+            },
+            success: function(response) {
+                if (response.success) {
+                    showToast(response.message, true);
+                    $('#cart-total').text(response.total);
+                    $("tr[data-item-id='" + itemId + "'] .line-total").text(response.line_total);
+                    loadCart();
+                } else {
+                    showToast('Erreur lors de la mise à jour.', false);
+                }
+            },
+            error: function() {
+                showToast('Une erreur est survenue.', false);
+            }
+        });
+    });
+
+
     // Suppression d'un produit du panier
     $(document).on('click', '.remove-item', function() {
         var itemId = $(this).data('item-id');
@@ -248,5 +278,7 @@ $(document).ready(function() {
         // Adapte le sélecteur selon ton code (ex : '.cart-count')
         $('.cart-count').text(count);
     }
+
+
 });
 </script>

@@ -21,6 +21,7 @@ class UserResource extends Resource
     protected static ?string $navigationLabel = 'Utilisateurs';
     protected static ?int $navigationSort = 2;
     protected static ?string $navigationGroup = 'Comptes';
+
     public static function form(Form $form): Form
     {
         return $form
@@ -61,8 +62,14 @@ class UserResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('name')->label('Nom')->sortable()->searchable(),
-                Tables\Columns\TextColumn::make('email')->label('Email')->sortable()->searchable(),
+                Tables\Columns\TextColumn::make('name')
+                    ->label('Nom')
+                    ->sortable()
+                    ->searchable(),
+                Tables\Columns\TextColumn::make('email')
+                    ->label('Email')
+                    ->sortable()
+                    ->searchable(),
                 Tables\Columns\TextColumn::make('role')
                     ->label('Rôle')
                     ->badge()
@@ -73,7 +80,11 @@ class UserResource extends Resource
                     })
                     ->sortable()
                     ->searchable(),
-              
+                // Ajout de la colonne Date de création
+                Tables\Columns\TextColumn::make('created_at')
+                    ->label('Date de création')
+                    ->dateTime('d/m/Y H:i')
+                    ->sortable(),
             ])
             ->filters([
                 //
@@ -104,9 +115,7 @@ class UserResource extends Resource
         ];
     }
 
-
-    
-     /**
+    /**
      * Empêche les utilisateurs non-admins d'accéder à la liste des villes.
      */
     public static function canViewAny(): bool

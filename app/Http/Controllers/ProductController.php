@@ -1,11 +1,12 @@
 <?php
 
+
 namespace App\Http\Controllers;
 
 use App\Models\Product;
 use App\Models\Category;
-use App\Models\Brand; 
-use App\Models\status;// Ajoutez cette ligne au début du fichier
+use App\Models\Brand;
+use App\Models\Status; // Correction ici (S majuscule)
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -14,61 +15,62 @@ class ProductController extends Controller
     /**
      * Display a listing of the resource.
      */
-   // Dans votre contrôleur
-public function search()
+   
+
+public function search(Request $request)
 {
-    $products = Product::query();
+    $query = Product::query();
 
-    // Filter by keywords
-    if (request()->has('keywords') && request('keywords') !== '') {
-        $keywords = request('keywords');
-        $products->where('name', 'LIKE', "%{$keywords}%")
-                ->orWhere('description', 'LIKE', "%{$keywords}%");
-    }
-    // Filter by categories
-    if (request()->has('categories')) {
-        $products->whereIn('category_id', request('categories'));
+    // Filtre par mots-clés (nom ou description)
+    if ($request->filled('keywords')) {
+        $keywords = $request->input('keywords');
+        $query->where(function($q) use ($keywords) {
+            $q->where('name', 'LIKE', "%{$keywords}%")
+              ->orWhere('description', 'LIKE', "%{$keywords}%");
+        });
     }
 
-    // Filter by brands
-    if (request()->has('marques')) {
-        $products->whereIn('brand_id', request('marques'));
+    // Filtre par catégories
+    if ($request->filled('categories') && is_array($request->categories)) {
+        $query->whereIn('category_id', $request->categories);
     }
 
-    // Filter by price range
-    if (request()->has('min_price')) {
-        $products->where('price', '>=', request('min_price'));
-    }
-    if (request()->has('max_price')) {
-        $products->where('price', '<=', request('max_price'));
+    // Filtre par marques
+    if ($request->filled('marques') && is_array($request->marques)) {
+        $query->whereIn('brand_id', $request->marques);
     }
 
-    // Filter by status (actif)
-    $products = $products->where('active', true)
-        ->orderBy('id', 'DESC')
-        ->paginate(5);
-
-    $categories = Category::all(); // Récupérer toutes les catégories
-    $marques = Brand::all();
-
-    return view('products.search', compact('products', 'categories', 'marques'));
+    // Filtre par prix
+   if (is_numeric($request->min_price)) {
+    $query->where('price', '>=', $request->min_price);
+}
+if (is_numeric($request->max_price)) {
+    $query->where('price', '<=', $request->max_price);
 }
 
 
+    // Filtre par status
+    if ($request->filled('statuses') && is_array($request->statuses)) {
+        $query->whereIn('status_id', $request->statuses);
+    }
+
+    // Pagination
+    $perPage = $request->input('per_page', 20);
+    $products = $query->orderByDesc('id')->paginate($perPage)->appends($request->query());
+
+    // Chargement des filtres pour la vue
+    $categories = Category::all();
+    $marques = Brand::all();
+    $statuses = Status::all();
+
+    return view('products.search', compact('products', 'categories', 'marques', 'statuses'));
+}
 
     /**
      * Display the specified resource.
      */
     public function show(Product $product)
     {
- 
         return view('products.show', compact('product'));
     }
-
-
-
-
-
-
-    
 }

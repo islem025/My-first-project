@@ -1,7 +1,5 @@
 <?php
 
-
-
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\OrderResource\Pages;
@@ -99,10 +97,11 @@ class OrderResource extends Resource
                     ->searchable(),
                 Tables\Columns\TextColumn::make('phone')
                     ->searchable(),
+                // Colonne Date de commande affichée par défaut avec format et label personnalisés
                 Tables\Columns\TextColumn::make('created_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
+                    ->label('Date de commande')
+                    ->dateTime('d/m/Y H:i')
+                    ->sortable(),
                 Tables\Columns\TextColumn::make('updated_at')
                     ->dateTime()
                     ->sortable()

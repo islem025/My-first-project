@@ -16,8 +16,6 @@ class BrandResource extends Resource
     protected static ?string $model = Brand::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
-
-
     protected static ?string $navigationLabel = 'Marques';
     protected static ?int $navigationSort = 2;
     protected static ?string $navigationGroup = 'Gestion des Produits';
@@ -47,21 +45,31 @@ class BrandResource extends Resource
     {
         return $table
             ->columns([
-                Tables\Columns\TextColumn::make('name')->label('Nom')->sortable()->searchable(),
-                Tables\Columns\TextColumn::make('description')->label('Description')->limit(50),
-                Tables\Columns\ImageColumn::make('image')->label('Image')
-                ->getStateUsing(fn ($record) => asset('storage/' . $record->image)),
+                Tables\Columns\TextColumn::make('name')
+                    ->label('Nom')
+                    ->sortable()
+                    ->searchable(),
+                Tables\Columns\TextColumn::make('description')
+                    ->label('Description')
+                    ->limit(50),
+                Tables\Columns\ImageColumn::make('image')
+                    ->label('Image')
+                    ->getStateUsing(fn ($record) => asset('storage/' . $record->image)),
+                // Colonne Date de création ajoutée ici
+                Tables\Columns\TextColumn::make('created_at')
+                    ->label('Date de création')
+                    ->dateTime('d/m/Y H:i')
+                    ->sortable(),
             ])
             ->filters([])
             ->actions([
                 Tables\Actions\EditAction::make(),
                 Tables\Actions\DeleteAction::make()
-    ->requiresConfirmation()
-    ->modalHeading('Supprimer la marque')
-    ->modalDescription('Êtes-vous sûr de vouloir supprimer cette marque ?')
-    ->modalSubmitActionLabel('Oui')
-    ->modalCancelActionLabel('Non'),
-
+                    ->requiresConfirmation()
+                    ->modalHeading('Supprimer la marque')
+                    ->modalDescription('Êtes-vous sûr de vouloir supprimer cette marque ?')
+                    ->modalSubmitActionLabel(__('Yes'))
+                    ->modalCancelActionLabel(__('No')),
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([
@@ -84,14 +92,14 @@ class BrandResource extends Resource
         ];
     }
 
-
-     /**
+    /**
      * Empêche les utilisateurs non-admins d'accéder à la liste des villes.
      */
     public static function canViewAny(): bool
     {
         return auth()->check() && auth()->user()->role==2;
     }
+
     /**
      * Empêche les utilisateurs non admins de voir une ville spécifique.
      */
@@ -123,9 +131,9 @@ class BrandResource extends Resource
     {
         return auth()->check() && auth()->user()->role==2;
     }
+
     public static function canDeleteAny(): bool
     {
         return auth()->check() && auth()->user()->role == 2;
     }
-
 }

@@ -16,6 +16,7 @@ use Filament\Tables\Table;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Actions\EditAction;
+use Filament\Tables\Actions\DeleteAction;
 use Filament\Tables\Actions\DeleteBulkAction;
 use Filament\Tables\Actions\BulkActionGroup;
 
@@ -26,36 +27,29 @@ class ProductResource extends Resource
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
     protected static ?int $navigationSort = 1;
     protected static ?string $navigationLabel = 'Produits';
-
     protected static ?string $navigationGroup = 'Gestion des Produits';
 
     public static function form(Form $form): Form
     {
         return $form
             ->schema([
-                Section::make('') // Section principale (gauche)
+                Section::make('')
                     ->schema([
-
-
-                        // Informations générales
                         Section::make('Informations générales')
                             ->schema([
                                 TextInput::make('name')->label('Nom du produit')->required(),
                                 TextInput::make('sku')->label('Sku du produit')->required(),
                                 Textarea::make('description')->label('Description')->required(),
-
                                 Select::make('active')->label('Etat')->options([
                                     true => 'Actif',
                                     false => 'Désactivé',
                                 ]),
-
                                 Select::make('category_id')->label('Catégorie')->relationship('category', 'name')->searchable()->preload(),
                                 Select::make('brand_id')->label('Marque')->relationship('Brand', 'name')->searchable()->preload(),
                             ])
                             ->columns(1)
                             ->columnSpan(1),
 
-                        // Tarification
                         Section::make('Tarification')
                             ->schema([
                                 TextInput::make('price')->label('Prix')->required(),
@@ -67,7 +61,6 @@ class ProductResource extends Resource
                     ->columns(1)
                     ->columnSpan(2),
 
-                // Galerie d’images (droite)
                 Section::make('Galerie d’images')
                     ->schema([
                         FileUpload::make('image')
@@ -87,7 +80,7 @@ class ProductResource extends Resource
                             ->itemLabel('Image')
                             ->columns(1)
                             ->columnSpan(1)
-                            ->createItemButtonLabel('Ajouter une image'), // Updated to use createItemButton
+                            ->createItemButtonLabel('Ajouter une image'),
                     ])
                     ->columns(1)
                     ->columnSpan(1),
@@ -105,17 +98,32 @@ class ProductResource extends Resource
                 TextColumn::make('active')
                     ->label('Statut')
                     ->formatStateUsing(fn($state) => $state ? 'Actif' : 'Désactivé'),
-
                 TextColumn::make('price')->label('Prix')->sortable(),
                 ImageColumn::make('image')->label('Image principale')->getStateUsing(fn($record) => asset('storage/' . $record->image)),
+                // Colonne Date de création ajoutée ici
+                TextColumn::make('created_at')
+                    ->label('Date de création')
+                    ->dateTime('d/m/Y H:i')
+                    ->sortable(),
             ])
             ->filters([])
             ->actions([
                 EditAction::make(),
+                DeleteAction::make()
+                    ->requiresConfirmation()
+                    ->modalHeading('Supprimer le produit')
+                    ->modalDescription('Êtes-vous sûr de vouloir supprimer ce produit ?')
+                    ->modalSubmitActionLabel(__('Oui'))
+                    ->modalCancelActionLabel(__('Non')),
             ])
             ->bulkActions([
                 BulkActionGroup::make([
-                    DeleteBulkAction::make(),
+                    DeleteBulkAction::make()
+                        ->requiresConfirmation()
+                        ->modalHeading('Supprimer les produits sélectionnés')
+                        ->modalDescription('Êtes-vous sûr de vouloir supprimer ces produits ?')
+                        ->modalSubmitActionLabel(__('Oui'))
+                        ->modalCancelActionLabel(__('Non')),
                 ]),
             ]);
     }
@@ -134,45 +142,31 @@ class ProductResource extends Resource
         ];
     }
 
-
-    /**
-     * Empêche les utilisateurs non-admins d'accéder à la liste des villes.
-     */
     public static function canViewAny(): bool
     {
         return auth()->check() && (auth()->user()->role == 1 || auth()->user()->role == 2);
     }
-    /**
-     * Empêche les utilisateurs non admins de voir une ville spécifique.
-     */
+
     public static function canView($record): bool
     {
         return auth()->check() && (auth()->user()->role == 1 || auth()->user()->role == 2);
     }
 
-    /**
-     * Empêche les utilisateurs non admins de créer de nouvelles villes.
-     */
     public static function canCreate(): bool
     {
         return auth()->check() && (auth()->user()->role == 1 || auth()->user()->role == 2);
     }
 
-    /**
-     * Empêche les utilisateurs non admins de modifier une ville existante.
-     */
     public static function canEdit($record): bool
     {
         return auth()->check() && auth()->user()->role == 2;
     }
 
-    /**
-     * Empêche les utilisateurs non admins de supprimer une ville.
-     */
     public static function canDelete($record): bool
     {
         return auth()->check() && auth()->user()->role == 2;
     }
+
     public static function canDeleteAny(): bool
     {
         return auth()->check() && auth()->user()->role == 2;
