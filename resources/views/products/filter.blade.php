@@ -88,29 +88,10 @@
             </div>
 
             <!-- Statuses -->
-            <div class="filter-subject-item pb-10 border-b border-qgray-border mt-10">
-                <div class="subject-title mb-[30px]">
-                    <h1 class="text-black text-base font-500">Status</h1>
-                </div>
-                <div class="filter-items">
-                    <ul>
-                        @foreach ($statuses as $status)
-                        <li class="item flex justify-between items-center mb-5">
-                            <div class="flex space-x-[14px] items-center">
-                                <input id="status_{{ $status->id }}" type="checkbox" name="statuses[]" value="{{ $status->id }}"
-                                    {{ in_array($status->id, request('statuses', [])) ? 'checked' : '' }}>
-                                <label for="status_{{ $status->id }}" class="text-xs font-black font-400 capitalize">
-                                    {{ $status->name }}
-                                </label>
-                            </div>
-                        </li>
-                        @endforeach
-                    </ul>
-                </div>
-            </div>
+           
 
             <!-- Bouton de réinitialisation -->
-            <a href="{{ route('searchProduct') }}" class="block text-center bg-gray-200 text-black px-4 py-2 rounded w-full mb-2">Reset filters</a>
+           
             <!-- Bouton de recherche -->
             <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded w-full mt-2" style="background-color:blue;">Search</button>
 

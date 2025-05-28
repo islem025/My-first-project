@@ -49,10 +49,6 @@ if (is_numeric($request->max_price)) {
 }
 
 
-    // Filtre par status
-    if ($request->filled('statuses') && is_array($request->statuses)) {
-        $query->whereIn('status_id', $request->statuses);
-    }
 
     // Pagination
     $perPage = $request->input('per_page', 20);

@@ -143,43 +143,50 @@
             </div>
         </x-filament::section>
 
-        <x-filament::section>
-            <h2 class="text-xl font-semibold mb-4">Méthodes de paiement</h2>
-            <div class="h-64" x-data="{
-                labels: {{ json_encode(array_map(function($method) {
-                    return $method === 'cash' ? 'Paiement à la livraison' : 'Paiement en ligne';
-                }, array_keys($this->getOrdersByPaymentMethod()))) }},
-                values: {{ json_encode(array_values($this->getOrdersByPaymentMethod())) }},
-                init() {
-                    const chart = new ApexCharts(this.$refs.chart, {
-                        chart: {
-                            type: 'donut',
-                            height: 350
-                        },
-                        series: this.values,
-                        labels: this.labels,
-                        colors: ['#8b5cf6', '#ec4899'],
-                        dataLabels: {
-                            enabled: true
-                        },
-                        responsive: [{
-                            breakpoint: 480,
-                            options: {
-                                chart: {
-                                    width: 200
-                                },
-                                legend: {
-                                    position: 'bottom'
-                                }
-                            }
-                        }]
-                    });
-                    chart.render();
+       <x-filament::section>
+    <h2 class="text-xl font-semibold mb-4">Méthodes de paiement</h2>
+    <div class="h-64" x-data="{
+        labels: {{ json_encode(array_map(function($method) {
+            return $method === 'cash' ? 'Paiement à la livraison' : 'Paiement en ligne';
+        }, array_keys($this->getOrdersByPaymentMethod()))) }},
+        values: {{ json_encode(array_values($this->getOrdersByPaymentMethod())) }},
+        init() {
+            const chart = new ApexCharts(this.$refs.chart, {
+                chart: {
+                    type: 'pie',
+                    height: 350,
+                },
+                series: this.values,
+                labels: this.labels,
+                colors: ['#3b82f6', '#10b981'],
+                dataLabels: {
+                    enabled: true,
+                    formatter: function (val) {
+                        return val.toFixed(1) + '%';
+                    }
+                },
+                legend: {
+                    position: 'right',
+                    fontSize: '14px',
+                    labels: {
+                        colors: ['#374151']
+                    }
+                },
+                tooltip: {
+                    y: {
+                        formatter: function (val) {
+                            return val + ' commandes';
+                        }
+                    }
                 }
-            }">
-                <div x-ref="chart"></div>
-            </div>
-        </x-filament::section>
+            });
+            chart.render();
+        }
+    }">
+        <div x-ref="chart"></div>
+    </div>
+</x-filament::section>
+
     </div>
 
     {{-- Ventes des 7 derniers jours --}}
